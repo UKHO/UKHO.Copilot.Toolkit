@@ -70,6 +70,13 @@ Before modifying the file:
 5. Identify duplication, verbosity, ambiguous wording, contradictions and structural problems. Rewrite jargon or dense wording in plain language when the intended meaning is clear; if a rewrite could change meaning, retain the requirement and resolve the uncertainty with the engineer.
 6. Note relevant baseline check failures before editing when practical, so they can be distinguished from regressions.
 
+### Reuse existing skills and templates
+
+- For detailed, repeatable procedures in the agent, identify whether an existing skill or template is their authoritative owner. Inspect that resource and its relevant consumers before deciding to retain, consolidate or move the detail.
+- When an existing skill already owns the procedure, keep the agent focused on its role-specific trigger, scope, authority boundary and a concise link to that skill. If the owner resource needs an in-scope clarification, update it without changing the rule's actor, conditions or effects.
+- Before removing procedural detail, confirm that the owning skill is explicitly listed in the agent's `skills` frontmatter. A link alone does not establish that the agent loads the skill. If loading or another behavior boundary would need to change, preserve the detail or ask rather than assume that relocation is equivalent.
+- Keep unique role identity, tools, permitted specialists, delegation, edit authority, phase boundaries, handoffs and safeguards in the agent where removing them would weaken its local contract. Do not create a new skill solely to shorten an agent; when no suitable owner exists, retain the requirement in the agent.
+
 Then refactor the existing file in place.
 
 Do not append a rewritten version to the existing content. Replace and consolidate the existing instructions so that the final file contains one coherent definition.
@@ -80,7 +87,7 @@ Treat tests and validators specifically coupled to the selected definition as re
 After refactoring:
 
 1. Check that every original responsibility and capability remains represented.
-2. Check that no important constraints or behavioural requirements have been lost.
+2. Check that no important constraints or behavioural requirements have been lost. For relocated procedures, verify their complete equivalent in the owning skill/template and confirm the agent still loads the skill.
 3. Check that there are no duplicated or contradictory instructions.
 4. Check that the Markdown structure is consistent across the whole definition and follows the selected style or example.
 5. Check that the resulting instructions are clear, specific and unambiguous; concision is useful only when it preserves meaning.

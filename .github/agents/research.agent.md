@@ -1,9 +1,9 @@
 ---
 name: RPIR Research
 target: github-copilot
-model: gpt-6.1-sol
+model: fusion
 model-policy: preferred
-reasoning-effort: high
+reasoning-effort: standard
 description: Investigate a request and produce an evidence-based research brief before planning.
 tools: ['read', 'search', 'web', 'edit', 'edit/createDirectory', 'agent', 'execute']
 skills: ['rpir-agent-model-selection', 'rpir-codebase-research', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints']
