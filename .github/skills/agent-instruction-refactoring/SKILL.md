@@ -1,6 +1,7 @@
 ---
 name: agent-instruction-refactoring
 description: Refactor one selected or named custom agent, or all agents in .github/agents, for clarity and maintainability while preserving each agent's functionality. Use for single-agent or folder-wide agent instruction refactoring.
+user-invocable: false
 ---
 
 # Agent Instruction Refactoring
@@ -18,11 +19,11 @@ The agent has evolved over time and may contain accumulated instructions, duplic
 - State the resolved scope and target inventory before edits. If the folder is missing, empty or inaccessible, report that limit rather than silently falling back to one file.
 - Refactor the selected definitions, not the agents' underlying implementation. This Skill grants no tools, delegation, lifecycle authority or permission to bypass the active role's boundaries.
 
-Examples:
+Examples of natural-language/context requests:
 
-- `/agent-instruction-refactoring` with one agent file selected.
-- `/agent-instruction-refactoring Refactor .github/agents/review.agent.md`
-- `/agent-instruction-refactoring Refactor all agents in .github/agents`
+- "Refactor the selected custom agent in .github/agents while preserving its functionality."
+- "Refactor .github/agents/review.agent.md for clarity and maintainability."
+- "Refactor all custom agents in .github/agents; preserve their role boundaries and inventory every result."
 
 ## Objectives
 

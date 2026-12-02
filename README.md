@@ -37,6 +37,8 @@ Select the receiving **RPIR Research**, **RPIR Plan**, **RPIR Implement** or **R
 
 The repository contains 24 Skill definitions. The extension distributes exactly 23 `rpir-*` Skills; unchanged `agent-instruction-refactoring` is repository-only and its complete payload is excluded. The shared prefix does not turn general authoring, testing or documentation capabilities into lifecycle phases.
 
+The Toolkit menu contract has exactly five visible RPIR stage entries: Research, Plan, Implement, Review and remediate-review. Every other Toolkit Skill is hidden from the menu while remaining available to an authorized agent; this source contract does not change installed discovery or other providers' entries.
+
 Bare Research entry reuses an established objective or asks for one; it has no predecessor sign-off and does not acknowledge its later discovery readback. Later entries require an explicit physical predecessor binding. Plan-from-Research signs off planning only; material Review-origin planning additionally requires your chosen material scope and the full Review -> report -> prior Plan -> Research chain. Review entry admits independent assessment, not clean acceptance or a partial pass.
 
 Worker routes and nondelegation are behavioral safeguards, not a native per-coordinator isolation guarantee. An unexpected exposed tool grants no authority. Runtime discovery, workflow and activation remain unverified; the support floor alone does not establish them.

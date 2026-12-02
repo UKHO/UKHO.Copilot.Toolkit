@@ -1,7 +1,7 @@
 ---
 name: rpir-create-copilot-instruction
 description: Create and validate a focused VS Code custom instruction for repository conventions, with the narrowest applicable applyTo scope. Use when guidance should apply automatically to matching files or universally across a repository; do not use for reusable task workflows, role boundaries, or manually invoked shortcuts.
-user-invocable: true
+user-invocable: false
 ---
 
 # Create a Copilot Instruction

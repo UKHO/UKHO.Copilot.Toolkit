@@ -9,6 +9,7 @@
 - This repository contains versioned GitHub Copilot customization artifacts and documentation about their design.
 - Treat changes under `.github/` as executable policy: keep roles, tools, delegation, links, and frontmatter explicit and reviewable. All 18 agents use `RPIR <existing role name>` display identities with unchanged physical filenames; Research, Plan, Implement and Review remain phase labels for their corresponding RPIR coordinators.
 - Use the existing authoring skills under `.github/skills/` when creating or revising customization artifacts; do not duplicate their procedures in every agent.
+- In this Toolkit suite, only `rpir-research`, `rpir-plan`, `rpir-implement`, `rpir-review` and `rpir-remediate-review` may be user-invocable. Hide every other Toolkit Skill and retain model invocation; validate exact discovered paths rather than names or counts alone.
 
 ## Lifecycle authority and transitions
 

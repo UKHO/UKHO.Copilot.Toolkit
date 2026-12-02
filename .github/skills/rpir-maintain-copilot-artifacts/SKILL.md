@@ -1,7 +1,7 @@
 ---
 name: rpir-maintain-copilot-artifacts
 description: Refine wording in Copilot artifacts while preserving their behavioral contracts; use for bounded artifact maintenance and rule-mapped wording changes.
-user-invocable: true
+user-invocable: false
 ---
 
 # Maintain Copilot artifacts

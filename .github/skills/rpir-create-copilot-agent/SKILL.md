@@ -1,7 +1,7 @@
 ---
 name: rpir-create-copilot-agent
 description: Create and validate a focused VS Code custom agent with a clear role, output contract, least-privilege tools, and explicit delegation or handoff boundaries. Use when sustained role ownership, context isolation, or phase-specific permissions materially improve a workflow; do not use for ordinary conventions or single-task shortcuts.
-user-invocable: true
+user-invocable: false
 ---
 
 # Create a Copilot Agent

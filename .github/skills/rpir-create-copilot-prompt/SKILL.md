@@ -1,7 +1,7 @@
 ---
 name: rpir-create-copilot-prompt
 description: Create and validate a focused VS Code prompt file with explicit inputs, output format, agent selection, and safe side-effect boundaries. Use when a developer wants a deliberate, repeatable local shortcut for one job; do not use for portable resource-backed workflows, automatic repository conventions, or sustained agent roles.
-user-invocable: true
+user-invocable: false
 ---
 
 # Create a Copilot Prompt

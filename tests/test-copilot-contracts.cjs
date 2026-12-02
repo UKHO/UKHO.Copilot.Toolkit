@@ -332,17 +332,42 @@ assert.deepEqual(distributed.chatSkills.map((relative) => skillHeaders.get(relat
 assert.deepEqual([...skillHeaders.values()].map(({ values }) => values.name).sort(),
   ['agent-instruction-refactoring', ...expectedDistributedNames].sort(), 'exact repository identity set');
 const manualNames = new Set(['rpir-research', 'rpir-plan', 'rpir-implement', 'rpir-review', 'rpir-remediate-review']);
-const userCapabilityNames = new Set(['rpir-create-copilot-agent', 'rpir-create-copilot-instruction',
-  'rpir-create-copilot-prompt', 'rpir-create-copilot-skill', 'rpir-create-runbook',
-  'rpir-maintain-copilot-artifacts', 'rpir-wiki-maintenance']);
 for (const { values } of skillHeaders.values()) {
-  const local = values.name === 'agent-instruction-refactoring';
-  assert.equal(Object.hasOwn(values, 'user-invocable'), !local, `${values.name} invocation field presence`);
-  if (!local) assert.equal(values['user-invocable'],
-    manualNames.has(values.name) || userCapabilityNames.has(values.name) ? 'true' : 'false');
+  assert.equal(values['user-invocable'],
+    manualNames.has(values.name) ? 'true' : 'false',
+    `${values.name} menu visibility`);
   assert.equal(Object.hasOwn(values, 'disable-model-invocation'), manualNames.has(values.name),
     `${values.name} preserves explicit versus omitted model-invocation metadata`);
 }
+assert.doesNotThrow(() => contracts.checkMenuPolicy(inventory, skillHeaders));
+for (const [label, relative, change, diagnostic] of [
+  ['non-stage visible', '.github/skills/rpir-create-copilot-skill/SKILL.md',
+    (values) => { values['user-invocable'] = 'true'; }, /non-stage definition must explicitly declare user-invocable: false/],
+  ['non-stage model disabled', '.github/skills/rpir-create-copilot-skill/SKILL.md',
+    (values) => { values['disable-model-invocation'] = 'true'; }, /non-stage definition must omit disable-model-invocation or declare literal false/],
+  ['invalid non-stage model flag', '.github/skills/rpir-create-copilot-skill/SKILL.md',
+    (values) => { values['disable-model-invocation'] = 'TRUE'; }, /non-stage definition must omit disable-model-invocation or declare literal false/],
+  ['local refactoring visible', localSkill,
+    (values) => { values['user-invocable'] = 'true'; }, /non-stage definition must explicitly declare user-invocable: false/],
+  ['stage hidden', '.github/skills/rpir-research/SKILL.md',
+    (values) => { values['user-invocable'] = 'false'; }, /visible stage entry must explicitly declare user-invocable: true/],
+  ['stage model enabled', '.github/skills/rpir-review/SKILL.md',
+    (values) => { values['disable-model-invocation'] = 'false'; }, /visible stage entry must explicitly declare disable-model-invocation: true/],
+  ['stage path mismatch', '.github/skills/rpir-plan/SKILL.md',
+    (values) => { values.name = 'rpir-implement'; }, /visible stage entry name must match its exact path/]
+]) {
+  const parsed = new Map([...skillHeaders].map(([pathValue, parsedValue]) => [
+    pathValue, { values: { ...parsedValue.values }, blocks: parsedValue.blocks }
+  ]));
+  change(parsed.get(relative).values);
+  assertRejected(label, () => contracts.checkMenuPolicy(inventory, parsed),
+    (error) => error.contractId === 'MENU-POLICY-001' && diagnostic.test(error.message));
+}
+const explicitFalseHeaders = new Map([...skillHeaders].map(([pathValue, parsedValue]) => [
+  pathValue, { values: { ...parsedValue.values }, blocks: parsedValue.blocks }
+]));
+explicitFalseHeaders.get('.github/skills/rpir-create-copilot-skill/SKILL.md').values['disable-model-invocation'] = 'false';
+assert.doesNotThrow(() => contracts.checkMenuPolicy(inventory, explicitFalseHeaders));
 const actualPayload = contracts.skillMarkdownResources(inventory);
 assert.equal(actualPayload.length, 49, 'all repository payload files remain discoverable');
 for (const relative of [...inventory.chatAgents, ...inventory.chatInstructions, ...actualPayload]) {
@@ -784,14 +809,6 @@ cases += 3;
 // Neutral bodies exercise discovery -> parser -> entry checker -> routine.
 // Require the intended entry diagnostic, not unrelated model/parity failure.
 for (const [label, sources, diagnostic] of [
-  ['missing Research entry', changedSources(researchEntry, null), /required manual entry must be discovered/],
-  ['Research directory/header mismatch', changedSources(researchEntry,
-    (text) => replaceOnce(text, 'name: rpir-research', 'name: research-entry-mismatch')), /entry name must match its directory/],
-  ['automatic Research invocation', changedSources(researchEntry,
-    (text) => replaceOnce(text, 'disable-model-invocation: true', 'disable-model-invocation: false')),
-  /entry must explicitly declare/],
-  ['implicit manual Plan invocation', changedSources('.github/skills/rpir-plan/SKILL.md',
-    (text) => replaceOnce(text, 'user-invocable: true\n', '')), /entry must explicitly declare/],
   ...['agent: RPIR Research', "tools: ['read']", 'model: hydrafusion', 'context: fork'].map((field) => [
     `unsupported entry selector ${field}`, changedSources(researchEntry,
       (text) => replaceOnce(text, /^---\n/, `---\n${field}\n`)), /unsupported manual entry metadata/
@@ -801,6 +818,38 @@ for (const [label, sources, diagnostic] of [
     (error) => error.contractId === 'ENTRY-CONTRACT-001' && diagnostic.test(error.message));
   assert.ok(result.errors.some((line) => /DIAGNOSTIC FAIL ENTRY-CONTRACT-001:/.test(line) && diagnostic.test(line)),
     `${label} routine must expose the intended entry diagnostic`);
+}
+
+const missingResearchResult = rejectWired('missing Research entry', changedSources(researchEntry, null),
+  (error) => error.contractId === 'MENU-POLICY-001' && /required visible stage entry is missing/.test(error.message));
+assert.ok(missingResearchResult.errors.some((line) =>
+  /DIAGNOSTIC FAIL MENU-POLICY-001:/.test(line) && /required visible stage entry is missing/.test(line)),
+  'missing Research entry routine must expose an independent menu-policy diagnostic');
+
+for (const [label, relative, target, replacement, diagnostic] of [
+  ['Research directory/header mismatch', '.github/skills/rpir-research/SKILL.md',
+    'name: rpir-research', 'name: research-entry-mismatch',
+    /visible stage entry name must match its exact path/],
+  ['automatic Research invocation', '.github/skills/rpir-research/SKILL.md',
+    'disable-model-invocation: true', 'disable-model-invocation: false',
+    /visible stage entry must explicitly declare disable-model-invocation: true/],
+  ['implicit manual Plan invocation', '.github/skills/rpir-plan/SKILL.md',
+    'user-invocable: true\n', '',
+    /visible stage entry must explicitly declare user-invocable: true/],
+  ['visible authoring Skill', '.github/skills/rpir-create-copilot-skill/SKILL.md',
+    'user-invocable: false', 'user-invocable: true', /non-stage definition must explicitly declare user-invocable: false/],
+  ['visible local refactoring Skill', localSkill,
+    'user-invocable: false', 'user-invocable: true', /non-stage definition must explicitly declare user-invocable: false/],
+  ['hidden stage entry', '.github/skills/rpir-research/SKILL.md',
+    'user-invocable: true', 'user-invocable: false', /visible stage entry must explicitly declare user-invocable: true/],
+  ['stage automatic model invocation', '.github/skills/rpir-review/SKILL.md',
+    'disable-model-invocation: true', 'disable-model-invocation: false', /visible stage entry must explicitly declare disable-model-invocation: true/]
+]) {
+  const result = rejectWired(label, changedSources(relative,
+    (text) => replaceOnce(text, target, replacement)),
+    (error) => error.contractId === 'MENU-POLICY-001' && diagnostic.test(error.message));
+  assert.ok(result.errors.some((line) => /DIAGNOSTIC FAIL MENU-POLICY-001:/.test(line) && diagnostic.test(line)),
+    `${label} routine must expose an independent menu-policy diagnostic`);
 }
 
 rejectWired('stale coordinator display name', changedSources(nativePlanPath,
@@ -881,7 +930,7 @@ for (const [label, sources, expected] of [
   ['wrong ADR identity', changedSources(adrSkill, (text) => replaceOnce(text, 'name: rpir-architecture-decision-records', 'name: neutral-adr')),
   (error) => error.contractId === 'SKILL-IDENTITY-001' && /match its directory/.test(error.message)],
   ['invocable ADR Skill', changedSources(adrSkill, (text) => replaceOnce(text, 'user-invocable: false', 'user-invocable: true')),
-  (error) => error.contractId === 'ADR-CONTRACT-001']
+  (error) => error.contractId === 'MENU-POLICY-001' && /non-stage definition must explicitly declare user-invocable: false/.test(error.message)]
 ]) rejectWired(label, sources, expected);
 assertRejected('ADR identity directly', () => contracts.checkArchitectureDecisionRecordContract({
   skill: replaceOnce(fixtureSources.get(adrSkill), 'name: rpir-architecture-decision-records', 'name: neutral-adr')

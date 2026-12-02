@@ -293,6 +293,50 @@ function checkManualEntryContracts(inventory, parsedByPath) {
   }
 }
 
+const stageMenuPaths = new Map([
+  ['.github/skills/rpir-research/SKILL.md', 'rpir-research'],
+  ['.github/skills/rpir-plan/SKILL.md', 'rpir-plan'],
+  ['.github/skills/rpir-implement/SKILL.md', 'rpir-implement'],
+  ['.github/skills/rpir-review/SKILL.md', 'rpir-review'],
+  ['.github/skills/rpir-remediate-review/SKILL.md', 'rpir-remediate-review']
+]);
+
+// Shared per-path menu invariant over full physical discovery, including
+// repository-only Skills before distribution filtering.
+function checkMenuPolicy(inventory, parsedByPath) {
+  const discovered = new Set(inventory.chatSkills);
+  for (const [relative, name] of stageMenuPaths) {
+    const reject = (message) => fail(`${relative}: ${message}`, 'MENU-POLICY-001');
+    if (!discovered.has(relative)) reject('required visible stage entry is missing');
+    const parsed = parsedByPath.get(relative);
+    if (!parsed) reject('required visible stage entry cannot be parsed');
+    if (parsed.values.name !== name) reject('visible stage entry name must match its exact path');
+    if (parsed.values['user-invocable'] !== 'true') reject('visible stage entry must explicitly declare user-invocable: true');
+    if (parsed.values['disable-model-invocation'] !== 'true') reject('visible stage entry must explicitly declare disable-model-invocation: true');
+  }
+  for (const relative of inventory.chatSkills) {
+    if (stageMenuPaths.has(relative)) continue;
+    const reject = (message) => fail(`${relative}: ${message}`, 'MENU-POLICY-001');
+    const parsed = parsedByPath.get(relative);
+    if (!parsed) reject('non-stage definition cannot be parsed');
+    if (parsed.values['user-invocable'] !== 'false') reject('non-stage definition must explicitly declare user-invocable: false');
+    if (Object.hasOwn(parsed.values, 'disable-model-invocation') &&
+        parsed.values['disable-model-invocation'] !== 'false') {
+      reject('non-stage definition must omit disable-model-invocation or declare literal false');
+    }
+  }
+  for (const relative of inventory.chatSkills) {
+    const name = parsedByPath.get(relative)?.values.name;
+    if (stageMenuPaths.has(relative) || !name) continue;
+    for (const [stagePath, stageName] of stageMenuPaths) {
+      if (relative !== stagePath && name === stageName) {
+        fail(`${relative}: visible stage identity is misplaced; expected ${stagePath}`, 'MENU-POLICY-001');
+      }
+    }
+  }
+  return true;
+}
+
 function checkSkillIdentities(inventory, parsedByPath) {
   const names = new Set();
   for (const relative of inventory.chatSkills) {
@@ -489,6 +533,7 @@ function checkCustomizationContracts(inventory) {
     parsedByPath.set(relative, parsed);
   }
 
+  checkMenuPolicy(inventory, parsedByPath);
   checkManualEntryContracts(inventory, parsedByPath);
   checkSkillIdentities(inventory, parsedByPath);
   const agentPaths = inventory.chatAgents;
@@ -604,6 +649,14 @@ function main() {
       failed = report(`${result.name} coordinator-native`, result.error, 'NATIVE-AGENT-001') || failed;
     }
     try {
+      const parsedByPath = new Map(inventory.chatSkills.map((relative) => [
+        relative, parseFrontmatterText(readText(relative), relative)
+      ]));
+      failed = report('Menu policy', !checkMenuPolicy(inventory, parsedByPath) ? new Error('Menu policy failed') : null, 'MENU-POLICY-001') || failed;
+    } catch (error) {
+      failed = report('Menu policy', error, 'MENU-POLICY-001') || failed;
+    }
+    try {
       const { artifactCount, resourceCount } = checkCustomizationContracts(inventory);
       failed = report(`Customization structure (${artifactCount} artifacts; ${resourceCount} Skill Markdown files)`, null, 'STRUCT-001') || failed;
     } catch (error) { failed = report('Customization structure', error, 'STRUCT-001') || failed; }
@@ -630,7 +683,7 @@ if (require.main === module) {
 
 module.exports = {
   checkAgentMetadata, checkLocalLinks, checkManifestParity, checkPromptMetadata,
-  checkManualEntryContracts, checkSkillIdentities, skillMarkdownResources, checkSkillInventory,
+  checkManualEntryContracts, checkMenuPolicy, checkSkillIdentities, skillMarkdownResources, checkSkillInventory,
   checkNativeAgentContract, checkNativeSupportMetadata,
   checkLifecycleCandidatePatterns,
   checkCustomizationContracts, checkArchitectureDecisionRecordContract, checkModelAuthoringContract, checkModelProfileCoverage, checkModelProjection,
