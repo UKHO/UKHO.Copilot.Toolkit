@@ -35,7 +35,15 @@ In this hypothetical branch, Research asked the simple factual question “Which
 
 **Negative report/chat:** “Every question must use four labels and lettered paths. The report must include every question, answer and change of understanding, plus empty Failed/Unavailable/Not run headings. The Plan link proves it was inspected. The readback was sent, so consent and Implement approval are assumed; automatically start Review.”
 
-**Assessment:** The positive keeps each phase's new result, actual acknowledgment, inspected predecessor identity/version, retained safety outcome, check and actual checkpoint disposition. A direct factual question is adequate; the later actual readback answer, not its presentation, permits broader Research. The negative imposes replaced output requirements and invents inspection, consent and transitions. Shortness alone is not the reason for either result.
+**Assessment:** The positive keeps each phase's new result, actual acknowledgment, inspected predecessor identity/version, retained safety outcome, check and actual checkpoint disposition. Here “Which supplied example...” is a direct factual question with no useful competing alternatives, so the direct form is adequate. The later actual readback answer, not its presentation, permits broader Research. The negative imposes replaced output requirements and invents inspection, consent and transitions. Shortness alone is not the reason for either result.
+
+### P1B — Research factual-route pair
+
+**Useful alternative positive:** A Research factual request does not invent the missing fact. The known point is that the engineer may have an example or source, while the unknown fact needs evidence. The question offers **A — share an example**, **B — identify a bounded source**, and **C — free text/unknown/other**, with A or B as supported routes rather than competing asserted facts. A later phase Plan/Implement/Review clarification asks the same simple factual point directly in context rather than importing this Research route.
+
+**Direct-exception positive:** For “Which local file did you mean?” with no supplied filename and no useful ballot, Research asks that one direct unbundled question. It does not create cosmetic letters merely to follow the default.
+
+**Negative:** A Research prompt asserts candidate facts it cannot evidence, forces exactly three or letter-only choices, treats a readback as acknowledgment, or applies lettered routes by default to Plan/Implement/Review. The paired assessment rejects the cosmetic ballot and the cross-phase expansion.
 
 ## S2 — Complex qualified decision
 
