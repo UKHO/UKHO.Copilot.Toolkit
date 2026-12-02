@@ -2,7 +2,7 @@
 name: RPIR Review
 target: github-copilot
 model: fusion
-model-policy: required
+model-policy: preferred
 reasoning-effort: standard
 description: Review an inspected implementation report and record an evidence-backed conditional RPIR outcome.
 tools: ['read', 'search', 'edit', 'agent', 'execute']

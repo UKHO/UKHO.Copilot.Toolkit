@@ -1,6 +1,6 @@
 # Authoritative role profiles
 
-This is the single active recommendation allocation for Toolkit agents. Each row identifies one agent definition by its unchanged filename under `.github/agents/`; all 18 display names are `RPIR <existing role name>`. Phase labels Research, Plan, Implement and Review refer to the corresponding RPIR coordinators, not different agents. Its Copilot runtime ID is projected as a single scalar preference in that agent's frontmatter. The current 18-role profile assigns four coordinators `gpt-6.1-sol`, `high` reasoning and `required` model policy; the other 14 use `hydrafusion` with Fusion-managed reasoning and no authored `reasoning-effort` or `model-policy` override. Omission does not clear inherited or external configuration or establish effective reasoning. Released VS Code 1.146.0 supports the native preference mechanism, but source inspection does not establish availability, effective selection or the active client.
+This is the single active recommendation allocation for Toolkit agents. Each row identifies one agent definition by its unchanged filename under `.github/agents/`; all 18 display names are `RPIR <existing role name>`. Phase labels Research, Plan, Implement and Review refer to the corresponding RPIR coordinators, not different agents. Its Copilot runtime ID is projected as a single scalar preference in that agent's frontmatter. The current 18-role profile assigns four coordinators `fusion`, `standard` reasoning and `preferred` model policy; the other 14 use `hydrafusion` with Fusion-managed reasoning and no authored `reasoning-effort` or `model-policy` override. Omission does not clear inherited or external configuration or establish effective reasoning. Released VS Code 1.146.0 supports the native preference mechanism, but source inspection does not establish availability, effective selection or the active client.
 
 | Agent definition | Recommended model | Reasoning policy | Selection policy |
 | --- | --- | --- | --- |
@@ -9,13 +9,13 @@ This is the single active recommendation allocation for Toolkit agents. Each row
 | `correctness-reviewer.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
 | `domain-investigator.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
 | `feasibility-investigator.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `implement.agent.md` | `gpt-6.1-sol` | High; authored override | Required |
+| `implement.agent.md` | `fusion` | Standard; authored override | Preferred |
 | `implementation-worker.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
 | `maintainability-reviewer.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `plan.agent.md` | `gpt-6.1-sol` | High; authored override | Required |
+| `plan.agent.md` | `fusion` | Standard; authored override | Preferred |
 | `requirements-analyst.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `research.agent.md` | `gpt-6.1-sol` | High; authored override | Required |
-| `review.agent.md` | `gpt-6.1-sol` | High; authored override | Required |
+| `research.agent.md` | `fusion` | Standard; authored override | Preferred |
+| `review.agent.md` | `fusion` | Standard; authored override | Preferred |
 | `script-runner.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
 | `security-reviewer.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
 | `stage-assurance.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
@@ -36,7 +36,7 @@ These distinctions preserve role classification and inform future choices; they 
 
 ## Selection, escalation and failure
 
-- Each current agent projects its profile's single native model and declared reasoning and selection policies: the four coordinators author `reasoning-effort: high` and `model-policy: required`; the 14 specialists omit both fields. Prefer native defaults, without routine task-call model overrides or parent model inheritance. Effective routing on each root and child path, actual compatibility and settings remain unverified until observations establish them.
+- Each current agent projects its profile's single native model and declared reasoning and selection policies: the four coordinators author `reasoning-effort: standard` and `model-policy: preferred`; the 14 specialists omit both fields. Prefer native defaults, without routine task-call model overrides or parent model inheritance. Effective routing on each root and child path, actual compatibility and settings remain unverified until observations establish them.
 - Apply an explicit engineer override only through an evidenced, supported path and subject to availability, cost-tier restrictions and actual permission. Do not promise universal picker precedence or remove an approved default when an override is unsupported. Report the override as an exception rather than proof of default routing.
 - Escalate directly to the appropriate coordinator or stronger profile when model capability is unlikely to resolve a scope gap. Fusion Max is not a routine default; use it only for explicit, supported task-specific escalation with engineer direction.
 - Do not substitute another tier, automatic downgrade or ordered fallback for an unavailable or incorrectly observed preference. Distinguish the assigned model from the observed effective model and actual override or fallback evidence. If effective selection is unavailable, say “effective model not observable”; if a fallback is observed but its reason is unavailable, say “fallback cause not exposed”. Missing telemetry alone neither proves fallback nor stops independent safe work. A known wrong default is not a successful default-routing observation; diagnose or disclose it. Supported overrides are exceptions, not default-routing proof; never bypass a denial.

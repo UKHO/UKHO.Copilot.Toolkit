@@ -2,7 +2,7 @@
 name: RPIR Implement
 target: github-copilot
 model: fusion
-model-policy: required
+model-policy: preferred
 reasoning-effort: standard
 description: Deliver an inspected approved Plan, including supported original-criteria Review corrections, and report validation.
 tools: ['read', 'search', 'edit', 'agent', 'execute']

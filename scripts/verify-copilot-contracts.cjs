@@ -421,13 +421,13 @@ function checkModelProfileCoverage(profile, agentPaths) {
       line !== '| --- | --- | --- | --- |');
   const profiles = new Map();
   for (const row of rows) {
-    const match = row.match(/^\| `([a-z0-9-]+\.agent\.md)` \| `(gpt-6\.1-sol|gpt-6\.1-terra|gpt-6-luna|hydrafusion)` \| ([^|]+) \| (Required|No authored override) \|$/);
+    const match = row.match(/^\| `([a-z0-9-]+\.agent\.md)` \| `(fusion|gpt-6\.1-sol|gpt-6\.1-terra|gpt-6-luna|hydrafusion)` \| ([^|]+) \| (Preferred|Required|No authored override) \|$/);
     if (!match) fail(`Unsupported model profile row: ${row}`, 'MODEL-PROFILE-001');
     const [, name, model, reasoningPolicy, selectionPolicy] = match;
     if (profiles.has(name)) fail(`Duplicate model profile: ${name}`, 'MODEL-PROFILE-001');
     const entry = { model, reasoningPolicy: reasoningPolicy.trim(), selectionPolicy };
     const fixed = coordinatorProfileFiles.has(name)
-      ? { model: 'gpt-6.1-sol', reasoningPolicy: 'High; authored override', selectionPolicy: 'Required' }
+      ? { model: 'fusion', reasoningPolicy: 'Standard; authored override', selectionPolicy: 'Preferred' }
       : specialistProfileFiles.has(name)
         ? { model: 'hydrafusion', reasoningPolicy: 'Fusion-managed; no authored override', selectionPolicy: 'No authored override' }
         : null;
@@ -454,13 +454,13 @@ function checkModelProjection(relative, values, profiles) {
   }
   const coordinator = coordinatorProfileFiles.has(path.posix.basename(relative));
   const fixed = coordinator
-    ? { model: 'gpt-6.1-sol', reasoningPolicy: 'High; authored override', selectionPolicy: 'Required' }
+    ? { model: 'fusion', reasoningPolicy: 'Standard; authored override', selectionPolicy: 'Preferred' }
     : specialistProfileFiles.has(path.posix.basename(relative))
       ? { model: 'hydrafusion', reasoningPolicy: 'Fusion-managed; no authored override', selectionPolicy: 'No authored override' }
       : null;
   if (fixed && !equal(expected, fixed)) fail(`${relative} profile differs from its fixed allocation`, 'MODEL-PROJECTION-001');
   if (coordinator) {
-    for (const [field, expectedValue] of [['reasoning-effort', 'high'], ['model-policy', 'required']]) {
+    for (const [field, expectedValue] of [['reasoning-effort', 'standard'], ['model-policy', 'preferred']]) {
       let actualValue;
       try { actualValue = parseTextScalar((values[field] || '').trim(), relative, field); }
       catch { fail(`${relative} has unsupported ${field} metadata`, 'MODEL-PROJECTION-001'); }
@@ -531,6 +531,47 @@ function checkCustomizationContracts(inventory) {
   return { artifactCount: artifacts.length, resourceCount: resources.length };
 }
 
+const nativeCoordinatorNames = ['RPIR Research', 'RPIR Plan', 'RPIR Implement', 'RPIR Review'];
+
+function checkCoordinatorNativeContracts(inventory) {
+  const results = nativeCoordinatorNames.map((name) => ({ name, error: null }));
+  let profile;
+  let manifest;
+  let lock;
+  let parsedByPath;
+  let agentNames;
+  let skillNames;
+  try {
+    const agentPaths = inventory.chatAgents;
+    parsedByPath = new Map(agentPaths.map((relative) => [
+      relative, parseFrontmatterText(readText(relative), relative)
+    ]));
+    agentNames = new Set([...parsedByPath.values()].map(({ values }) => values.name));
+    skillNames = new Set(inventory.chatSkills.map((relative) =>
+      parseFrontmatterText(readText(relative), relative).values.name));
+    profile = readText('.github/skills/rpir-agent-model-selection/references/role-profiles.md');
+    manifest = readManifest();
+    lock = JSON.parse(readText('package-lock.json'));
+  } catch (error) {
+    for (const result of results) result.error = error.contractId ? error : Object.assign(
+      new Error(error.message), { contractId: 'NATIVE-AGENT-001' });
+    return results;
+  }
+
+  for (const result of results) {
+    try {
+      checkNativeSupportMetadata(manifest, lock);
+      const relative = inventory.chatAgents.find((entry) =>
+        parsedByPath.get(entry)?.values.name === result.name);
+      if (!relative) fail(`Missing actual coordinator definition: ${result.name}`, 'NATIVE-AGENT-001');
+      checkNativeAgentContract(relative, parsedByPath.get(relative), agentNames, skillNames, profile);
+    } catch (error) {
+      result.error = error;
+    }
+  }
+  return results;
+}
+
 function report(label, error, category) {
   if (!error) {
     console.log(`${label}: PASS`);
@@ -559,11 +600,17 @@ function main() {
   }
 
   if (inventory) {
+    for (const result of checkCoordinatorNativeContracts(inventory)) {
+      failed = report(`${result.name} coordinator-native`, result.error, 'NATIVE-AGENT-001') || failed;
+    }
     try {
       const { artifactCount, resourceCount } = checkCustomizationContracts(inventory);
       failed = report(`Customization structure (${artifactCount} artifacts; ${resourceCount} Skill Markdown files)`, null, 'STRUCT-001') || failed;
     } catch (error) { failed = report('Customization structure', error, 'STRUCT-001') || failed; }
   } else {
+    for (const name of nativeCoordinatorNames) {
+      console.error(`${name} coordinator-native: NOT RUN (discovery unavailable)`);
+    }
     console.error('Customization structure: NOT RUN (discovery unavailable)');
     failed = true;
   }
@@ -587,5 +634,6 @@ module.exports = {
   checkNativeAgentContract, checkNativeSupportMetadata,
   checkLifecycleCandidatePatterns,
   checkCustomizationContracts, checkArchitectureDecisionRecordContract, checkModelAuthoringContract, checkModelProfileCoverage, checkModelProjection,
+  checkCoordinatorNativeContracts,
   parseFrontmatterText, parseHandoffs, parseStringList
 };
