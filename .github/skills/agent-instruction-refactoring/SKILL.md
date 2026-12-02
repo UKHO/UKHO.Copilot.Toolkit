@@ -1,14 +1,28 @@
 ---
 name: agent-instruction-refactoring
-description: Refactor a selected custom agent definition for clarity and maintainability while preserving its functionality. Use when asked to review and refactor an agent instruction file.
+description: Refactor one selected or named custom agent, or all agents in .github/agents, for clarity and maintainability while preserving each agent's functionality. Use for single-agent or folder-wide agent instruction refactoring.
 ---
 
 # Agent Instruction Refactoring
 Act as an expert in GitHub Copilot custom agents, agent instruction design and prompt engineering.
 
-Your task is to review and refactor the currently selected custom agent Markdown file (`.agent.md`) to improve its clarity, precision and maintainability without changing its intended functionality.
+Review and refactor the selected custom agent Markdown definition or definitions (`.agent.md`) to improve clarity, precision and maintainability without changing each agent's intended functionality.
 
 The agent has evolved over time and may contain accumulated instructions, duplicated guidance, unnecessary explanations and overlapping requirements. Treat this as a refactoring exercise, not a redesign.
+
+## Scope and invocation
+
+- **One agent:** Use the explicitly named or attached `.agent.md` file, or the currently selected agent file when no target is named.
+- **All agents:** Only when explicitly requested, inventory every `*.agent.md` file directly in `.github/agents/` in the selected repository. Include coordinators and specialists, not just agents open in the editor. Do not recurse into other folders or include archived copies.
+- An explicit all-agent request takes precedence over the currently selected file. If the repository, target or requested scope is missing, conflicting or ambiguous, clarify before editing; never assume that an unqualified request means all agents.
+- State the resolved scope and target inventory before edits. If the folder is missing, empty or inaccessible, report that limit rather than silently falling back to one file.
+- Refactor the selected definitions, not the agents' underlying implementation. This Skill grants no tools, delegation, lifecycle authority or permission to bypass the active role's boundaries.
+
+Examples:
+
+- `/agent-instruction-refactoring` with one agent file selected.
+- `/agent-instruction-refactoring Refactor .github/agents/review.agent.md`
+- `/agent-instruction-refactoring Refactor all agents in .github/agents`
 
 ## Objectives
 
@@ -61,9 +75,11 @@ Apply the following principles throughout:
 - Do not convert meaningful requirements into vague or overly implicit statements.
 
 ## Process
-Before modifying the file:
+Apply this process to every target. In all-agent mode, first read all target definitions and identify their shared resources and inter-agent contracts; then refactor one definition at a time against that baseline. Do not impose one identical outline on materially different roles.
 
-1. Read the entire agent definition and inspect relevant repository guidance, linked resources, and tests or validators that enforce its content or structure.
+Before modifying each file:
+
+1. Read the entire agent definition and inspect relevant repository guidance, linked resources, and tests or validators that enforce its content or structure. Capture its original word count and current content before editing; preserve user changes and resolve conflicting concurrent edits rather than overwriting them.
 2. Understand the agent's role, capabilities, responsibilities and constraints. Identify the normative requirements that must remain unchanged.
 3. Establish the desired structure from the engineer's stated preference or supplied example. If none is provided, use relevant local conventions and the definition's purpose to choose one coherent hierarchy; the [agent starter template](../rpir-create-copilot-agent/templates/agent.md) is an optional example of scannable headings and lists, not a required outline or content to copy. Ask only when materially different options remain.
 4. Review the whole document for structural consistency. Plan how every section fits the hierarchy before editing; do not stop after improving only the first conspicuous section unless the engineer explicitly bounded the scope. Preserve sections that already work, and be ready to explain why they need no change.
@@ -77,14 +93,16 @@ Before modifying the file:
 - Before removing procedural detail, confirm that the owning skill is explicitly listed in the agent's `skills` frontmatter. A link alone does not establish that the agent loads the skill. If loading or another behavior boundary would need to change, preserve the detail or ask rather than assume that relocation is equivalent.
 - Keep unique role identity, tools, permitted specialists, delegation, edit authority, phase boundaries, handoffs and safeguards in the agent where removing them would weaken its local contract. Do not create a new skill solely to shorten an agent; when no suitable owner exists, retain the requirement in the agent.
 
-Then refactor the existing file in place.
+Then refactor the existing file in place. Preserve its filename, identity, model settings, tools, skill-loading metadata, permitted specialists and handoff interfaces; do not normalize differences between agents merely for consistency.
 
 Do not append a rewritten version to the existing content. Replace and consolidate the existing instructions so that the final file contains one coherent definition.
 
-Treat tests and validators specifically coupled to the selected definition as related work when its structure changes. Update only the affected fixtures, selectors or assertions, preserving their behavioral intent, owner boundaries and negative detection; do not weaken checks merely to make the new structure pass. Leave unrelated tests and files unchanged.
+Treat tests and validators specifically coupled to the selected definitions as related work when their structure changes. Update only the affected fixtures, selectors or assertions, preserving their behavioral intent, owner boundaries and negative detection; do not weaken checks merely to make the new structure pass. Leave unrelated tests and files unchanged.
+
+In all-agent mode, track every inventoried file as refactored, reviewed unchanged, or blocked with a reason. Do not force edits where no improvement is justified. Retain unresolved wording rather than guessing its intent; continue independent targets where safe, and report incomplete scope honestly. Shared-resource changes remain limited to the owner clarifications above and must preserve all affected consumers, including those outside the target set.
 
 ## Validation
-After refactoring:
+After refactoring each definition:
 
 1. Check that every original responsibility and capability remains represented.
 2. Check that no important constraints or behavioural requirements have been lost. For relocated procedures, verify their complete equivalent in the owning skill/template and confirm the agent still loads the skill.
@@ -94,6 +112,8 @@ After refactoring:
 6. Review relevant tests and validators, including negative cases, and run the narrowest applicable checks when permitted.
 7. Compare results with the noted baseline. Report pre-existing failures separately from regressions, and identify checks that were unavailable or not run.
 8. Confirm that the agent's intended behaviour has not been unintentionally changed.
+
+For all-agent mode, also compare the final definitions as a set: check coordinator/specialist identities, delegation routes, phase boundaries, skill-loading dependencies and manual handoffs against the original contracts. Run shared applicable checks once over the completed batch where practical, rather than repeating identical checks for every file. Static validation and semantic inspection do not establish live runtime equivalence; report runtime checks not performed.
 
 ## Final report
 Once complete, provide a concise report containing:
@@ -105,6 +125,11 @@ Once complete, provide a concise report containing:
 - **Structural improvements**
 - **Any ambiguities or contradictions that could not be resolved confidently**
 - **Confirmation that existing functionality and constraints have been preserved**
+
+Use the same word-count method before and after, and calculate percentage reduction as `(original - refactored) / original * 100`; report an empty original as not applicable rather than dividing by zero. A necessary increase is not a failure.
+
+For all-agent mode, provide a compact per-agent table with disposition, original/refactored word counts and percentage reduction, followed by totals and the aggregate percentage calculated from total words, not the average of percentages. Include unchanged and blocked files, identify any unavailable final counts, and do not claim a complete aggregate reduction when counts are missing. Summarize common improvements once, then list agent-specific issues, validation outcomes and remaining limits.
+
 Do not modify unrelated files.
 
 Do not introduce new functionality.
