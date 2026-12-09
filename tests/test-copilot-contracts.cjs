@@ -369,7 +369,7 @@ const explicitFalseHeaders = new Map([...skillHeaders].map(([pathValue, parsedVa
 explicitFalseHeaders.get('.github/skills/rpir-create-copilot-skill/SKILL.md').values['disable-model-invocation'] = 'false';
 assert.doesNotThrow(() => contracts.checkMenuPolicy(inventory, explicitFalseHeaders));
 const actualPayload = contracts.skillMarkdownResources(inventory);
-assert.equal(actualPayload.length, 49, 'all repository payload files remain discoverable');
+assert.equal(actualPayload.length, 50, 'all repository payload files remain discoverable');
 for (const relative of [...inventory.chatAgents, ...inventory.chatInstructions, ...actualPayload]) {
   assert.doesNotThrow(() => contracts.checkLocalLinks(relative, readArtifact(relative)), `actual links in ${relative}`);
 }
@@ -445,10 +445,7 @@ for (const name of ['rpir-research', 'rpir-implement', 'rpir-plan', 'rpir-remedi
   assert.equal(values['user-invocable'], 'true');
   assert.equal(values['disable-model-invocation'], 'true');
   assert.doesNotThrow(() => contracts.checkLocalLinks(skill, text));
-  const broken = text.replace('](../', '](../skills/');
-  assert.notEqual(broken, text, `${name} must include a sibling Skill link`);
-  assertRejected(`${name} retains a pre-migration relative link`,
-    () => contracts.checkLocalLinks(skill, broken), /local link does not resolve/);
+  assert.ok(!text.includes('](../'), `${name} must name sibling Skills as plain references, not links`);
 }
 const researchEntry = '.github/skills/rpir-research/SKILL.md';
 assert.ok(sourceManifest.files.includes(path.posix.dirname(researchEntry)), 'actual Research payload root is listed');
@@ -1080,7 +1077,7 @@ assert.equal(typeof prepareVsix.applyConfirmedReleaseInputs, 'function');
 const actualBoundary = require('../scripts/verify-vsix-boundary.cjs').readManifest();
 assert.deepEqual(actualBoundary.contributions.filter(({ name }) => name === 'chatSkills')
   .map(({ relative }) => relative), distributed.chatSkills, 'actual source-only boundary contribution parity');
-assert.equal([...actualBoundary.boundary].filter((relative) => relative.startsWith('.github/skills/')).length, 48,
+assert.equal([...actualBoundary.boundary].filter((relative) => relative.startsWith('.github/skills/')).length, 49,
   'all distributed payload files are selected');
 assert.ok(![...actualBoundary.boundary].some((relative) => relative.startsWith(`${localSkillRoot}/`)),
   'actual source-only boundary excludes all refactoring payload');
