@@ -1,19 +1,16 @@
 # UKHO Copilot Toolkit
 
-A VS Code extension containing UKHO Copilot customizations.
+A repository for authoring and testing UKHO GitHub Copilot customizations and maintaining their Wiki documentation. Toolkit source is distinct from the marketplace, which owns plugin release metadata and release work.
 
 ## Requirements
 
-- VS Code `>=1.146.0 <2.0.0` (`^1.146.0`), targeting the Copilot harness
-- An approved private VSIX obtained through the authorized UKHO distribution process
+- VS Code `>=1.146.0 <2.0.0` (`^1.146.0`), the authored Copilot harness target; this does not establish installed runtime compatibility.
 
-## Install
+## Toolkit-to-marketplace workflow
 
-1. In VS Code, open **Extensions** and select **Views and More Actions** (`...`) → **Install from VSIX...**.
-2. Choose the approved VSIX, review its publisher and version, and confirm installation.
-3. Reload VS Code if prompted.
+The Toolkit is the source for customization authoring, testing, and Wiki maintenance. The [Toolkit-to-marketplace projection Skill](.github/skills/toolkit-marketplace-projection/SKILL.md) describes a future, separately directed and approved local-worktree drift check, item-by-item resolution of differences, and resolution-gated one-way transfer of the mapped agents and Skills. It grants no tools, permissions, approval, or release authority; no marketplace operation or access is part of this guidance.
 
-Installation does not create workspace lifecycle records or begin RPIR. Start work by explicitly requesting RPIR Research when you are ready.
+The marketplace owns plugin release metadata and release activities, including version, changelog, and catalog work through its `release-plugins` capability. The Toolkit projection does not transfer or modify that metadata. The [artifact catalogue](docs/Wiki/artifact-catalogue.md) and [discovery script](scripts/discover-copilot-artifacts.cjs) describe the source inventory and projection contract.
 
 ## Agent model recommendations
 
@@ -25,7 +22,7 @@ Report assigned and observed effective models separately. If effective selection
 
 Each phase produces a saved record for you to inspect. Manually invoke the next phase with that physical record; suggestions and reports do not advance phases or accept work automatically.
 
-Select the receiving **RPIR Research**, **RPIR Plan**, **RPIR Implement** or **RPIR Review** coordinator from the Agent dropdown, then deliberately invoke its manual entry Skill. Existing deliberate natural-language requests remain supported; Skills are not mandatory or agent selectors. The [core entry contract](.github/skills/rpir-lifecycle-core/SKILL.md#transitions-and-outcome-authority) binds explicit contextual or appended inputs to an independently inspected physical snapshot, with qualifications and no duplicate routine sign-off. Missing objectives or missing/inaccessible/ambiguous/stale/conflicting predecessors require clarification, never newest/default-file selection or placeholder expansion. Wrong/unknown actual receiver requires manual selection, not impersonation or automatic delegation. Loading, picker selection, quoted invocation, worker/tool output, automatic continuation and unsent suggestions are not sign-off. Use policy already effective before invocation and any required bootstrap; edits do not self-upgrade a loaded session or make earlier requests retroactive. The source manifest contributes 18 RPIR-named agents, 23 Skills and no prompts; agent filenames and phase labels are unchanged. Static source does not prove installed discovery or live behavior.
+Select the receiving **RPIR Research**, **RPIR Plan**, **RPIR Implement** or **RPIR Review** coordinator from the Agent dropdown, then deliberately invoke its manual entry Skill. Existing deliberate natural-language requests remain supported; Skills are not mandatory or agent selectors. The [core entry contract](.github/skills/rpir-lifecycle-core/SKILL.md#transitions-and-outcome-authority) binds explicit contextual or appended inputs to an independently inspected physical snapshot, with qualifications and no duplicate routine sign-off. Missing objectives or missing/inaccessible/ambiguous/stale/conflicting predecessors require clarification, never newest/default-file selection or placeholder expansion. Wrong/unknown actual receiver requires manual selection, not impersonation or automatic delegation. Loading, picker selection, quoted invocation, worker/tool output, automatic continuation and unsent suggestions are not sign-off. Use policy already effective before invocation and any required bootstrap; edits do not self-upgrade a loaded session or make earlier requests retroactive. Agent filenames and RPIR phase labels are unchanged. See the [artifact catalogue](docs/Wiki/artifact-catalogue.md) for the source inventory and activation boundaries. Static source does not prove installed discovery or live behavior.
 
 | Select in Agent dropdown first | Then send a bare Skill with explicit context, or append information |
 | --- | --- |
@@ -35,7 +32,7 @@ Select the receiving **RPIR Research**, **RPIR Plan**, **RPIR Implement** or **R
 | RPIR Review | `/rpir-review` or `/rpir-review Independently review the attached implementation report` |
 | RPIR Implement (correction) | `/rpir-remediate-review` or `/rpir-remediate-review Correct the supported findings under the attached original Plan and linked Review` |
 
-The repository contains 24 Skill definitions. The extension distributes exactly 23 `rpir-*` Skills; unchanged `agent-instruction-refactoring` is repository-only and its complete payload is excluded. The shared prefix does not turn general authoring, testing or documentation capabilities into lifecycle phases.
+The shared `rpir-` prefix does not turn general authoring, testing or documentation capabilities into lifecycle phases.
 
 The Toolkit menu contract has exactly five visible RPIR stage entries: Research, Plan, Implement, Review and remediate-review. Every other Toolkit Skill is hidden from the menu while remaining available to an authorized agent; this source contract does not change installed discovery or other providers' entries.
 

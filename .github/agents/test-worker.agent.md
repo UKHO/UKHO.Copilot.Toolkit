@@ -1,7 +1,7 @@
 ---
 name: RPIR Test Worker
 target: github-copilot
-model: fusion
+model: hydrafusion
 description: Prepare or assess tests and verification cases for an approved implementation without changing repository files or running commands.
 user-invocable: false
 tools: ['read', 'search']

@@ -315,6 +315,9 @@ FakesAssemblies/
 .ntvs_analysis.dat
 node_modules/
 
+# Retained local test output
+/.test-staging/
+
 # Visual Studio 6 build log
 *.plg
 
@@ -421,9 +424,6 @@ FodyWeavers.xsd
 # Local History for Visual Studio Code
 .history/
 
-# Built Visual Studio Code Extensions
-*.vsix
-
 # Windows Installer files from build outputs
 *.cab
 *.msi
@@ -434,9 +434,6 @@ FodyWeavers.xsd
 # Local lifecycle documentation
 /docs/planning/
 /docs/delivery/
-
-# Retain only the latest owned test run outside maintained test sources.
-/.test-staging/
 
 # Legacy retained mutation-suite stages; migration remains separately guarded.
 /scripts/.rpir-contracts-*/

@@ -13,7 +13,7 @@ description: Bounded Wiki maintenance, source verification and navigation checks
 
 - Start with the approved documentation outcome, intended pages and relevant canonical sources; check nearby links for necessary in-outcome repairs.
 - Read the [Wiki maintenance skill](../../.github/skills/rpir-wiki-maintenance/SKILL.md), [Wiki page template](../../.github/skills/rpir-wiki-maintenance/templates/wiki-page.md), and [Wiki validation checklist](../../.github/skills/rpir-wiki-maintenance/references/wiki-validation-checklist.md).
-- Treat `.github/` policy, lifecycle records, manifest data, and artifact metadata as canonical sources rather than copying their bodies into Wiki pages.
+- Treat `.github/` policy, the artifact-discovery and projection contract, and lifecycle records as canonical sources rather than copying their bodies into Wiki pages. `package.json` is private Node tooling metadata, not the contributor artifact inventory.
 
 ## Content
 
@@ -29,16 +29,16 @@ The existing root and page inventory are:
 - `docs/Wiki/artifact-catalogue.md`
 - `docs/Wiki/keeping-the-wiki-current.md`
 
-`README.md` provides inbound navigation outside `docs/Wiki/`. For an approved maintenance outcome, an anticipated page list is not an automatic exhaustive whitelist: inspect and repair necessary related existing pages, index entries and links within that outcome, preserving unrelated work and reporting actual changes. New requirements, materially changed reader behavior or additional external effects need an engineer decision. Future **new Wiki creation** requires an explicit engineer-selected repository-contained non-lifecycle parent, with the exact root derived as `<selected-parent>/Wiki/` and pages, index and navigation intent in the approved scope. Never infer a parent, create a lifecycle-namespaced Wiki or silently start hosted-Wiki integration, commands or packaging work.
+`README.md` provides inbound navigation outside `docs/Wiki/`. For an approved maintenance outcome, an anticipated page list is not an automatic exhaustive whitelist: inspect and repair necessary related existing pages, index entries and links within that outcome, preserving unrelated work and reporting actual changes. New requirements, materially changed reader behavior or additional external effects need an engineer decision. Future **new Wiki creation** requires an explicit engineer-selected repository-contained non-lifecycle parent, with the exact root derived as `<selected-parent>/Wiki/` and pages, index and navigation intent in the approved scope. Never infer a parent, create a lifecycle-namespaced Wiki or silently start hosted-Wiki integration, commands or external release work.
 
 ### Canonical sources and source verification
 
 1. Identify the claim, navigation destination, or inventory entry that needs maintenance.
-2. Verify material facts against the owning canonical source: `.github/` policy and skills for operational rules, `package.json` for manifest and packaging inventory, and lifecycle records for their own authority and status.
+2. Verify material facts against the owning canonical source: `.github/` policy and Skills for operational rules, `scripts/discover-copilot-artifacts.cjs` for the discovered artifact inventory and projection mapping, and lifecycle records for their own authority and status. Consult `package.json` only for its private tooling metadata and test scripts.
 3. Link to the source with a repository-relative path; summarize only what readers need and do not reproduce artifact bodies or silently reinterpret policy.
 4. When a source is missing, contradictory, inaccessible or materially uncertain, investigate the gap and ask about an engineer-owned decision rather than inventing a value; continue unaffected safe maintenance. During a deliberate `.github` disablement, inspect the corresponding `.github-old` working source but keep canonical Wiki links pointing to the intended post-rename `.github` destination; resolve those links after reactivation.
 
-For the artifact inventory, compare every listed path and activation model with the current `package.json` arrays and the corresponding `.github` metadata. Recheck the distinction between source artifacts and manifest-contributed artifacts. Keep repository Run Books under `docs/run-books/` as human-readable guidance outside the Wiki, not RPIR Script Runner selection input.
+For the artifact inventory, compare each listed path and activation model with the discovery script, its exact projection mapping and exclusions, and the corresponding `.github` metadata. Distinguish Toolkit source artifacts from mapped projection content and marketplace-owned release metadata. Keep repository Run Books under `docs/run-books/` as human-readable guidance outside the Wiki, not RPIR Script Runner selection input.
 
 ### Relative navigation and page anatomy
 
@@ -60,7 +60,7 @@ Before completion, manually:
 5. compare each material claim with its canonical source and check for duplication, contradiction, or staleness;
 6. inspect the final changed-file set for unapproved new scope, scripts, tools, package or remote integration.
 
-Use manual inspection when automated checks are unavailable; permitted local validation can use an actually available capability without a mandatory Runner route. Report which Markdown, link, rendered-site, installed-behavior and hosted-Wiki checks were performed, failed, unavailable or not run. Neither the VSIX packaging scripts nor static checks prove installed or hosted-Wiki behavior.
+Use manual inspection when automated checks are unavailable; permitted local validation can use an actually available capability without a mandatory Runner route. Report which Markdown, link, rendered-site, installed-behavior and hosted-Wiki checks were performed, failed, unavailable or not run. Static checks do not prove installed or hosted-Wiki behavior.
 
 ## Canonical references
 
@@ -72,7 +72,7 @@ Use manual inspection when automated checks are unavailable; permitted local val
 ## Related links
 
 - [Artifact catalogue](artifact-catalogue.md) — current paths, purposes, activation models, and maintenance triggers.
-- [VSIX packaging Run Book](../run-books/vsix-packaging.md) — packaging-specific human guidance and independently checked metadata, outside ordinary Wiki upkeep scope.
+- [Toolkit-to-marketplace projection Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md) — future local projection scope and safeguards; not authority for marketplace access or release activity.
 
 ## Next steps
 

@@ -1,7 +1,7 @@
 ---
 name: RPIR Feasibility Investigator
 target: github-copilot
-model: fusion
+model: hydrafusion
 description: Assess implementation feasibility, dependencies, compatibility constraints, and unresolved risks for a delegated development request.
 user-invocable: false
 tools: ['read', 'search', 'web']

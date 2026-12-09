@@ -13,7 +13,7 @@
 
 ## Scope and exclusions
 
-This Wiki covers the repository's `.github` instructions, skills, prompts, agents, and related RPIR concepts. It excludes extension implementation, VSIX packaging procedures, publishing, hosted-Wiki integration, authentication, commands, and external automation; packaging guidance is maintained separately as a repository Run Book.
+This Wiki covers Toolkit customization authoring and testing, Wiki maintenance, and related RPIR concepts. The Toolkit is the source; the marketplace separately owns plugin release metadata and release work. The future one-way local projection is described by the [Toolkit-to-marketplace projection Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md); it does not authorize marketplace access or release activity.
 
 ## Use the Toolkit
 
@@ -26,6 +26,7 @@ This Wiki covers the repository's `.github` instructions, skills, prompts, agent
 - [Maintain the Toolkit](maintain-the-toolkit.md) — Follow the maintainer route for safe, focused customization changes.
 - [Artifact catalogue](artifact-catalogue.md) — Locate the current customization artifacts and their canonical paths.
 - [Keeping the Wiki current](keeping-the-wiki-current.md) — Maintain Wiki pages using bounded targets, canonical sources, and navigation checks.
+- [Toolkit-to-marketplace projection Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md) — Read the scope and safeguards for a separately directed, approved local projection.
 
 ## Canonical references
 
@@ -36,7 +37,6 @@ This Wiki covers the repository's `.github` instructions, skills, prompts, agent
 
 ## Related links
 
-- [VSIX packaging Run Book](../run-books/vsix-packaging.md) — Repository-maintainer packaging guidance and verification metadata, kept separate from the Wiki scope.
 - [Changelog](../../CHANGELOG.md) — Release history for the Toolkit.
 
 ## Next steps

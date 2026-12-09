@@ -4,12 +4,49 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
+const projectionContract = {
+  agents: {
+    sourceDirectory: '.github/agents',
+    fileSuffix: '.agent.md',
+    destinationDirectory: 'com.github.copilot/agents',
+    linkRewrite: { from: '](../skills/', to: '](../../skills/' }
+  },
+  skills: {
+    sourceDirectory: '.github/skills',
+    manifestName: 'SKILL.md',
+    destinationDirectory: 'skills',
+    excludedSkillManifests: [
+      '.github/skills/agent-instruction-refactoring/SKILL.md',
+      '.github/skills/toolkit-marketplace-projection/SKILL.md'
+    ]
+  },
+  lifecycleInstruction: {
+    sourcePath: '.github/instructions/lifecycle-records.instructions.md',
+    representedBySkillReference: '.github/skills/rpir-lifecycle-core/references/lifecycle-records.md'
+  },
+  marketplaceOwned: {
+    paths: ['plugin.json', 'README.md', 'CHANGELOG.md', 'LICENSE'],
+    areas: ['catalog data']
+  }
+};
 const classes = [
   { name: 'chatInstructions', directory: '.github/instructions', suffix: '.instructions.md', kind: 'file' },
-  { name: 'chatAgents', directory: '.github/agents', suffix: '.agent.md', kind: 'file' },
+  {
+    name: 'chatAgents',
+    directory: projectionContract.agents.sourceDirectory,
+    suffix: projectionContract.agents.fileSuffix,
+    kind: 'file'
+  },
   { name: 'chatPromptFiles', directory: '.github/prompts', suffix: '.prompt.md', kind: 'file', optional: true },
-  { name: 'chatSkills', directory: '.github/skills', suffix: 'SKILL.md', kind: 'skill' }
+  {
+    name: 'chatSkills',
+    directory: projectionContract.skills.sourceDirectory,
+    suffix: projectionContract.skills.manifestName,
+    kind: 'skill'
+  }
 ];
+const excludedSkillPaths = new Set(projectionContract.skills.excludedSkillManifests);
+const excludedSkillPath = projectionContract.skills.excludedSkillManifests[0];
 
 function fail(message) {
   throw new Error(message);
@@ -24,7 +61,7 @@ function normalize(relative) {
   if (relative.split('/').includes('..')) fail(`Path traversal is not allowed: ${relative}`);
   const normalized = path.posix.normalize(relative.replace(/^\.\//, ''));
   if (!normalized || normalized === '.' || normalized.startsWith('../') || normalized.startsWith('/') || normalized.includes('/../')) {
-    fail(`Path is not extension-root-relative: ${relative}`);
+    fail(`Path is not repository-root-relative: ${relative}`);
   }
   return normalized;
 }
@@ -113,24 +150,47 @@ function discoverSkills(definition) {
   return result;
 }
 
-// Repository discovery stays complete. Only this exact repository-only Skill
-// is excluded from extension contributions and their complete payload roots.
-function distributionInventory(inventory) {
-  return {
-    ...inventory,
-    chatSkills: inventory.chatSkills.filter((relative) =>
-      relative !== '.github/skills/agent-instruction-refactoring/SKILL.md')
-  };
-}
-
-function skillPayloadRoots(contributions) {
-  if (!Array.isArray(contributions)) fail('Skill contributions must be an array');
-  const roots = contributions.map((contribution) => {
-    const relative = normalize(contribution);
-    if (!relative.endsWith('/SKILL.md')) fail(`Skill contribution must identify SKILL.md: ${relative}`);
+function skillPayloadRoots(skillPaths) {
+  if (!Array.isArray(skillPaths)) fail('Skill paths must be an array');
+  const roots = skillPaths.map((skillPath) => {
+    const relative = normalize(skillPath);
+    if (!relative.endsWith('/SKILL.md')) fail(`Skill inventory path must identify SKILL.md: ${relative}`);
     return path.posix.dirname(relative);
   });
   return [...new Set(roots)].sort(compare);
+}
+
+function projectArtifactPath(sourcePath) {
+  const relative = normalize(sourcePath);
+  const agentPrefix = `${projectionContract.agents.sourceDirectory}/`;
+  if (relative.startsWith(agentPrefix)) {
+    const name = relative.slice(agentPrefix.length);
+    if (name.includes('/') || !name.endsWith(projectionContract.agents.fileSuffix)) return null;
+    return `${projectionContract.agents.destinationDirectory}/${name}`;
+  }
+
+  const skillPrefix = `${projectionContract.skills.sourceDirectory}/`;
+  if (relative.startsWith(skillPrefix)) {
+    const excludedRoot = projectionContract.skills.excludedSkillManifests
+      .map((manifest) => `${path.posix.dirname(manifest)}/`)
+      .find((prefix) => relative.startsWith(prefix));
+    if (excludedRoot) return null;
+    const payloadPath = relative.slice(skillPrefix.length);
+    return payloadPath ? `${projectionContract.skills.destinationDirectory}/${payloadPath}` : null;
+  }
+  return null;
+}
+
+function transformProjectionContent(sourcePath, content) {
+  if (typeof content !== 'string') fail('Projection content must be text');
+  const relative = normalize(sourcePath);
+  const destination = projectArtifactPath(relative);
+  if (destination === null) return null;
+  if (relative.startsWith(`${projectionContract.agents.sourceDirectory}/`)) {
+    const { from, to } = projectionContract.agents.linkRewrite;
+    return content.split(from).join(to);
+  }
+  return content;
 }
 
 function discover() {
@@ -138,12 +198,15 @@ function discover() {
   const seen = new Set();
   for (const definition of classes) {
     const values = definition.kind === 'skill' ? discoverSkills(definition) : discoverFiles(definition);
-    values.sort(compare);
-    for (const value of values) {
-      if (seen.has(value)) fail(`Duplicate normalized contribution path: ${value}`);
+    const included = definition.kind === 'skill'
+      ? values.filter((value) => !excludedSkillPaths.has(value))
+      : values;
+    included.sort(compare);
+    for (const value of included) {
+      if (seen.has(value)) fail(`Duplicate normalized artifact path: ${value}`);
       seen.add(value);
     }
-    inventory[definition.name] = values;
+    inventory[definition.name] = included;
   }
   return inventory;
 }
@@ -157,4 +220,15 @@ if (require.main === module) {
   }
 }
 
-module.exports = { classes, discover, distributionInventory, inspectPath, normalize, root, skillPayloadRoots };
+module.exports = {
+  classes,
+  discover,
+  excludedSkillPath,
+  inspectPath,
+  normalize,
+  projectArtifactPath,
+  projectionContract,
+  root,
+  skillPayloadRoots,
+  transformProjectionContent
+};

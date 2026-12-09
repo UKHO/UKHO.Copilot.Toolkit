@@ -1,7 +1,7 @@
 ---
 name: RPIR Validation Worker
 target: github-copilot
-model: fusion
+model: hydrafusion
 description: Perform read-only structural and manual validation of an implementation against its approved plan and report evidence-backed gaps.
 user-invocable: false
 tools: ['read', 'search']

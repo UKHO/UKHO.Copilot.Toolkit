@@ -1,7 +1,7 @@
 ---
 name: RPIR Codebase Investigator
 target: github-copilot
-model: fusion
+model: hydrafusion
 description: Inspect repository files and documentation for existing patterns, symbols, and constraints relevant to a delegated research question.
 user-invocable: false
 tools: ['read', 'search']

@@ -2,7 +2,9 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { classes, discover, distributionInventory, inspectPath, normalize, root, skillPayloadRoots } = require('./discover-copilot-artifacts.cjs');
+const {
+  classes, discover, inspectPath, normalize, projectionContract, root, skillPayloadRoots
+} = require('./discover-copilot-artifacts.cjs');
 
 const coordinatorTools = {
   'RPIR Research': ['read', 'search', 'web', 'edit', 'edit/createDirectory', 'agent', 'execute'],
@@ -11,6 +13,16 @@ const coordinatorTools = {
   'RPIR Review': ['read', 'search', 'edit', 'agent', 'execute']
 };
 const promptRoutes = { plan: 'RPIR Plan', implement: 'RPIR Implement', review: 'RPIR Review', 'remediate-review': 'RPIR Implement' };
+function includeExcludedSkills(inventory) {
+  return {
+    ...inventory,
+    chatSkills: [...new Set([
+      ...inventory.chatSkills,
+      ...projectionContract.skills.excludedSkillManifests
+    ])].sort()
+  };
+}
+
 const workerTools = {
   'RPIR Architecture Analyst': ['read', 'search'], 'RPIR Codebase Investigator': ['read', 'search'],
   'RPIR Correctness Reviewer': ['read', 'search'], 'RPIR Domain Investigator': ['read', 'search', 'web'],
@@ -177,13 +189,6 @@ function checkNativeAgentContract(relative, parsed, agentNames, skillNames, prof
   return true;
 }
 
-function checkNativeSupportMetadata(manifest, lock) {
-  if (manifest?.engines?.vscode !== '^1.146.0' || lock?.packages?.['']?.engines?.vscode !== '^1.146.0') {
-    fail('Manifest and root lockfile must both target ^1.146.0', 'NATIVE-SUPPORT-001');
-  }
-  return true;
-}
-
 function checkLocalLinks(relative, text) {
   const pattern = /!?\[[^\]]*\]\(\s*(<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)/g;
   for (const match of text.matchAll(pattern)) {
@@ -208,41 +213,6 @@ function checkLocalLinks(relative, text) {
     try { ({ stat } = inspectPath(path.relative(root, resolved))); }
     catch (error) { fail(`${relative} local link does not resolve to a supported file: ${destination} (${error.message})`); }
     if (!stat.isFile()) fail(`${relative} local link does not resolve to a regular file: ${destination}`);
-  }
-}
-
-function readManifest() {
-  let manifest;
-  try { manifest = JSON.parse(readText('package.json')); }
-  catch (error) { fail(`Cannot parse package.json: ${error.message}`, 'PARITY-INPUT-001'); }
-  if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest) || !Array.isArray(manifest.files) || !manifest.contributes || typeof manifest.contributes !== 'object') {
-    fail('package.json must contain files and contributes objects', 'PARITY-INPUT-001');
-  }
-  for (const entry of manifest.files) {
-    if (typeof entry !== 'string') fail('package.json files entries must be strings', 'PARITY-001');
-    try { normalize(entry); }
-    catch (error) { fail(`package.json files contains an invalid path: ${error.message}`, 'PARITY-001'); }
-  }
-  return manifest;
-}
-
-function checkManifestParity(manifest, inventory) {
-  inventory = distributionInventory(inventory);
-  const roots = classes.map((definition) => definition.directory);
-  const controlled = (relative) => roots.some((directory) => relative === directory || relative.startsWith(`${directory}/`));
-  const expectedFiles = classes.flatMap((definition) => (
-    definition.kind === 'skill' ? skillPayloadRoots(inventory[definition.name]) : inventory[definition.name]
-  ));
-  const actualFiles = manifest.files.filter((entry) => controlled(normalize(entry)));
-  if (!equal(actualFiles, expectedFiles)) fail('package.json controlled files do not match shared discovery inventory', 'PARITY-001');
-  for (const definition of classes) {
-    const entries = manifest.contributes[definition.name];
-    if (!Array.isArray(entries)) fail(`package.json contributes.${definition.name} must be an array`, 'PARITY-001');
-    const actual = entries.map((entry) => {
-      if (!entry || typeof entry !== 'object' || Array.isArray(entry) || typeof entry.path !== 'string') fail(`package.json contributes.${definition.name} has an invalid path`, 'PARITY-001');
-      return normalize(entry.path);
-    });
-    if (!equal(actual, inventory[definition.name])) fail(`package.json contributes.${definition.name} does not match shared discovery inventory`, 'PARITY-001');
   }
 }
 
@@ -302,7 +272,7 @@ const stageMenuPaths = new Map([
 ]);
 
 // Shared per-path menu invariant over full physical discovery, including
-// repository-only Skills before distribution filtering.
+// Toolkit-only Skills.
 function checkMenuPolicy(inventory, parsedByPath) {
   const discovered = new Set(inventory.chatSkills);
   for (const [relative, name] of stageMenuPaths) {
@@ -377,7 +347,7 @@ function skillMarkdownResources(inventory) {
 // Keep this callable independently of unrelated model/policy diagnostics.
 function checkSkillInventory(inventory) {
   const skillsDirectory = '.github/skills';
-  const skillRoots = skillPayloadRoots(inventory.chatSkills);
+  const skillRoots = skillPayloadRoots(includeExcludedSkills(inventory).chatSkills);
   let directoryCount = 0;
   let fileCount = 0;
   const reject = (message) => fail(message, 'SKILL-INVENTORY-001');
@@ -518,6 +488,7 @@ function checkModelProjection(relative, values, profiles) {
 }
 
 function checkCustomizationContracts(inventory) {
+  inventory = includeExcludedSkills(inventory);
   const artifacts = classes.flatMap((definition) => inventory[definition.name]);
   const parsedByPath = new Map();
   const names = new Map();
@@ -528,7 +499,7 @@ function checkCustomizationContracts(inventory) {
       const description = parseTextScalar((parsed.values.description || '').trim(), relative, 'description');
       if (!description.trim()) fail(`${relative} must declare a non-empty text description`);
     }
-    if (names.has(parsed.values.name)) fail(`Duplicate contributed customization name ${parsed.values.name}: ${names.get(parsed.values.name)} and ${relative}`);
+    if (names.has(parsed.values.name)) fail(`Duplicate customization name ${parsed.values.name}: ${names.get(parsed.values.name)} and ${relative}`);
     names.set(parsed.values.name, relative);
     parsedByPath.set(relative, parsed);
   }
@@ -540,7 +511,6 @@ function checkCustomizationContracts(inventory) {
   const nativeProfile = readText('.github/skills/rpir-agent-model-selection/references/role-profiles.md');
   const skillNames = new Set(inventory.chatSkills.map((relative) => parsedByPath.get(relative).values.name));
   const nativeAgentNames = new Set(agentPaths.map((relative) => parsedByPath.get(relative).values.name));
-  checkNativeSupportMetadata(readManifest(), JSON.parse(readText('package-lock.json')));
   for (const relative of agentPaths) {
     checkNativeAgentContract(relative, parsedByPath.get(relative), nativeAgentNames, skillNames, nativeProfile);
   }
@@ -579,10 +549,9 @@ function checkCustomizationContracts(inventory) {
 const nativeCoordinatorNames = ['RPIR Research', 'RPIR Plan', 'RPIR Implement', 'RPIR Review'];
 
 function checkCoordinatorNativeContracts(inventory) {
+  inventory = includeExcludedSkills(inventory);
   const results = nativeCoordinatorNames.map((name) => ({ name, error: null }));
   let profile;
-  let manifest;
-  let lock;
   let parsedByPath;
   let agentNames;
   let skillNames;
@@ -595,8 +564,6 @@ function checkCoordinatorNativeContracts(inventory) {
     skillNames = new Set(inventory.chatSkills.map((relative) =>
       parseFrontmatterText(readText(relative), relative).values.name));
     profile = readText('.github/skills/rpir-agent-model-selection/references/role-profiles.md');
-    manifest = readManifest();
-    lock = JSON.parse(readText('package-lock.json'));
   } catch (error) {
     for (const result of results) result.error = error.contractId ? error : Object.assign(
       new Error(error.message), { contractId: 'NATIVE-AGENT-001' });
@@ -605,7 +572,6 @@ function checkCoordinatorNativeContracts(inventory) {
 
   for (const result of results) {
     try {
-      checkNativeSupportMetadata(manifest, lock);
       const relative = inventory.chatAgents.find((entry) =>
         parsedByPath.get(entry)?.values.name === result.name);
       if (!relative) fail(`Missing actual coordinator definition: ${result.name}`, 'NATIVE-AGENT-001');
@@ -630,29 +596,22 @@ function report(label, error, category) {
 function main() {
   let failed = false;
   let inventory;
-  let manifest;
-  try { inventory = discover(); }
-  catch (error) { failed = report('Discovery', error, 'DISCOVERY-001'); }
-  try { manifest = readManifest(); }
-  catch (error) { failed = report('Manifest input', error, 'PARITY-INPUT-001') || failed; }
-
-  if (manifest && inventory) {
-    try { checkManifestParity(manifest, inventory); failed = report('Manifest/discovery parity', null, 'PARITY-001') || failed; }
-    catch (error) { failed = report('Manifest/discovery parity', error, 'PARITY-001') || failed; }
-  } else {
-    console.error('Manifest/discovery parity: NOT RUN (required input unavailable)');
-    failed = true;
+  try {
+    inventory = discover();
+    failed = report('Discovery', null, 'DISCOVERY-001') || failed;
   }
+  catch (error) { failed = report('Discovery', error, 'DISCOVERY-001'); }
 
   if (inventory) {
     for (const result of checkCoordinatorNativeContracts(inventory)) {
       failed = report(`${result.name} coordinator-native`, result.error, 'NATIVE-AGENT-001') || failed;
     }
     try {
-      const parsedByPath = new Map(inventory.chatSkills.map((relative) => [
+      const contractInventory = includeExcludedSkills(inventory);
+      const parsedByPath = new Map(contractInventory.chatSkills.map((relative) => [
         relative, parseFrontmatterText(readText(relative), relative)
       ]));
-      failed = report('Menu policy', !checkMenuPolicy(inventory, parsedByPath) ? new Error('Menu policy failed') : null, 'MENU-POLICY-001') || failed;
+      failed = report('Menu policy', !checkMenuPolicy(contractInventory, parsedByPath) ? new Error('Menu policy failed') : null, 'MENU-POLICY-001') || failed;
     } catch (error) {
       failed = report('Menu policy', error, 'MENU-POLICY-001') || failed;
     }
@@ -682,9 +641,9 @@ if (require.main === module) {
 }
 
 module.exports = {
-  checkAgentMetadata, checkLocalLinks, checkManifestParity, checkPromptMetadata,
+  checkAgentMetadata, checkLocalLinks, checkPromptMetadata,
   checkManualEntryContracts, checkMenuPolicy, checkSkillIdentities, skillMarkdownResources, checkSkillInventory,
-  checkNativeAgentContract, checkNativeSupportMetadata,
+  checkNativeAgentContract,
   checkLifecycleCandidatePatterns,
   checkCustomizationContracts, checkArchitectureDecisionRecordContract, checkModelAuthoringContract, checkModelProfileCoverage, checkModelProjection,
   checkCoordinatorNativeContracts,

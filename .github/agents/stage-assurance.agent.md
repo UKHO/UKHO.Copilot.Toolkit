@@ -1,7 +1,7 @@
 ---
 name: RPIR Stage Assurance
 target: github-copilot
-model: fusion
+model: hydrafusion
 description: Provide an advisory evidence review of an RPIR stage draft's completeness, traceability, authority boundaries, unresolved issues, and intended manual handback.
 user-invocable: false
 tools: ['read', 'search']

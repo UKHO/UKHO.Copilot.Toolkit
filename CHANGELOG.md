@@ -4,6 +4,10 @@ All notable releases of the UKHO Copilot Toolkit are documented here. Versions f
 
 ## Unreleased
 
+### VSIX retirement
+
+- Retired VSIX packaging and its tooling. The earlier VSIX was used only for maintainer testing and was never distributed.
+
 ### 1.0.0 review candidate
 
 - This is a private, undistributed review candidate named `ukho-copilot-toolkit-1.0.0.vsix`; manual testing and publication remain separate human activities. Candidate attempts are retained independently under `Releases/YYYY-MM-DD/HHmmssZ-<unique-id>/`, so a new attempt does not replace or inherit verification from an older one. The 1.0.0 major version includes the breaking changes below, consistent with the README's versioning convention.

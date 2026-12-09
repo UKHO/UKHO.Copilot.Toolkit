@@ -1,7 +1,7 @@
 ---
 name: RPIR Maintainability Reviewer
 target: github-copilot
-model: fusion
+model: hydrafusion
 description: Review an implementation for clarity, duplication, discoverability, consistency, and long-term maintenance risks.
 user-invocable: false
 tools: ['read', 'search']

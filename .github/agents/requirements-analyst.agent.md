@@ -1,7 +1,7 @@
 ---
 name: RPIR Requirements Analyst
 target: github-copilot
-model: fusion
+model: hydrafusion
 description: Analyze an approved research brief for requirements, scope boundaries, acceptance criteria, and unresolved decisions.
 user-invocable: false
 tools: ['read', 'search']

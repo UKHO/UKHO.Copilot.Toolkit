@@ -1,7 +1,7 @@
 ---
 name: RPIR Architecture Analyst
 target: github-copilot
-model: fusion
+model: hydrafusion
 description: Validate a proposed implementation approach against repository structure, reusable patterns, compatibility concerns, and design trade-offs.
 user-invocable: false
 tools: ['read', 'search']

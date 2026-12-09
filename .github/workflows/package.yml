@@ -1,4 +1,4 @@
-name: Package Toolkit
+name: Verify Copilot Contracts
 
 on:
   push:
@@ -13,12 +13,9 @@ on:
       - .github/agents/**
       - .github/prompts/**
       - .github/skills/**
-      - docs/run-books/vsix-packaging.md
       - scripts/discover-copilot-artifacts.cjs
-      - scripts/sync-copilot-manifest.cjs
-      - scripts/verify-vsix-boundary.cjs
       - scripts/verify-copilot-contracts.cjs
-      - tests/test-vsix-boundary.cjs
+      - tests/test-copilot-contracts.cjs
       - .github/workflows/package.yml
   pull_request:
     paths:
@@ -32,12 +29,9 @@ on:
       - .github/agents/**
       - .github/prompts/**
       - .github/skills/**
-      - docs/run-books/vsix-packaging.md
       - scripts/discover-copilot-artifacts.cjs
-      - scripts/sync-copilot-manifest.cjs
-      - scripts/verify-vsix-boundary.cjs
       - scripts/verify-copilot-contracts.cjs
-      - tests/test-vsix-boundary.cjs
+      - tests/test-copilot-contracts.cjs
       - .github/workflows/package.yml
 
 permissions:
@@ -58,15 +52,3 @@ jobs:
           node-version: 22.14.0
       - name: Verify Copilot customization structure
         run: node scripts/verify-copilot-contracts.cjs
-  package:
-    if: false # Release hold: future owner confirmation and distinct output strategy required.
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out Toolkit
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.14.0
-      - name: Package Toolkit (disabled)
-        run: npm run package

@@ -5,8 +5,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const contracts = require('../scripts/verify-copilot-contracts.cjs');
-const { classes, discover, distributionInventory, root } = require('../scripts/discover-copilot-artifacts.cjs');
-const { desiredManifest, differences } = require('../scripts/sync-copilot-manifest.cjs');
+const {
+  classes, discover, projectionContract, root, skillPayloadRoots
+} = require('../scripts/discover-copilot-artifacts.cjs');
 
 function readArtifact(relative) {
   return fs.readFileSync(path.join(root, relative), 'utf8').replace(/\r\n/g, '\n');
@@ -32,11 +33,27 @@ function replaceOnce(text, target, replacement) {
   return changed;
 }
 
-const inventory = discover();
-const sourceManifest = JSON.parse(readArtifact('package.json'));
-// Distribution parity below checks the actual manifest. Controlled model
-// projections remain fixture-only and do not conceal checkout model drift.
-const manifest = desiredManifest(sourceManifest, inventory);
+const discoveredInventory = discover();
+const localSkill = '.github/skills/agent-instruction-refactoring/SKILL.md';
+const toolkitOnlySkill = '.github/skills/toolkit-marketplace-projection/SKILL.md';
+const inventory = {
+  ...discoveredInventory,
+  chatSkills: [...new Set([
+    ...discoveredInventory.chatSkills,
+    ...projectionContract.skills.excludedSkillManifests
+  ])].sort()
+};
+const packageManifest = JSON.parse(readArtifact('package.json'));
+assert.equal(packageManifest.private, true, 'package.json remains a private Node tooling manifest');
+assert.deepEqual(packageManifest.scripts, {
+  'verify-copilot-contracts': 'node scripts/verify-copilot-contracts.cjs',
+  'test-copilot-contracts': 'node tests/test-copilot-contracts.cjs'
+});
+for (const field of ['displayName', 'publisher', 'icon', 'vsce', 'engines', 'files', 'contributes']) {
+  assert.ok(!Object.hasOwn(packageManifest, field), `extension-only package field ${field} is absent`);
+}
+assert.ok(!Object.hasOwn(packageManifest.devDependencies || {}, '@vscode/vsce'),
+  'the extension packaging dependency is absent');
 const agentPaths = inventory.chatAgents;
 const profilePath = '.github/skills/rpir-agent-model-selection/references/role-profiles.md';
 const profileText = readArtifact(profilePath);
@@ -81,7 +98,6 @@ const agents = new Map([...agentTexts].map(([relative, text]) => [
 const agentNames = new Set([...agents.values()].map(({ values }) => values.name));
 const nativeSkillNames = new Set(inventory.chatSkills.map((relative) =>
   contracts.parseFrontmatterText(readArtifact(relative), relative).values.name));
-const nativeLock = JSON.parse(readArtifact('package-lock.json'));
 function agentPath(name) {
   return [...agents].find(([, parsed]) => parsed.values.name === name)[0];
 }
@@ -95,13 +111,6 @@ for (const [relative, parsed] of agents) {
   assert.doesNotThrow(() => contracts.checkModelProjection(relative, parsed.values, profiles));
   cases += 3;
 }
-assert.doesNotThrow(() => contracts.checkNativeSupportMetadata(sourceManifest, nativeLock));
-for (const [label, manifestInput, lockInput] of [
-  ['old manifest baseline', { ...sourceManifest, engines: { vscode: '^1.130.0' } }, nativeLock],
-  ['missing lock baseline', sourceManifest, { packages: { '': {} } }]
-]) assertRejected(label, () => contracts.checkNativeSupportMetadata(manifestInput, lockInput),
-  (error) => error.contractId === 'NATIVE-SUPPORT-001');
-
 const nativeResearchPath = agentPath('RPIR Research');
 const nativeResearch = agentTexts.get(nativeResearchPath);
 const researchTools = "tools: ['read', 'search', 'web', 'edit', 'edit/createDirectory', 'agent', 'execute']";
@@ -284,32 +293,17 @@ for (const value of ['[read]', '["read"]', "['read', 'read']", "['']", '*tools']
   assertRejected('unsupported string list', () => contracts.parseStringList(value, 'fixture.md', 'tools'), /frontmatter|declaration/);
 }
 
-// Full repository discovery includes the sole local-only Skill. All exported
-// distribution consumers must exclude only that exact identity and payload.
-const localSkill = '.github/skills/agent-instruction-refactoring/SKILL.md';
+// Discovery preserves both exact repository-only exclusions. The structural
+// checks below still include those source Skills independently.
 const localSkillRoot = path.posix.dirname(localSkill);
-const inventoryPreimage = clone(inventory);
-const distributed = distributionInventory(inventory);
-assert.equal(inventory.chatSkills.length, 24);
-assert.equal(distributed.chatSkills.length, 23);
-assert.ok(inventory.chatSkills.includes(localSkill));
-assert.ok(!distributed.chatSkills.includes(localSkill));
-assert.deepEqual(inventory, inventoryPreimage, 'distribution projection must not mutate discovery');
-assert.deepEqual(distributionInventory(distributed), distributed, 'distribution projection is idempotent');
-assert.deepEqual(distributionInventory({
-  ...inventory, chatSkills: [localSkill, '.github/skills/another-unprefixed-skill/SKILL.md',
-    '.github/skills/agent-instruction-refactoring-extra/SKILL.md']
-}).chatSkills, ['.github/skills/another-unprefixed-skill/SKILL.md',
-  '.github/skills/agent-instruction-refactoring-extra/SKILL.md'], 'exclusion is exact, not prefix-based');
+const inventoryPreimage = clone(discoveredInventory);
+assert.equal(discoveredInventory.chatSkills.length, 23);
+assert.ok(!discoveredInventory.chatSkills.includes(localSkill));
+assert.ok(!discoveredInventory.chatSkills.includes(toolkitOnlySkill),
+  'Toolkit-only projection Skill stays outside source projection discovery');
+cases += 1;
 assert.ok(inventory.chatSkills.every((entry) => entry.endsWith('/SKILL.md') && fs.statSync(path.join(root, entry)).isFile()));
-assert.deepEqual(manifest.contributes.chatSkills.map((entry) => entry.path), distributed.chatSkills);
-assert.deepEqual(manifest.files.filter((entry) => entry.startsWith('.github/skills/')),
-  distributed.chatSkills.map((entry) => path.posix.dirname(entry)));
-assert.deepEqual(differences(manifest, inventory), [], 'the generated manifest projection must be idempotent');
-assert.doesNotThrow(() => contracts.checkManifestParity(manifest, inventory));
-assert.deepEqual(differences(sourceManifest, inventory), [], 'actual manifest must be synchronized');
-assert.doesNotThrow(() => contracts.checkManifestParity(sourceManifest, inventory), 'actual manifest parity');
-assert.deepEqual(desiredManifest(manifest, inventory), manifest, 'synchronization is idempotent');
+assert.deepEqual(discoveredInventory, inventoryPreimage, 'discovery does not mutate its inventory');
 const skillHeaders = new Map(inventory.chatSkills.map((relative) => [
   relative, contracts.parseFrontmatterText(readArtifact(relative), relative)
 ]));
@@ -325,12 +319,14 @@ const selectedRenames = [
   'create-copilot-prompt', 'create-copilot-skill', 'create-runbook',
   'maintain-copilot-artifacts', 'test-design', 'wiki-maintenance'
 ];
-const expectedDistributedNames = [...selectedRenames.map((name) => `rpir-${name}`),
+const expectedRenamedNames = [...selectedRenames.map((name) => `rpir-${name}`),
   'rpir-lifecycle-core', 'rpir-stage-assurance', 'rpir-research'].sort();
-assert.deepEqual(distributed.chatSkills.map((relative) => skillHeaders.get(relative).values.name),
-  expectedDistributedNames, 'exact selected distributed identities');
+assert.deepEqual(discoveredInventory.chatSkills.map((relative) =>
+  path.posix.basename(path.posix.dirname(relative))).sort(), expectedRenamedNames,
+'exact discovered Skill identity set excludes the repository-only Skill');
 assert.deepEqual([...skillHeaders.values()].map(({ values }) => values.name).sort(),
-  ['agent-instruction-refactoring', ...expectedDistributedNames].sort(), 'exact repository identity set');
+  ['agent-instruction-refactoring', 'toolkit-marketplace-projection', ...expectedRenamedNames].sort(),
+  'exact repository identity set');
 const manualNames = new Set(['rpir-research', 'rpir-plan', 'rpir-implement', 'rpir-review', 'rpir-remediate-review']);
 for (const { values } of skillHeaders.values()) {
   assert.equal(values['user-invocable'],
@@ -340,6 +336,18 @@ for (const { values } of skillHeaders.values()) {
     `${values.name} preserves explicit versus omitted model-invocation metadata`);
 }
 assert.doesNotThrow(() => contracts.checkMenuPolicy(inventory, skillHeaders));
+const projectionSkillText = readArtifact(toolkitOnlySkill);
+const projectionSkillMetadata = contracts.parseFrontmatterText(projectionSkillText, toolkitOnlySkill).values;
+assert.equal(projectionSkillMetadata.name, 'toolkit-marketplace-projection');
+assert.equal(projectionSkillMetadata['user-invocable'], 'false',
+  'projection Skill remains hidden from the menu');
+assert.equal(Object.hasOwn(projectionSkillMetadata, 'disable-model-invocation'), false,
+  'projection Skill keeps model invocation available');
+assert.ok(projectionSkillText.includes('[Projection script](../../../scripts/project-toolkit-marketplace.cjs)'),
+  'Toolkit-only Skill directly links its required script');
+assert.equal(Object.hasOwn(projectionSkillMetadata, 'tools'), false,
+  'projection Skill does not declare tools or authority');
+cases += 4;
 for (const [label, relative, change, diagnostic] of [
   ['non-stage visible', '.github/skills/rpir-create-copilot-skill/SKILL.md',
     (values) => { values['user-invocable'] = 'true'; }, /non-stage definition must explicitly declare user-invocable: false/],
@@ -369,7 +377,7 @@ const explicitFalseHeaders = new Map([...skillHeaders].map(([pathValue, parsedVa
 explicitFalseHeaders.get('.github/skills/rpir-create-copilot-skill/SKILL.md').values['disable-model-invocation'] = 'false';
 assert.doesNotThrow(() => contracts.checkMenuPolicy(inventory, explicitFalseHeaders));
 const actualPayload = contracts.skillMarkdownResources(inventory);
-assert.equal(actualPayload.length, 50, 'all repository payload files remain discoverable');
+assert.equal(actualPayload.length, 51, 'all repository payload files remain discoverable');
 for (const relative of [...inventory.chatAgents, ...inventory.chatInstructions, ...actualPayload]) {
   assert.doesNotThrow(() => contracts.checkLocalLinks(relative, readArtifact(relative)), `actual links in ${relative}`);
 }
@@ -379,62 +387,8 @@ for (const oldName of selectedRenames) {
   assert.ok(inventory.chatSkills.includes(relative), `${name} is discovered`);
   assert.equal(contracts.parseFrontmatterText(readArtifact(relative), relative).values.name, name);
   assert.ok(!inventory.chatSkills.includes(`.github/skills/${oldName}/SKILL.md`), `${oldName} is not an alias`);
-  assert.ok(manifest.files.includes(path.posix.dirname(relative)), `${name} has its payload root`);
   cases += 1;
 }
-for (const surface of ['files', 'contributes.chatSkills']) {
-  for (const defect of ['local-only inclusion', 'distributed omission']) {
-    const fixture = clone(sourceManifest);
-    if (surface === 'files') {
-      if (defect === 'local-only inclusion') fixture.files.push(localSkillRoot);
-      else fixture.files = fixture.files.filter((entry) => entry !== '.github/skills/rpir-test-design');
-    } else {
-      if (defect === 'local-only inclusion') fixture.contributes.chatSkills.push({ path: localSkill });
-      else fixture.contributes.chatSkills = fixture.contributes.chatSkills
-        .filter((entry) => entry.path !== '.github/skills/rpir-test-design/SKILL.md');
-    }
-    assertRejected(`${defect} in ${surface}`, () => contracts.checkManifestParity(fixture, inventory),
-      (error) => error.contractId === 'PARITY-001');
-    assert.ok(differences(fixture, inventory).length, `${surface} drift is detected by synchronizer`);
-    const preimage = clone(fixture);
-    assert.deepEqual(desiredManifest(fixture, inventory), manifest, 'synchronizer restores selected distribution');
-    assert.deepEqual(fixture, preimage, 'synchronizer does not mutate its manifest input');
-  }
-}
-const payloadOnlyFixture = clone(sourceManifest);
-payloadOnlyFixture.files.push(`${localSkillRoot}/references/local-only.md`);
-assertRejected('refactoring payload alone in files', () => contracts.checkManifestParity(payloadOnlyFixture, inventory),
-  (error) => error.contractId === 'PARITY-001');
-assert.ok(differences(payloadOnlyFixture, inventory).length);
-assert.deepEqual(desiredManifest(payloadOnlyFixture, inventory), manifest);
-for (const surface of ['files', 'contributes.chatSkills']) {
-  const fixture = clone(manifest);
-  if (surface === 'files') {
-    const index = fixture.files.indexOf('.github/skills/rpir-plan');
-    assert.ok(index >= 0);
-    fixture.files[index] = '.github/skills/plan';
-  } else {
-    const entry = fixture.contributes.chatSkills.find((item) => item.path === '.github/skills/rpir-plan/SKILL.md');
-    assert.ok(entry);
-    entry.path = '.github/skills/plan/SKILL.md';
-  }
-  assertRejected(`stale phase path in ${surface}`, () => contracts.checkManifestParity(fixture, inventory),
-    (error) => error.contractId === 'PARITY-001');
-}
-const unrelatedInput = {
-  ...clone(sourceManifest), customMetadata: { retained: true },
-  contributes: { ...clone(sourceManifest.contributes), customContribution: { retained: true } },
-  files: [...sourceManifest.files, 'vendor/custom-payload', localSkillRoot]
-};
-const unrelatedPreimage = clone(unrelatedInput);
-const unrelatedFieldFixture = desiredManifest(unrelatedInput, inventory);
-assert.deepEqual(unrelatedFieldFixture.customMetadata, { retained: true });
-assert.deepEqual(unrelatedFieldFixture.contributes.customContribution, { retained: true });
-assert.ok(unrelatedFieldFixture.files.includes('vendor/custom-payload'));
-assert.ok(!unrelatedFieldFixture.files.includes(localSkillRoot));
-assert.deepEqual(unrelatedInput, unrelatedPreimage);
-assert.deepEqual(inventory, inventoryPreimage);
-assert.deepEqual(desiredManifest(unrelatedFieldFixture, inventory), unrelatedFieldFixture);
 for (const name of ['rpir-research', 'rpir-implement', 'rpir-plan', 'rpir-remediate-review', 'rpir-review']) {
   const skill = `.github/skills/${name}/SKILL.md`;
   assert.ok(inventory.chatSkills.includes(skill), `${name} must be discovered as a Skill`);
@@ -448,42 +402,11 @@ for (const name of ['rpir-research', 'rpir-implement', 'rpir-plan', 'rpir-remedi
   assert.ok(!text.includes('](../'), `${name} must name sibling Skills as plain references, not links`);
 }
 const researchEntry = '.github/skills/rpir-research/SKILL.md';
-assert.ok(sourceManifest.files.includes(path.posix.dirname(researchEntry)), 'actual Research payload root is listed');
-assert.ok(sourceManifest.contributes.chatSkills.some((entry) => entry.path === researchEntry),
-  'actual Research contribution is listed');
-for (const surface of ['files', 'contributes.chatSkills']) {
-  const fixture = clone(manifest);
-  if (surface === 'files') fixture.files = fixture.files.filter((entry) => entry !== path.posix.dirname(researchEntry));
-  else fixture.contributes.chatSkills = fixture.contributes.chatSkills.filter((entry) => entry.path !== researchEntry);
-  assertRejected(`missing Research entry in ${surface}`, () => contracts.checkManifestParity(fixture, inventory),
-    (error) => error.contractId === 'PARITY-001');
-}
 const checkpointSkill = '.github/skills/rpir-local-git-checkpoints/SKILL.md';
 const adrSkill = '.github/skills/rpir-architecture-decision-records/SKILL.md';
-for (const skill of [checkpointSkill, adrSkill]) {
-  for (const surface of ['files', 'contributes.chatSkills']) {
-    for (const defect of ['missing', 'duplicate', 'misordered']) {
-      const fixture = clone(manifest);
-      const entries = surface === 'files' ? fixture.files : fixture.contributes.chatSkills;
-      const expectedPath = surface === 'files' ? path.posix.dirname(skill) : skill;
-      const index = entries.findIndex((entry) => (typeof entry === 'string' ? entry : entry.path) === expectedPath);
-      assert.ok(index >= 0 && index + 1 < entries.length);
-      if (defect === 'missing') entries.splice(index, 1);
-      if (defect === 'duplicate') entries.push(clone(entries[index]));
-      if (defect === 'misordered') [entries[index], entries[index + 1]] = [entries[index + 1], entries[index]];
-      if (surface === 'files') assert.deepEqual(fixture.contributes, manifest.contributes);
-      else assert.deepEqual(fixture.files, manifest.files);
-      assertRejected(`${defect} skill in ${surface}`, () => contracts.checkManifestParity(fixture, inventory),
-        surface === 'files' ? /controlled files do not match shared discovery inventory/ : /contributes\.chatSkills does not match shared discovery inventory/);
-    }
-  }
-}
-for (const contribution of ['.github/skills/rpir-local-git-checkpoints', '.github/skills/rpir-local-git-checkpoints/SKILL.md/SKILL.md']) {
-  const fixture = clone(manifest);
-  fixture.contributes.chatSkills.find((item) => item.path === checkpointSkill).path = contribution;
-  assertRejected('invalid Skill contribution', () => contracts.checkManifestParity(fixture, inventory),
-    /contributes\.chatSkills does not match shared discovery inventory/);
-}
+assert.ok(inventory.chatSkills.includes(researchEntry), 'required manual entries remain source-discovered');
+assert.ok(inventory.chatSkills.includes(checkpointSkill), 'checkpoint Skill remains source-discovered');
+assert.ok(inventory.chatSkills.includes(adrSkill), 'ADR Skill remains source-discovered');
 assert.doesNotThrow(() => contracts.checkLocalLinks(checkpointSkill, '[checklist](references/checkpoint-checklist.md)'));
 for (const destination of ['references/not-present.md', '../../../../README.md', 'C:/outside.md',
   'file:///outside.md', '/outside.md', '..\\outside.md', '%ZZ.md', '%2foutside.md', 'references']) {
@@ -505,7 +428,6 @@ for (const [relative, placeholder] of [
 // There is no host fallback and no filesystem write API.
 const discoverySource = readArtifact('scripts/discover-copilot-artifacts.cjs');
 const verifierSource = readArtifact('scripts/verify-copilot-contracts.cjs');
-const boundarySource = readArtifact('scripts/verify-vsix-boundary.cjs');
 const fixtureRoot = path.resolve(root, '__contract_fixture__');
 function fixtureFilesystem(sources, explicitDirectories = []) {
   function fixturePath(relative) {
@@ -580,15 +502,7 @@ function loadFixture(sources, routine = false, explicitDirectories = []) {
     module: fixtureModule, require: fixtureRequire, process: processState,
     console: { log: (message) => output.push(message), error: (message) => errors.push(message) }
   });
-  const boundaryModule = { exports: {} };
-  const boundaryRequire = (name) => name === './discover-copilot-artifacts.cjs'
-    ? discoveryModule.exports : fixtureBuiltin(name);
-  vm.runInNewContext(boundarySource, {
-    module: boundaryModule, require: boundaryRequire,
-    __dirname: path.join(fixtureRoot, 'scripts'), Buffer
-  });
   return { contracts: fixtureModule.exports, discover: discoveryModule.exports.discover,
-    boundary: boundaryModule.exports,
     output, errors, reads, process: processState };
 }
 
@@ -610,12 +524,20 @@ fixtureSources.set(adrTemplatePath, 'Neutral template.\n');
 fixtureSources.set(nestedResourcePath, 'Neutral nested resource.\n');
 fixtureSources.set(templatePath, `${frontmatter(readArtifact(templatePath))}\nNeutral starter.\n`);
 fixtureSources.set(profilePath, profileText);
-fixtureSources.set('package.json', JSON.stringify(manifest));
-fixtureSources.set('package-lock.json', JSON.stringify(nativeLock));
 // Exercise prompt wiring even when the real optional prompt directory is absent.
 fixtureSources.set(ordinaryPrompt, "---\nname: explain-change\nagent: RPIR Implement\ntools: ['read']\n---\nNeutral prompt.\n");
 const controlledInventory = loadFixture(fixtureSources).discover();
-fixtureSources.set('package.json', JSON.stringify(desiredManifest(sourceManifest, controlledInventory)));
+const excludedSkillFixture = loadFixture(new Map(
+  projectionContract.skills.excludedSkillManifests.map((relative) => [relative, 'Fixture Skill manifest'])
+)).discover();
+const excludedSkillFixtureRoots = skillPayloadRoots(excludedSkillFixture.chatSkills);
+for (const excludedSkillPath of projectionContract.skills.excludedSkillManifests) {
+  assert.ok(!excludedSkillFixture.chatSkills.includes(excludedSkillPath),
+    `fixture discovery excludes ${excludedSkillPath}`);
+  assert.ok(!excludedSkillFixtureRoots.includes(path.posix.dirname(excludedSkillPath)),
+    `fixture payload roots exclude ${path.posix.dirname(excludedSkillPath)}`);
+  cases += 2;
+}
 
 // This controlled tree intentionally contains only populated Skill roots and
 // resources. It does not mirror or waive the checkout's retained empty shells:
@@ -624,16 +546,18 @@ const validDirectories = [path.posix.dirname(nestedResourcePath)];
 const imported = loadFixture(fixtureSources, false, validDirectories);
 assert.equal(imported.output.length + imported.errors.length + imported.reads.length, 0, 'import must not run main');
 const physicalFixture = imported.contracts.checkSkillInventory(imported.discover());
-assert.equal(physicalFixture.skillCount, 24, 'full inventory includes the repository-only Skill');
+assert.equal(physicalFixture.skillCount, 25, 'physical Skill validation includes both repository-only Skills');
 assert.equal(physicalFixture.fileCount, [...fixtureSources.keys()].filter((relative) => relative.startsWith('.github/skills/')).length);
 const aggregate = imported.contracts.checkCustomizationContracts(imported.discover());
-assert.equal(aggregate.artifactCount, classes.reduce((count, definition) => count + controlledInventory[definition.name].length, 0));
+assert.equal(aggregate.artifactCount,
+  classes.reduce((count, definition) => count + controlledInventory[definition.name].length, 0) + 2,
+  'source contracts still validate both excluded repository-only Skills');
 assert.ok(aggregate.resourceCount >= controlledInventory.chatSkills.length + 5);
 assert.ok(imported.reads.includes(nestedResourcePath), 'aggregate must traverse nested Skill resources');
 const routine = loadFixture(fixtureSources, true, validDirectories);
 assert.equal(routine.process.exitCode, 0);
 assert.equal(routine.errors.length, 0);
-assert.ok(routine.output.some((line) => /Manifest\/discovery parity: PASS/.test(line)));
+assert.ok(routine.output.some((line) => /Discovery: PASS/.test(line)));
 for (const name of ['RPIR Research', 'RPIR Plan', 'RPIR Implement', 'RPIR Review']) {
   assert.ok(routine.output.some((line) => new RegExp(`${name} coordinator-native: PASS`).test(line)),
     `${name} must report an independent native PASS`);
@@ -641,57 +565,6 @@ for (const name of ['RPIR Research', 'RPIR Plan', 'RPIR Implement', 'RPIR Review
 assert.ok(routine.output.some((line) => /Customization structure .*: PASS/.test(line)));
 assert.ok(routine.output.some((line) => /Static structure only:/.test(line)));
 cases += 2;
-
-// Source-only boundary selection uses the same full discovery/projection.
-// In-memory payloads exercise readManifest without archives or filesystem writes.
-const boundarySources = new Map(fixtureSources);
-for (const [relative, content] of [
-  ['README.md', '# Fixture\n'], ['CHANGELOG.md', '# Changelog\n'],
-  ['LICENSE', 'Fixture license\n'], ['resources/ukho-icon.png', Buffer.from([0, 1, 2])]
-]) boundarySources.set(relative, content);
-const localPayload = `${localSkillRoot}/references/nested/local-only.bin`;
-boundarySources.set(localPayload, Buffer.from([3, 4, 5]));
-const sourceOnlyFixture = loadFixture(boundarySources);
-assert.equal(sourceOnlyFixture.reads.length, 0, 'boundary import is guarded and reads no source');
-const fixtureBoundary = sourceOnlyFixture.boundary.readManifest();
-assert.deepEqual(Array.from(fixtureBoundary.contributions.filter(({ name }) => name === 'chatSkills'),
-  ({ relative }) => relative), distributed.chatSkills);
-assert.ok(fixtureBoundary.boundary.has(nestedResourcePath));
-assert.ok(![...fixtureBoundary.boundary].some((relative) => relative.startsWith(`${localSkillRoot}/`)));
-assert.ok(!fixtureBoundary.sourceFiles.has(localPayload));
-cases += 1;
-
-function changedBoundaryManifest(change) {
-  const sources = new Map(boundarySources);
-  const input = JSON.parse(sources.get('package.json'));
-  change(input);
-  sources.set('package.json', JSON.stringify(input));
-  return loadFixture(sources).boundary;
-}
-for (const [label, change, expected] of [
-  ['local-only contribution', (input) => input.contributes.chatSkills.push({ path: localSkill }),
-    /chatSkills does not match shared discovery inventory/],
-  ['local-only complete payload', (input) => input.files.push(localSkillRoot),
-    /Repository-only Skill payload is prohibited/],
-  ['local-only nested payload alone', (input) => input.files.push(localPayload),
-    /Repository-only Skill payload is prohibited/],
-  ['broad Skill payload selection', (input) => { input.files = input.files
-    .filter((relative) => !relative.startsWith('.github/skills/')); input.files.push('.github/skills'); },
-    /Repository-only Skill payload is prohibited/],
-  ['distributed contribution omission', (input) => { input.contributes.chatSkills = input.contributes.chatSkills
-    .filter(({ path: relative }) => relative !== '.github/skills/rpir-test-design/SKILL.md'); },
-    /chatSkills does not match shared discovery inventory/],
-  ['distributed payload omission', (input) => { input.files = input.files
-    .filter((relative) => relative !== '.github/skills/rpir-test-design'); },
-    /contribution is outside the package files boundary/],
-  ['distributed resource omission', (input) => { input.files = input.files
-    .map((relative) => relative === '.github/skills/rpir-create-copilot-agent' ? `${relative}/SKILL.md` : relative); },
-    /Skill file is outside the package files boundary/],
-  ['duplicate contribution', (input) => input.contributes.chatSkills.push(clone(input.contributes.chatSkills[0])),
-    /chatSkills does not match shared discovery inventory/],
-  ['duplicate payload', (input) => input.files.push('.github/skills/rpir-test-design'),
-    /Duplicate package files member/]
-]) assertRejected(`source-only boundary ${label}`, () => changedBoundaryManifest(change).readManifest(), expected);
 
 function changedSources(relative, change) {
   const sources = new Map(fixtureSources);
@@ -772,8 +645,8 @@ for (const [label, directory] of [
   assertRejected(`${label} inventory`, () => fixture.contracts.checkSkillInventory(fixture.discover()), expected);
   const result = rejectWired(label, fixtureSources, expected, [directory]);
   assert.ok(result.errors.some((line) => line.includes(`DIAGNOSTIC FAIL SKILL-INVENTORY-001: Empty Skill directory: ${directory}`)));
-  assert.ok(result.output.some((line) => /Manifest\/discovery parity: PASS/.test(line)),
-    'physical emptiness must fail independently of passing manifest parity');
+  assert.ok(result.output.some((line) => /Menu policy: PASS/.test(line)),
+    'physical emptiness remains independent of menu policy');
 }
 for (const orphan of [
   '.github/skills/orphan-resources/references/fixture.md',
@@ -796,7 +669,7 @@ const validNestedFixture = loadFixture(validNestedSources, false, [
   ...validDirectories, `${localSkillRoot}/references/nested`
 ]);
 const validNestedInventory = validNestedFixture.contracts.checkSkillInventory(validNestedFixture.discover());
-assert.equal(validNestedInventory.skillCount, 24, 'local-only resources do not create another Skill');
+assert.equal(validNestedInventory.skillCount, 25, 'local-only resources do not create another Skill');
 assert.equal(validNestedInventory.fileCount, physicalFixture.fileCount + 1, 'inventory counts nested binary resources too');
 assert.equal(validNestedInventory.directoryCount, physicalFixture.directoryCount + 2, 'inventory includes nested resource directories');
 assert.doesNotThrow(() => validNestedFixture.contracts.checkCustomizationContracts(validNestedFixture.discover()));
@@ -804,7 +677,7 @@ assert.equal(loadFixture(validNestedSources, true, validDirectories).process.exi
 cases += 3;
 
 // Neutral bodies exercise discovery -> parser -> entry checker -> routine.
-// Require the intended entry diagnostic, not unrelated model/parity failure.
+// Require the intended entry diagnostic, not an unrelated structure failure.
 for (const [label, sources, diagnostic] of [
   ...['agent: RPIR Research', "tools: ['read']", 'model: hydrafusion', 'context: fork'].map((field) => [
     `unsupported entry selector ${field}`, changedSources(researchEntry,
@@ -867,7 +740,7 @@ rejectWired('general Skill directory/header mismatch', changedSources(designSkil
   (error) => error.contractId === 'SKILL-IDENTITY-001' && /match its directory/.test(error.message));
 rejectWired('duplicate Skill name', changedSources(designSkill,
   (text) => replaceOnce(text, 'name: rpir-test-design', 'name: rpir-create-runbook')),
-  /Duplicate contributed customization name/);
+  /Duplicate customization name/);
 rejectWired('local-only Skill directory/header mismatch', changedSources(localSkill,
   (text) => replaceOnce(text, 'name: agent-instruction-refactoring', 'name: local-refactoring')),
   (error) => error.contractId === 'SKILL-IDENTITY-001');
@@ -1011,83 +884,35 @@ for (const entry of ['model: "<model>"', 'model-policy: preferred', 'reasoning-e
 // Required-input failures and the entry path remain explicit, never success-shaped.
 for (const [label, sources, expected] of [
   ['missing profile source', changedSources(profilePath, null), /Cannot read/],
-  ['missing lock source', changedSources('package-lock.json', null), /Cannot read/],
   ['missing lifecycle instruction source', changedSources(lifecyclePath, null), /Cannot read/],
   ['invalid prompt target', changedSources(ordinaryPrompt, (text) => replaceOnce(text, 'agent: RPIR Implement', 'agent: Missing')),
   (error) => error.contractId === 'STRUCT-PROMPT-001'],
-  ['engine drift', changedSources('package-lock.json', () => JSON.stringify({ packages: { '': { engines: { vscode: '^1.130.0' } } } })),
-  (error) => error.contractId === 'NATIVE-SUPPORT-001'],
   ['empty Skill description', changedSources(checkpointSkill, (text) => replaceOnce(text, /^description:.*$/m, 'description:')),
   /non-empty text description/],
-  ['duplicate contributed name', changedSources(ordinaryPrompt, (text) => replaceOnce(text, 'name: explain-change', 'name: RPIR Plan')),
-  /Duplicate contributed customization name/],
+  ['duplicate customization name', changedSources(ordinaryPrompt, (text) => replaceOnce(text, 'name: explain-change', 'name: RPIR Plan')),
+  /Duplicate customization name/],
   ['instruction applicability missing', changedSources(lifecyclePath, (text) => replaceOnce(text, applyLine, "applyTo: ''")),
   /non-empty applyTo/]
 ]) rejectWired(label, sources, expected);
-const missingManifest = loadFixture(changedSources('package.json', null), true);
-assert.equal(missingManifest.process.exitCode, 1);
-assert.ok(missingManifest.errors.some((line) => /DIAGNOSTIC FAIL PARITY-INPUT-001/.test(line)));
-assert.ok(missingManifest.errors.includes('Manifest/discovery parity: NOT RUN (required input unavailable)'));
-const malformedManifest = loadFixture(changedSources('package.json', () => '{'), true);
-assert.equal(malformedManifest.process.exitCode, 1);
-assert.ok(malformedManifest.errors.some((line) => /DIAGNOSTIC FAIL PARITY-INPUT-001/.test(line)));
 const malformedInventory = new Map(fixtureSources);
 malformedInventory.set('.github/prompts', 'not a directory');
 const discoveryFailure = loadFixture(malformedInventory, true);
 assert.equal(discoveryFailure.process.exitCode, 1);
 assert.ok(discoveryFailure.errors.some((line) => /DIAGNOSTIC FAIL DISCOVERY-001/.test(line)));
 assert.ok(discoveryFailure.errors.includes('Customization structure: NOT RUN (discovery unavailable)'));
-const paritySources = changedSources('package.json', (text) => {
-  const fixture = JSON.parse(text);
-  fixture.files = fixture.files.filter((entry) => entry !== path.posix.dirname(checkpointSkill));
-  return JSON.stringify(fixture);
-});
-const parityFailure = loadFixture(paritySources, true);
-assert.equal(parityFailure.process.exitCode, 1);
-assert.ok(parityFailure.errors.some((line) => /DIAGNOSTIC FAIL PARITY-001/.test(line)));
-assert.ok(parityFailure.output.some((line) => /Customization structure .*: PASS/.test(line)),
-  'routine must still run customization checks after a parity failure');
 const noPromptSources = changedSources(ordinaryPrompt, null);
 assert.equal(loadFixture(noPromptSources).discover().chatPromptFiles.length, inventory.chatPromptFiles.length,
   'an absent optional prompt directory is supported');
-cases += 5;
-
-// Retain mechanical Run Book links and actual package/CLI interfaces, not
-// assertions about whether its English states authority or operating rules.
-const packagingScripts = sourceManifest.scripts;
-const prepareVsix = require('../scripts/prepare-vsix.cjs');
-assert.equal(packagingScripts['prepare-vsix'], 'node scripts/prepare-vsix.cjs prepare');
-assert.equal(packagingScripts['inspect-vsix-candidate'], 'node scripts/prepare-vsix.cjs inspect');
-assert.equal(packagingScripts['confirm-release-inputs'], 'node scripts/prepare-vsix.cjs release-inputs');
-assert.equal(packagingScripts['verify-copilot-contracts'], 'node scripts/verify-copilot-contracts.cjs');
-assert.equal(packagingScripts['test-copilot-contracts'], 'node tests/test-copilot-contracts.cjs');
-assert.equal(packagingScripts['test-vsix-boundary'], 'node tests/test-vsix-boundary.cjs');
-assert.deepEqual(prepareVsix.validateArguments(['prepare']), { command: 'prepare' });
-assert.deepEqual(prepareVsix.validateArguments(['inspect', '--candidate', 'candidate']), {
-  command: 'inspect', candidateDirectory: 'candidate'
-});
-assert.deepEqual(prepareVsix.validateArguments([
-  'release-inputs', '--version', '2.4.8', '--change-summary', 'Evidence summary',
-  '--expected-pending-notes', 'old notes', '--proposed-notes', 'new notes'
-]), {
-  command: 'release-inputs', version: '2.4.8', changeSummary: 'Evidence summary',
-  expectedPendingNotes: 'old notes', proposedNotes: 'new notes'
-});
-assert.equal(typeof prepareVsix.applyConfirmedReleaseInputs, 'function');
-const actualBoundary = require('../scripts/verify-vsix-boundary.cjs').readManifest();
-assert.deepEqual(actualBoundary.contributions.filter(({ name }) => name === 'chatSkills')
-  .map(({ relative }) => relative), distributed.chatSkills, 'actual source-only boundary contribution parity');
-assert.equal([...actualBoundary.boundary].filter((relative) => relative.startsWith('.github/skills/')).length, 49,
-  'all distributed payload files are selected');
-assert.ok(![...actualBoundary.boundary].some((relative) => relative.startsWith(`${localSkillRoot}/`)),
-  'actual source-only boundary excludes all refactoring payload');
-assert.ok(actualBoundary.sourceFiles.has('.github/skills/rpir-agent-model-selection/references/role-profiles.md'));
-assert.ok(actualBoundary.sourceFiles.has('.github/skills/rpir-wiki-maintenance/references/wiki-validation-checklist.md'));
-cases += 1;
-for (const relative of ['docs/run-books/vsix-packaging.md', '.github/skills/rpir-create-runbook/SKILL.md',
+cases += 2;
+for (const relative of ['.github/skills/rpir-create-runbook/SKILL.md',
   '.github/skills/rpir-create-runbook/templates/runbook.md', localSkill]) {
   assert.doesNotThrow(() => contracts.checkLocalLinks(relative, readArtifact(relative)));
 }
-assert.match(readArtifact('.github/workflows/package.yml'), /package:\s*\n\s+if: false/,
-  'the hosted package job remains disabled');
+const workflow = readArtifact('.github/workflows/package.yml');
+assert.match(workflow, /name: Verify Copilot Contracts/);
+assert.match(workflow, /jobs:\s*\n\s+structure:/, 'the active structural CI job is retained');
+assert.match(workflow, /run: node scripts\/verify-copilot-contracts\.cjs/);
+assert.doesNotMatch(workflow, /^\s+package:/m, 'the disabled packaging job is removed');
+assert.doesNotMatch(workflow, /package-vsix|prepare-vsix|verify-vsix-boundary|sync-copilot-manifest|test-vsix-boundary|vsix-packaging/,
+  'the active workflow has no references to retired tooling');
 console.log(`Passed ${cases} focused Copilot mechanical cases; controlled fixtures do not establish checkout or runtime validity.`);

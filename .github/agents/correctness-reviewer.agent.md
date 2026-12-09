@@ -1,7 +1,7 @@
 ---
 name: RPIR Correctness Reviewer
 target: github-copilot
-model: fusion
+model: hydrafusion
 description: Review an approved implementation for functional correctness, edge cases, acceptance-criteria coverage, and broken customization behavior.
 user-invocable: false
 tools: ['read', 'search']
