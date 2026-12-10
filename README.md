@@ -10,7 +10,6 @@ Choose either route. They are separate ways to access Toolkit customizations; th
 
 From a Toolkit source clone, select the consumer artifacts you need and copy them into your project. The [artifact chooser](docs/Wiki/choose-an-artifact.md) and [artifact catalogue](docs/Wiki/artifact-catalogue.md) help you understand what the artifacts do. Do not copy all of `.github` or overwrite your project's existing policy. This overview is not an exact copy list or supported source revision.
 
-The [shared role profiles](.github/skills/rpir-agent-model-selection/references/role-profiles.md) own each agent's allocation. The four RPIR coordinators project `fusion` with standard reasoning and preferred model selection; the 14 specialists project `hydrafusion` and omit `reasoning-effort` and `model-policy` so Fusion manages reasoning. These authored preferences are not observed dispatch. Omission does not clear inherited or external configuration or establish effective effort. Explicit overrides require an evidenced supported route and do not grant authority.
 ### Install the marketplace plugin
 
 The marketplace is [`UKHO/ukho-plugin-marketplace`](https://github.com/UKHO/ukho-plugin-marketplace). Its [Toolkit plugin source](https://github.com/UKHO/ukho-plugin-marketplace/tree/main/plugins/ukho-copilot-toolkit) identifies the plugin; it is not a direct install link and does not guarantee that the plugin is listed or available to install.
@@ -29,6 +28,7 @@ The Toolkit is the source for customization authoring, testing, and Wiki mainten
 
 ## Agent model recommendations
 
+The [shared role profiles](.github/skills/rpir-agent-model-selection/references/role-profiles.md) own each agent's allocation. The four RPIR coordinators project `fusion` with standard reasoning and preferred model selection; the 14 specialists project `fusion` and omit `reasoning-effort` and `model-policy` so Fusion manages reasoning. These authored preferences are not observed dispatch. Omission does not clear inherited or external configuration or establish effective effort. Explicit overrides require an evidenced supported route and do not grant authority.
 
 The profile is the canonical source for model recommendations and observation limits. Authored preferences are not effective dispatch; report an unobservable effective model as "not observable" and an observed fallback with unavailable reason as "cause not exposed". Missing telemetry alone does not establish fallback, and model choice grants no authority. See the [role profiles](.github/skills/rpir-agent-model-selection/references/role-profiles.md).
 

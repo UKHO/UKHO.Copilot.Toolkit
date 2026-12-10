@@ -1,27 +1,27 @@
 # Authoritative role profiles
 
-This is the single active recommendation allocation for Toolkit agents. Each row identifies one agent definition by its unchanged filename under `.github/agents/`; all 18 display names are `RPIR <existing role name>`. Phase labels Research, Plan, Implement and Review refer to the corresponding RPIR coordinators, not different agents. Its Copilot runtime ID is projected as a single scalar preference in that agent's frontmatter. The current 18-role profile assigns four coordinators `fusion`, `standard` reasoning and `preferred` model policy; the other 14 use `hydrafusion` with Fusion-managed reasoning and no authored `reasoning-effort` or `model-policy` override. Omission does not clear inherited or external configuration or establish effective reasoning. Released VS Code 1.146.0 supports the native preference mechanism, but source inspection does not establish availability, effective selection or the active client.
+This is the single active recommendation allocation for Toolkit agents. Each row identifies one agent definition by its unchanged filename under `.github/agents/`; all 18 display names are `RPIR <existing role name>`. Phase labels Research, Plan, Implement and Review refer to the corresponding RPIR coordinators, not different agents. Its Copilot runtime ID is projected as a single scalar preference in that agent's frontmatter. The current 18-role profile assigns four coordinators `fusion`, `standard` reasoning and `preferred` model policy; the other 14 use `fusion` with Fusion-managed reasoning and no authored `reasoning-effort` or `model-policy` override. Omission does not clear inherited or external configuration or establish effective reasoning. Released VS Code 1.146.0 supports the native preference mechanism, but source inspection does not establish availability, effective selection or the active client.
 
 | Agent definition | Recommended model | Reasoning policy | Selection policy |
 | --- | --- | --- | --- |
-| `architecture-analyst.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `codebase-investigator.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `correctness-reviewer.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `domain-investigator.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `feasibility-investigator.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
+| `architecture-analyst.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
+| `codebase-investigator.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
+| `correctness-reviewer.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
+| `domain-investigator.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
+| `feasibility-investigator.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
 | `implement.agent.md` | `fusion` | Standard; authored override | Preferred |
-| `implementation-worker.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `maintainability-reviewer.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
+| `implementation-worker.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
+| `maintainability-reviewer.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
 | `plan.agent.md` | `fusion` | Standard; authored override | Preferred |
-| `requirements-analyst.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
+| `requirements-analyst.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
 | `research.agent.md` | `fusion` | Standard; authored override | Preferred |
 | `review.agent.md` | `fusion` | Standard; authored override | Preferred |
-| `script-runner.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `security-reviewer.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `stage-assurance.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `test-strategist.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `test-worker.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
-| `validation-worker.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |
+| `script-runner.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
+| `security-reviewer.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
+| `stage-assurance.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
+| `test-strategist.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
+| `test-worker.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
+| `validation-worker.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |
 
 ## Capability and consequence rubric
 

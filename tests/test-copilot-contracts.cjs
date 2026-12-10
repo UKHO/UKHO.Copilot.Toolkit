@@ -59,20 +59,21 @@ const profilePath = '.github/skills/rpir-agent-model-selection/references/role-p
 const profileText = readArtifact(profilePath);
 const profiles = contracts.checkModelProfileCoverage(profileText, agentPaths);
 const expectedProfiles = {
-  'architecture-analyst': 'hydrafusion', 'codebase-investigator': 'hydrafusion',
-  'correctness-reviewer': 'hydrafusion', 'domain-investigator': 'hydrafusion',
-  'feasibility-investigator': 'hydrafusion', 'implement': 'fusion',
-  'implementation-worker': 'hydrafusion', 'maintainability-reviewer': 'hydrafusion',
-  'plan': 'fusion', 'requirements-analyst': 'hydrafusion',
+  'architecture-analyst': 'fusion', 'codebase-investigator': 'fusion',
+  'correctness-reviewer': 'fusion', 'domain-investigator': 'fusion',
+  'feasibility-investigator': 'fusion', 'implement': 'fusion',
+  'implementation-worker': 'fusion', 'maintainability-reviewer': 'fusion',
+  'plan': 'fusion', 'requirements-analyst': 'fusion',
   'research': 'fusion', 'review': 'fusion',
-  'script-runner': 'hydrafusion', 'security-reviewer': 'hydrafusion',
-  'stage-assurance': 'hydrafusion', 'test-strategist': 'hydrafusion',
-  'test-worker': 'hydrafusion', 'validation-worker': 'hydrafusion'
+  'script-runner': 'fusion', 'security-reviewer': 'fusion',
+  'stage-assurance': 'fusion', 'test-strategist': 'fusion',
+  'test-worker': 'fusion', 'validation-worker': 'fusion'
 };
+const coordinatorNames = new Set(['implement', 'plan', 'research', 'review']);
 for (const [name, model] of Object.entries(expectedProfiles)) {
   assert.deepEqual(profiles.get(`${name}.agent.md`), {
-    model, reasoningPolicy: model === 'fusion' ? 'Standard; authored override' : 'Fusion-managed; no authored override',
-    selectionPolicy: model === 'fusion' ? 'Preferred' : 'No authored override'
+    model, reasoningPolicy: coordinatorNames.has(name) ? 'Standard; authored override' : 'Fusion-managed; no authored override',
+    selectionPolicy: coordinatorNames.has(name) ? 'Preferred' : 'No authored override'
   }, `${name} allocation`);
 }
 
@@ -186,13 +187,16 @@ for (const name of ['RPIR Research', 'RPIR Plan', 'RPIR Implement', 'RPIR Review
       (error) => error.contractId === 'MODEL-PROFILE-001');
   }
 }
-for (const relative of agentPaths.filter((entry) => expectedProfiles[path.posix.basename(entry, '.agent.md')] === 'hydrafusion')) {
+for (const relative of agentPaths.filter((entry) => !coordinatorNames.has(path.posix.basename(entry, '.agent.md')))) {
+  assertRejected(`${relative} obsolete model projection`, () => projectSerialized(relative,
+    replaceOnce(agentTexts.get(relative), 'model: fusion', 'model: hydrafusion'), profiles),
+    (error) => error.contractId === 'MODEL-PROJECTION-001');
   for (const field of ['model-policy: preferred', 'reasoning-effort: standard']) {
     assertRejected(`${relative} specialist policy spill: ${field}`, () => projectSerialized(relative, serializedProjection(relative, field), profiles),
       (error) => error.contractId === 'MODEL-PROJECTION-001');
   }
-  const row = `| \`${path.posix.basename(relative)}\` | \`hydrafusion\` | Fusion-managed; no authored override | No authored override |`;
-  for (const changed of [row.replace('hydrafusion', 'fusion'), row.replace('No authored override |', 'Preferred |'),
+  const row = `| \`${path.posix.basename(relative)}\` | \`fusion\` | Fusion-managed; no authored override | No authored override |`;
+  for (const changed of [row.replace('fusion', 'hydrafusion'), row.replace('No authored override |', 'Preferred |'),
     row.replace('Fusion-managed; no authored override', 'Standard; authored override')]) {
     assertRejected(`${relative} specialist profile spill`, () => contracts.checkModelProfileCoverage(replaceOnce(profileText, row, changed), agentPaths),
       (error) => error.contractId === 'MODEL-PROFILE-001');
@@ -202,19 +206,19 @@ assertRejected('missing model projection', () => projectSerialized(projectionPat
   agentTexts.get(projectionPath).replace(/^model: [^\n]*\n/m, ''), profiles),
   (error) => error.contractId === 'MODEL-PROJECTION-001');
 for (const [label, field] of [
-  ['empty', 'model:'], ['wrong scalar', "model: 'fusion'"],
+  ['empty', 'model:'], ['wrong scalar', "model: 'hydrafusion'"],
   ['fallback list', "model: ['hydrafusion', 'fusion']"], ['alias', 'model: *fusion']
 ]) assertRejected(`${label} model projection`, () => projectSerialized(projectionPath,
   agentTexts.get(projectionPath).replace(/^model: [^\n]*$/m, field), profiles),
   (error) => error.contractId === 'MODEL-PROJECTION-001');
-const sampleRow = '| `validation-worker.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |';
+const sampleRow = '| `validation-worker.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |';
 for (const [label, text, paths, diagnostic] of [
   ['missing profile', replaceOnce(profileText, sampleRow, ''), agentPaths, /Missing model profile/],
   ['duplicate profile', replaceOnce(profileText, sampleRow, `${sampleRow}\n${sampleRow}`), agentPaths, /Duplicate model profile/],
-  ['orphan profile', `${profileText}\n| ` + '`orphan.agent.md` | `hydrafusion` | Fusion-managed; no authored override | No authored override |\n', agentPaths, /Orphan model profile/],
-  ['invalid model', replaceOnce(profileText, sampleRow, sampleRow.replace('hydrafusion', 'unsupported-model')), agentPaths, /Unsupported model profile row/],
-  ['unquoted duplicate profile', replaceOnce(profileText, sampleRow, `${sampleRow}\n| validation-worker.agent.md | \`hydrafusion\` | Fusion-managed; no authored override |`), agentPaths, /Unsupported model profile row/],
-  ['unquoted orphan profile', `${profileText}\n| orphan.agent.md | \`hydrafusion\` | Fusion-managed |\n`, agentPaths, /Unsupported model profile row/],
+  ['orphan profile', `${profileText}\n| ` + '`orphan.agent.md` | `fusion` | Fusion-managed; no authored override | No authored override |\n', agentPaths, /Orphan model profile/],
+  ['invalid model', replaceOnce(profileText, sampleRow, sampleRow.replace('fusion', 'unsupported-model')), agentPaths, /Unsupported model profile row/],
+  ['unquoted duplicate profile', replaceOnce(profileText, sampleRow, `${sampleRow}\n| validation-worker.agent.md | \`fusion\` | Fusion-managed; no authored override |`), agentPaths, /Unsupported model profile row/],
+  ['unquoted orphan profile', `${profileText}\n| orphan.agent.md | \`fusion\` | Fusion-managed |\n`, agentPaths, /Unsupported model profile row/],
   ['unclassified future agent', profileText, [...agentPaths, '.github/agents/future.agent.md'], /Missing model profile/]
 ]) assertRejected(label, () => contracts.checkModelProfileCoverage(text, paths),
   (error) => error.contractId === 'MODEL-PROFILE-001' && diagnostic.test(error.message));
@@ -585,7 +589,7 @@ function rejectWired(label, sources, expected, explicitDirectories = []) {
 
 for (const name of ['RPIR Research', 'RPIR Plan', 'RPIR Implement', 'RPIR Review']) {
   const specialistDrift = changedSources(runnerPath,
-    (text) => replaceOnce(text, 'model: hydrafusion', 'model: hydrafusion\nreasoning-effort: standard'));
+    (text) => replaceOnce(text, 'model: fusion', 'model: fusion\nreasoning-effort: standard'));
   const result = loadFixture(specialistDrift, true, validDirectories);
   assert.equal(result.process.exitCode, 1, 'specialist drift must retain a nonzero aggregate');
   assert.ok(result.output.some((line) => new RegExp(`${name} coordinator-native: PASS`).test(line)),
@@ -818,7 +822,7 @@ for (const [label, relative, target, replacement] of [
   ['model', nativePlanPath, 'model: fusion', 'model: hydrafusion'],
   ['effort', nativePlanPath, 'reasoning-effort: standard', 'reasoning-effort: medium'],
   ['selection', nativePlanPath, 'model-policy: preferred', 'model-policy: required'],
-  ['specialist effort', runnerPath, 'model: hydrafusion', 'model: hydrafusion\nreasoning-effort: standard']
+  ['specialist effort', runnerPath, 'model: fusion', 'model: fusion\nreasoning-effort: standard']
 ]) {
   const sources = new Map(neutralProfileSources);
   sources.set(relative, replaceOnce(sources.get(relative), target, replacement));
@@ -826,7 +830,7 @@ for (const [label, relative, target, replacement] of [
     (error) => error.contractId === 'NATIVE-AGENT-001' && /model, reasoning and selection policy/.test(error.message));
 }
 rejectWired('neutral profile structured row drift', changedSources(profilePath,
-  () => replaceOnce(neutralProfile, sampleRow, sampleRow.replace('hydrafusion', 'fusion'))),
+  () => replaceOnce(neutralProfile, sampleRow, sampleRow.replace('fusion', 'hydrafusion'))),
   (error) => error.contractId === 'NATIVE-AGENT-001');
 
 // Lifecycle patterns are independently retained and wired through the aggregate.

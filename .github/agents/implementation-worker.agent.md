@@ -1,7 +1,7 @@
 ---
 name: RPIR Implementation Worker
 target: github-copilot
-model: hydrafusion
+model: fusion
 description: Apply one explicitly assigned work package from an approved plan and report the precise changes and remaining validation gaps.
 user-invocable: false
 tools: ['read', 'search', 'edit', 'execute']

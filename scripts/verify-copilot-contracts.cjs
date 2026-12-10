@@ -443,7 +443,7 @@ function checkModelProfileCoverage(profile, agentPaths) {
     const fixed = coordinatorProfileFiles.has(name)
       ? { model: 'fusion', reasoningPolicy: 'Standard; authored override', selectionPolicy: 'Preferred' }
       : specialistProfileFiles.has(name)
-        ? { model: 'hydrafusion', reasoningPolicy: 'Fusion-managed; no authored override', selectionPolicy: 'No authored override' }
+        ? { model: 'fusion', reasoningPolicy: 'Fusion-managed; no authored override', selectionPolicy: 'No authored override' }
         : null;
     if (fixed && !equal(entry, fixed)) fail(`Model profile drift: ${name}`, 'MODEL-PROFILE-001');
     profiles.set(name, entry);
@@ -470,7 +470,7 @@ function checkModelProjection(relative, values, profiles) {
   const fixed = coordinator
     ? { model: 'fusion', reasoningPolicy: 'Standard; authored override', selectionPolicy: 'Preferred' }
     : specialistProfileFiles.has(path.posix.basename(relative))
-      ? { model: 'hydrafusion', reasoningPolicy: 'Fusion-managed; no authored override', selectionPolicy: 'No authored override' }
+      ? { model: 'fusion', reasoningPolicy: 'Fusion-managed; no authored override', selectionPolicy: 'No authored override' }
       : null;
   if (fixed && !equal(expected, fixed)) fail(`${relative} profile differs from its fixed allocation`, 'MODEL-PROJECTION-001');
   if (coordinator) {
