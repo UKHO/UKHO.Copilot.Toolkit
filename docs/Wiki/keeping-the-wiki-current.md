@@ -49,18 +49,7 @@ For the artifact inventory, compare each listed path and activation model with t
 
 ### RPIR and manual checks
 
-Use [RPIR](rpir.md) for the phase and handoff summary, and [Lifecycle evidence and authority](lifecycle-evidence-and-authority.md) for plan authority and the non-authorizing role of lifecycle evidence. Apply the repository's [canonical policy](../../.github/copilot-instructions.md) for the exact approval, scope, and reporting controls.
-
-Before completion, manually:
-
-1. confirm each changed file supports the approved documentation outcome and explain necessary related-page or navigation repairs;
-2. inspect headings, prerequisites, lists, tables, accessibility, and required page sections;
-3. resolve every changed relative link to an existing intended file or section;
-4. trace inbound and outbound reader paths without dead ends;
-5. compare each material claim with its canonical source and check for duplication, contradiction, or staleness;
-6. inspect the final changed-file set for unapproved new scope, scripts, tools, package or remote integration.
-
-Use manual inspection when automated checks are unavailable; permitted local validation can use an actually available capability without a mandatory Runner route. Report which Markdown, link, rendered-site, installed-behavior and hosted-Wiki checks were performed, failed, unavailable or not run. Static checks do not prove installed or hosted-Wiki behavior.
+Use [RPIR](rpir.md) for phase and handoff guidance, [Lifecycle evidence and authority](lifecycle-evidence-and-authority.md) for plan authority, and the [repository policy](../../.github/copilot-instructions.md) for canonical approval and scope controls. Apply the [Wiki validation checklist](../../.github/skills/rpir-wiki-maintenance/references/wiki-validation-checklist.md) for page anatomy, source fidelity, links, two-way navigation, and scope. Report Markdown, link, rendered-site, installed-behavior, and hosted-Wiki checks as performed, failed, unavailable, or not run; static inspection does not prove installed or hosted behavior.
 
 ## Canonical references
 
