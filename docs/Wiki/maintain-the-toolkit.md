@@ -2,66 +2,78 @@
 
 ## Purpose and audience
 
-**Purpose:** Orient maintainers who create, review, or update GitHub Copilot customization artifacts in this repository.
+**Purpose:** Help maintainers make focused, well-documented changes to the Toolkit's Copilot customizations.
 
-**Audience:** Toolkit maintainers who understand basic Markdown and VS Code customization concepts. This page is an orientation, not a replacement for repository policy or authoring Skills.
+**Audience:** Toolkit maintainers who know basic Markdown and VS Code customization concepts.
 
 ## Prerequisites
 
-- Start with the repository [contribution and governance policy](../../.github/copilot-instructions.md).
-- Confirm the approved outcome, material boundary and handoff before editing. For consequential work, use the repository's Research → Plan → Implement → Review lifecycle rather than treating this page as authorization; an anticipated file list need not predict every in-boundary correction.
+- Read the repository [contribution and governance policy](../../.github/copilot-instructions.md).
+- Agree the intended outcome and scope before editing. For consequential changes, use the [RPIR workflow](rpir.md). This page is guidance, not approval to make a change.
 
 ## Content
 
-### Keep customizations focused and least-privileged
+### Choose the right customization
 
-Choose the smallest artifact that fits the need: an instruction for stable context or conventions, a prompt for a deliberate local shortcut, a Skill for a reusable resource-backed capability, and an agent for a durable role or meaningful tool boundary. Use the narrowest applicable scope and avoid broad personas, duplicated guidance, unnecessary tools, and speculative artifacts.
+Use the smallest artifact that fits:
 
-For agents, grant only justified, supported tools; an empty or missing list can mean all tools on the inspected Copilot path. Delegation and non-invocable settings are not proof of isolation, and unexpected tools grant no authority. See the [agent authoring guidance](../../.github/skills/rpir-create-copilot-agent/SKILL.md) and [repository policy](../../.github/copilot-instructions.md).
+- **Instruction:** stable repository facts or conventions.
+- **Prompt:** a deliberate shortcut for a specific task.
+- **Skill:** a reusable capability with optional reference material or templates.
+- **Agent:** a sustained role or a meaningful tool boundary.
 
-Use the [model selection capability](../../.github/skills/rpir-agent-model-selection/SKILL.md) and its [single role profile](../../.github/skills/rpir-agent-model-selection/references/role-profiles.md) when adding or maintaining a role: justify its capability/consequence classification and update the profile. The current profile assigns the four coordinators `fusion`/standard/preferred and the 14 specialists `fusion` with Fusion-managed reasoning. Projected configuration is not observed dispatch. Report an unobservable effective model as "not observable" and an observed fallback with unavailable reason as "cause not exposed"; missing telemetry is not evidence of fallback, and a known wrong default is not a pass. Do not assume root effort reaches children. Preserve supported overrides and authority boundaries; model choice and effort grant no authority. Runtime routing and effort consumption remain unverified.
+Keep scope narrow and avoid broad personas, duplicated instructions, unnecessary tools and speculative artifacts. See [Choose an artifact](choose-an-artifact.md) for more detail.
 
-### Make metadata and transitions explicit
+### Set clear boundaries
 
-Make identity, applicability, activation, inputs, outputs, exclusions, side effects, and validation clear. Use the artifact-specific authoring Skills linked below for metadata and resource guidance. For lifecycle transitions and manual handoffs, follow [RPIR](rpir.md), [Lifecycle evidence and authority](lifecycle-evidence-and-authority.md), and the [repository policy](../../.github/copilot-instructions.md) rather than duplicating their procedures here.
+Make each customization's purpose, scope, activation, inputs, outputs, exclusions, effects and validation clear. Use the relevant authoring guidance below.
 
-Use lifecycle guidance for the manual receiving-role and handoff rules. Repository policy and the relevant Skills own the Toolkit's invocation metadata conventions; structural fixtures check fields and links, not English consent meaning or runtime activation.
+For agents, allow only the tools they need and that the Copilot surface supports. An empty or missing tool list may expose all tools on that surface. Delegation and `user-invocable: false` do not prove isolation; unexpected tools grant no authority. See [Create a custom agent](../../.github/skills/rpir-create-copilot-agent/SKILL.md) and the [repository policy](../../.github/copilot-instructions.md).
 
-### Prefer composition and canonical links
+When adding or changing an agent role, use the [model selection guidance](../../.github/skills/rpir-agent-model-selection/SKILL.md) and its [role profile](../../.github/skills/rpir-agent-model-selection/references/role-profiles.md). Treat authored model settings as preferences, not proof of actual runtime routing or reasoning. Missing telemetry does not prove a fallback, and model choice does not grant authority.
 
-Link to canonical policy and authoring guidance instead of copying procedures. Keep repository links relative and descriptive. This page is orientation only; linked sources remain authoritative, and customization files guide a probabilistic model rather than providing deterministic security enforcement.
+Keep RPIR transitions deliberate and manual. Follow [RPIR](rpir.md), [Lifecycle evidence and authority](lifecycle-evidence-and-authority.md) and repository policy rather than copying their procedures here. Structural checks can verify fields and links; they cannot prove that wording conveys consent or that a customization activates at runtime.
 
-When adding a resource-backed Skill, include only resources that materially improve repeatability, place detailed material in the appropriate resource directory, and link it from `SKILL.md`. Review links, metadata, tool boundaries, discovery, and representative behavior when platform support or dependencies change.
+### Reuse guidance and resources
 
-### Diagnose and validate Toolkit source
+Link to policy and authoring guidance instead of copying it. Use descriptive repository-relative links. Customizations guide Copilot; they do not enforce security by themselves.
 
-Use repository policy and the [implementation guidance](../../.github/skills/rpir-safe-implementation/SKILL.md) for approved scope, source-edit ownership, diagnosis, and validation. Assign commands and tests to [RPIR Script Runner](../../.github/agents/script-runner.agent.md); checks do not authorize Git effects or runtime activation.
+For a resource-backed Skill, include only resources that help make the capability repeatable. Put detailed material in suitable reference or template files, and link them from `SKILL.md`. When platform support or dependencies change, review affected links, metadata, tool boundaries and discovery.
 
-The [structural check](../../scripts/verify-copilot-contracts.cjs) (`npm run verify-copilot-contracts`) checks artifact structure, metadata, resource references, model/profile projections and local inline Markdown links. The [contract fixture suite](../../tests/test-copilot-contracts.cjs) (`npm run test-copilot-contracts`) exercises those checks and entry-point wiring with controlled in-memory fixtures. Neither establishes semantic policy coverage or validates the actual checkout by fixture success alone.
+### Validate changes
 
-The [projection contract fixtures](../../tests/test-projection-contract.cjs) cover source mapping, exclusions, link rewriting, and containment. The optional [marketplace projection fixtures](../../tests/test-toolkit-marketplace-projection.cjs) use temporary local repositories and do not access a real marketplace; neither suite is an additional mandatory CI gate.
+Use repository policy and the [implementation guidance](../../.github/skills/rpir-safe-implementation/SKILL.md) to stay within the approved scope and validate the actual changes. Assign commands and tests to [RPIR Script Runner](../../.github/agents/script-runner.agent.md). Running a check does not authorize Git changes or prove runtime activation.
 
-These are bounded source checks, not full YAML/Markdown parsing or proof of conversation compliance, installed loading, permissions, runtime safety, hosted CI, or hosted Wiki behavior. Review authored obligations and architectural coverage manually; any installed evaluation needs separate authorization.
+Available source checks include:
 
-The Toolkit is the source for authoring and testing; a future one-way projection is separately directed and approved, while plugin release metadata and release work remain marketplace-owned. See the [projection Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md) for its boundaries; neither this page nor that Skill authorizes an actual marketplace operation. Do not infer hosted CI results or installed behavior from local checks or workflow text.
+- [`npm run verify-copilot-contracts`](../../scripts/verify-copilot-contracts.cjs) — checks artifact structure, metadata, resource references, model-profile projections and supported inline Markdown links.
+- [`npm run test-copilot-contracts`](../../tests/test-copilot-contracts.cjs) — tests those checks and entry-point wiring with controlled in-memory fixtures. Fixture success does not validate the current checkout by itself.
+- The [projection contract tests](../../tests/test-projection-contract.cjs) — cover source mapping, exclusions, link rewriting and containment.
+- The optional [marketplace projection tests](../../tests/test-toolkit-marketplace-projection.cjs) — use temporary local repositories and do not access a real marketplace. These projection tests are not additional mandatory CI gates.
+
+These checks do not fully parse YAML or Markdown, prove policy coverage or conversation compliance, or establish installed behavior, permissions, runtime safety, hosted CI or hosted Wiki behavior. Review important obligations and architectural coverage manually. Any installed evaluation needs separate authorization.
+
+### Keep Toolkit and marketplace work separate
+
+The Toolkit is the source for authoring and testing customizations. Marketplace plugin release metadata and release work belong to the marketplace. The [projection Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md) describes the scope and safeguards for a separately directed and approved local projection; it does not authorize marketplace access or release activity. Do not infer hosted CI results or installed behavior from local checks or workflow files.
 
 ## Canonical references
 
-- [Repository guidance](../../.github/copilot-instructions.md) — authoritative repository scope, least-privilege, approval, lifecycle, and link-boundary rules.
-- [Create a custom agent](../../.github/skills/rpir-create-copilot-agent/SKILL.md) — role, tools, explicit workers, and manual handoff authoring guidance.
-- [Create a custom instruction](../../.github/skills/rpir-create-copilot-instruction/SKILL.md) — narrow applicability and metadata guidance.
-- [Create a prompt file](../../.github/skills/rpir-create-copilot-prompt/SKILL.md) — explicit inputs, selected agent, side-effect boundaries, and stop conditions.
-- [Create an Agent Skill](../../.github/skills/rpir-create-copilot-skill/SKILL.md) — resource-backed Skill structure, relative resource links, and validation guidance.
+- [Repository guidance](../../.github/copilot-instructions.md) — Repository scope, least privilege, approvals and RPIR controls.
+- [Create a custom agent](../../.github/skills/rpir-create-copilot-agent/SKILL.md) — Agent roles, tools, delegation and handoffs.
+- [Create a custom instruction](../../.github/skills/rpir-create-copilot-instruction/SKILL.md) — Instruction scope and metadata.
+- [Create a prompt file](../../.github/skills/rpir-create-copilot-prompt/SKILL.md) — Prompt inputs and side-effect boundaries.
+- [Create an Agent Skill](../../.github/skills/rpir-create-copilot-skill/SKILL.md) — Skill structure and resources.
+- [Model selection guidance](../../.github/skills/rpir-agent-model-selection/SKILL.md) — Role profiles and model-setting boundaries.
 
 ## Related links
 
-- [Artifact catalogue](artifact-catalogue.md) — current maintainer inventory of artifact purposes, activation models, and canonical paths.
-- [Keeping the Wiki current](keeping-the-wiki-current.md) — current guidance for bounded Wiki maintenance and manual validation.
-- [Wiki home](index.md) — current entry point and audience routes.
+- [Artifact catalogue](artifact-catalogue.md) — Find customization purposes, activation models and source paths.
+- [Keep the Wiki current](keeping-the-wiki-current.md) — Maintain Wiki pages and navigation.
+- [Wiki home](index.md) — Browse consumer and maintainer guidance.
 
 ## Next steps
 
-- Use the [artifact catalogue](artifact-catalogue.md) to locate the relevant canonical customization.
-- Read the matching authoring Skill above before proposing a change.
-- Follow the approved lifecycle handoff and have the result reviewed against the canonical sources and exact target scope.
-- Record performed, failed, unavailable and not-run checks honestly, and seek fresh independent Review after supported original-Plan corrections. A partial report is not the promised deliverable.
+- Find the artifact in the [catalogue](artifact-catalogue.md) and read its authoring guidance before changing it.
+- Follow the agreed RPIR handoff and review the result against its scope and canonical sources.
+- Report which checks passed, failed, were unavailable or were not run. After an in-scope correction from Review, provide fresh implementation evidence and request a fresh independent Review; a partial report is not completed delivery.
