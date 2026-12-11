@@ -1,45 +1,46 @@
-# Copilot Toolkit artifacts
+# Copilot Toolkit
 
 ## Purpose and audience
 
-**Purpose:** Provide a concise starting point for understanding and using the repository's GitHub Copilot customization artifacts.
+**Purpose:** Help readers get started with the Toolkit, follow the RPIR workflow, or find guidance for maintaining its customizations.
 
-**Audience:** Toolkit consumers choosing an artifact and maintainers authoring or updating repository-managed customizations.
+**Audience:** Toolkit consumers using GitHub Copilot customizations and maintainers working on the repository's artifacts or Wiki.
 
 ## Prerequisites
 
-- Familiarity with VS Code and GitHub Copilot.
-- Read the relevant canonical source before relying on operational rules; this page is navigation, not policy authority.
+- Familiarity with VS Code and GitHub Copilot is helpful.
+- Consult the relevant canonical guidance before relying on operational rules; this Wiki is an introduction, not policy authority.
 
-## Scope and exclusions
+## Content
 
-This Wiki covers Toolkit customization authoring and testing, Wiki maintenance, and related RPIR concepts. The Toolkit is the source; the marketplace separately owns plugin release metadata and release work. The future one-way local projection is described by the [Toolkit-to-marketplace projection Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md); it does not authorize marketplace access or release activity.
+### Get started
 
-## Use the Toolkit
+The [repository README](../../README.md) explains the recommended plugin route and how to begin RPIR. Plugin availability depends on the marketplace and Copilot surface.
 
-- [Choose the right artifact](choose-an-artifact.md) — Select instructions, skills, prompts, agents, or runtime workflow mechanisms for a specific need.
-- [How RPIR works](rpir.md) — Review the shared Research → Plan → Implement → Review workflow and its boundaries.
-- [Lifecycle evidence and authority](lifecycle-evidence-and-authority.md) — Distinguish authoritative plans from non-authorizing lifecycle evidence.
+### Follow RPIR
 
-## Maintain the Toolkit
+RPIR moves from understanding the objective to a bounded plan, implementation and independent review. Handoffs are deliberate; a report or suggestion does not approve or start the next phase.
 
-- [Maintain the Toolkit](maintain-the-toolkit.md) — Follow the maintainer route for safe, focused customization changes.
-- [Artifact catalogue](artifact-catalogue.md) — Locate the current customization artifacts and their canonical paths.
-- [Keeping the Wiki current](keeping-the-wiki-current.md) — Maintain Wiki pages using bounded targets, canonical sources, and navigation checks.
-- [Toolkit-to-marketplace projection Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md) — Read the scope and safeguards for a separately directed, approved local projection.
+- [How RPIR works](rpir.md) — Understand each phase, its evidence and manual handoffs.
+- [Lifecycle evidence and authority](lifecycle-evidence-and-authority.md) — Interpret plans, reports and other lifecycle records.
+
+### Find or maintain a customization
+
+- [Choose an artifact](choose-an-artifact.md) — Select the customization or workflow mechanism that fits your need.
+- [Artifact catalogue](artifact-catalogue.md) — Find current Toolkit artifacts, activation models and canonical paths.
+- [Maintain the Toolkit](maintain-the-toolkit.md) — Find maintainer guidance for focused customization changes.
+- [Keep the Wiki current](keeping-the-wiki-current.md) — Follow the source and navigation checks for Wiki maintenance.
 
 ## Canonical references
 
-- [Repository guidance](../../.github/copilot-instructions.md) — Authoritative repository policy, scope boundaries, and approval controls.
-- [RPIR lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md) — Lifecycle provenance, authority, and phase-boundary rules.
-- [Wiki maintenance skill](../../.github/skills/rpir-wiki-maintenance/SKILL.md) — Bounded Markdown Wiki authoring and source-validation procedure.
-- [Wiki page template](../../.github/skills/rpir-wiki-maintenance/templates/wiki-page.md) — Required page anatomy for future Wiki pages.
+- [Repository guidance](../../.github/copilot-instructions.md) — Authoritative repository policy and lifecycle controls.
+- [RPIR lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md) — Canonical lifecycle inputs, transitions and authority boundaries.
 
 ## Related links
 
-- [Changelog](../../CHANGELOG.md) — Release history for the Toolkit.
+- [Changelog](../../CHANGELOG.md) — Toolkit release history.
 
 ## Next steps
 
-- Consumers should begin with [Choose the right artifact](choose-an-artifact.md).
-- Maintainers should begin with [Maintain the Toolkit](maintain-the-toolkit.md), then consult the canonical references before making changes.
+- Consumers: start with the [README setup and RPIR first-use guidance](../../README.md#follow-the-rpir-workflow).
+- Maintainers: read [Maintain the Toolkit](maintain-the-toolkit.md) and consult the relevant canonical source before changing an artifact.
