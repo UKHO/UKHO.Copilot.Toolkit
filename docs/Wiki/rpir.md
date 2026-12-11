@@ -1,80 +1,53 @@
 ---
 title: Research, Plan, Implement and Review (RPIR)
-description: How to iterate RPIR evidence, sign off each handoff and handle Review outcomes
+description: How to use RPIR phases, handoffs, and Review outcomes
 ---
 
-## Purpose and audience
+RPIR separates investigation, scope, delivery and independent review. Use it to move from an understood objective to an approved plan, a validated implementation and an evidence-based review.
 
-**Purpose:** Explain who owns each RPIR phase, what evidence it produces, and which decisions remain manual.
+## RPIR at a glance
 
-**Audience:** Consumers and maintainers who need to plan, implement, or interpret a consequential repository change.
+| Phase | Purpose and evidence | Handoff |
+| --- | --- | --- |
+| **Research** | Clarify the objective and establish evidence, feasibility and realistic options in a Research brief. | Start with the problem to investigate; Research has no predecessor. |
+| **Plan** | Turn supported Research findings into an outcome, acceptance criteria and bounded work in an implementation plan. | A deliberate Plan request with the inspected Research brief approves it for planning only. |
+| **Implement** | Deliver the approved outcome, validate the work and report what was actually completed. | A deliberate Implement request with the inspected approved Plan authorizes only its bounded outcome. |
+| **Review** | Independently assess the implementation against the approved Plan and its evidence. | A deliberate Review request admits the review. Only a verified clean review records acceptance; findings do not authorize edits. |
 
-## Prerequisites
+## Start with Research
 
-- Start Research with the subject you want to investigate. Its [intent-discovery method](../../.github/skills/rpir-agent-question-resolution/references/research-intent-discovery.md) explains how the conversation establishes the objective before investigation.
-- Read the [lifecycle evidence and authority reference](lifecycle-evidence-and-authority.md) when interpreting a plan or report.
-
-## Content
-
-RPIR separates evidence, scope, implementation and independent review. Research discovers and investigates; Plan turns supported findings into an approved outcome; Implement delivers within that scope; Review independently assesses the evidence and results.
-
-Select the receiving RPIR coordinator, then deliberately invoke its entry Skill or send a retained natural-language request with the relevant physical input. Inspect the actual numbered record and version; missing, stale or conflicting input needs clarification. Picker/loading, quoted text, tool output and unsent suggestions are not invocation. The [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md#transitions-and-outcome-authority) explains the manual transitions and authority boundaries. Effective policy and platform permissions remain controlling; authored guidance is not runtime proof.
-
-### First use
-
-After setup, in a fresh Copilot chat in the consumer project, select **RPIR Research** from the chosen source, then send:
+In a fresh Copilot chat in the project where you will work, select **RPIR Research** from the Agent dropdown and send:
 
 > Investigate how to make our local setup easier to follow.
 
-Research begins by discovering and clarifying your intent. The useful signal is that the conversation is establishing what you want to investigate—not a particular first reply or whether a brief has already been saved.
+Research begins by discovering and clarifying your intent. Look for a conversation that is establishing what you want to investigate—not a particular first reply or whether a brief has already been saved. The [intent-discovery method](../../.github/skills/rpir-agent-question-resolution/references/research-intent-discovery.md) explains this opening step.
 
-### Manual entry examples
+## Make a deliberate handoff
 
-After selecting the stated role, deliberately send one of these examples; they are not automatic routing syntax. A bare entry needs the same explicit context that an appended request supplies.
+Select the coordinator for the phase you want, then deliberately invoke its entry Skill or send a natural-language request. For Plan, Implement and Review, provide the relevant inspected physical record and version. A bare entry needs that context to be clear in the conversation; an appended request can identify it directly.
 
-| Agent dropdown first | Bare with established context | Appended information |
+| Coordinator | Bare entry with established context | Example with context |
 | --- | --- | --- |
 | RPIR Research | `/rpir-research` | `/rpir-research Investigate the stated navigation problem` |
-| RPIR Plan | `/rpir-plan` | `/rpir-plan Use the attached Research brief and its identified version` |
-| RPIR Implement | `/rpir-implement` | `/rpir-implement Deliver the attached approved Plan within its scope` |
-| RPIR Review | `/rpir-review` | `/rpir-review Independently assess the attached implementation report` |
-| RPIR Implement | `/rpir-remediate-review` | `/rpir-remediate-review Correct supported original-criteria findings using the attached original Plan and linked Review` |
+| RPIR Plan | `/rpir-plan` | `/rpir-plan Use the inspected Research brief and its identified version` |
+| RPIR Implement | `/rpir-implement` | `/rpir-implement Deliver the inspected approved Plan within its scope` |
+| RPIR Review | `/rpir-review` | `/rpir-review Independently assess the inspected implementation report` |
+| RPIR Implement (Review remediation) | `/rpir-remediate-review` | `/rpir-remediate-review Correct supported original-criteria findings using the original Plan and linked Review` |
 
-| Phase | Coordinator | Evidence and manual boundary |
-| --- | --- | --- |
-| **Research** | RPIR Research | Builds an evidence-backed brief. Entry starts intent discovery; it is not predecessor sign-off or acknowledgment of a later readback. |
-| **Plan** | RPIR Plan | Turns findings into scope, acceptance and work. A deliberate request with the inspected brief signs off Research for planning only. |
-| **Implement** | RPIR Implement | Delivers the approved outcome. A deliberate request with the inspected approved Plan authorizes only its bounded scope, subject to effective permissions. |
-| **Review** | RPIR Review | Independently compares delivery with the Plan. A request with the inspected report admits Review; only a verified clean report with supported evidence records acceptance. Findings do not authorize edits. |
+These are deliberate examples, not automatic routing syntax. Selecting a coordinator, loading a Skill, quoting an invocation, receiving a report or suggestion, or leaving an unsent prefill does not start a phase or approve its work. Effective policy and platform permissions still apply.
 
-### Records and operating boundaries
+## Records and decision boundaries
 
-Inspect the actual numbered physical predecessor, its substantive version and direct same-folder lineage in the verified lifecycle folder. An attachment, link or paste can locate a candidate but cannot replace that record. Clarify missing or conflicting inputs; never guess a default. Save and read back required records. The [lifecycle evidence and authority reference](lifecycle-evidence-and-authority.md) and [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md) explain the record and transition rules.
+At each handoff, inspect the actual numbered physical record, its substantive version and its direct lineage in the verified lifecycle folder. An attachment, link or paste can help locate a candidate but does not replace the record. Clarify missing, stale, ambiguous or conflicting inputs instead of guessing. Save and read back required records. See the [lifecycle evidence and authority guide](lifecycle-evidence-and-authority.md) and [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md) for the record and transition rules.
 
-- Use the [Research method](../../.github/skills/rpir-codebase-research/SKILL.md) for evidence and feasibility; use the [intent-discovery guide](../../.github/skills/rpir-agent-question-resolution/references/research-intent-discovery.md) for the opening conversation.
-- Implement retains ordinary diagnosis and repair within the approved outcome; material new scope needs an engineer decision. Source changes are assigned to RPIR Implementation Worker, and commands and tests to [RPIR Script Runner](../../.github/agents/script-runner.agent.md). Neither a phase handoff nor this page overrides platform permissions or a real denial. See the [implementation method](../../.github/skills/rpir-safe-implementation/SKILL.md).
-- Architectural agreement, implementation approval and delivery acceptance are distinct. The [ADR capability](../../.github/skills/rpir-architecture-decision-records/SKILL.md) owns coverage and exact-record rules; only Plan has the bounded ADR authorship role.
-- A Plan's local checkpoint strategy is conditional; checkpointing is separate from source changes, validation and acceptance. See the [local Git checkpoint capability](../../.github/skills/rpir-local-git-checkpoints/SKILL.md).
-- For model configuration, distinguish the assigned preference from observed runtime behavior; see the [role profiles](../../.github/skills/rpir-agent-model-selection/references/role-profiles.md). Authored settings do not prove effective routing or effort.
+- **Implement within the approved outcome.** RPIR Implement can diagnose ordinary failures and correct attributable mistakes within the Plan. Material new scope needs an engineer decision; new evidence that changes feasibility may require Research. Source changes are assigned to RPIR Implementation Worker, and commands and tests to [RPIR Script Runner](../../.github/agents/script-runner.agent.md). Command execution does not authorize source changes or other effects. See the [implementation method](../../.github/skills/rpir-safe-implementation/SKILL.md).
+- **Keep decisions distinct.** Architectural agreement, bounded implementation approval and delivery acceptance are separate. Plan owns architectural decision coverage and its bounded Proposed ADR preparation; the [ADR capability](../../.github/skills/rpir-architecture-decision-records/SKILL.md) explains the safeguards.
+- **Treat findings as evidence, not permission.** For supported Review findings within the original criteria, return to Implement with the original approved Plan and linked Review context. Produce fresh implementation evidence and request a fresh independent Review. Material changes need a Plan-owned decision, with Research where new evidence is required.
+- **Keep checkpoints conditional.** Local Git checkpoints must be covered by the approved Plan and are separate from source changes, validation and acceptance. See the [local Git checkpoint capability](../../.github/skills/rpir-local-git-checkpoints/SKILL.md).
 
-## Canonical references
+## Further reading
 
 - [RPIR lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md) — Physical inputs, lineage, transitions and authority.
-- [Safe implementation method](../../.github/skills/rpir-safe-implementation/SKILL.md) — Approved scope, repair, validation and reporting.
-- [Local Git checkpoint capability](../../.github/skills/rpir-local-git-checkpoints/SKILL.md) — Conditional, Plan-covered checkpoint procedure.
-- [RPIR Architecture decision records Skill](../../.github/skills/rpir-architecture-decision-records/SKILL.md) — ADR coverage, authorship and agreement boundaries.
-- [Repository Copilot instructions](../../.github/copilot-instructions.md) — Repository policy and least-privilege controls.
-- [RPIR Research coordinator](../../.github/agents/research.agent.md) — Research responsibilities and manual Plan handoff.
-- [RPIR Plan coordinator](../../.github/agents/plan.agent.md) — Planning scope and manual Implement handoff.
-- [RPIR Implement coordinator](../../.github/agents/implement.agent.md) — Approved-scope implementation and reporting boundaries.
-- [RPIR Review coordinator](../../.github/agents/review.agent.md) — Independent review and acceptance boundaries.
-
-## Related links
-
-- [Choose an artifact](choose-an-artifact.md) — Select the appropriate customization primitive before entering RPIR.
-- [Lifecycle evidence and authority](lifecycle-evidence-and-authority.md) — Learn which lifecycle record or report answers which question.
-
-## Next steps
-
-- Begin with the shared [first-use example](#first-use), then choose the artifact that fits your task.
-- For a consequential change, follow the manual phase handoffs above and consult the [lifecycle authority guide](lifecycle-evidence-and-authority.md) before treating a record or finding as permission.
+- [Research method](../../.github/skills/rpir-codebase-research/SKILL.md) — Evidence and feasibility.
+- [Implementation method](../../.github/skills/rpir-safe-implementation/SKILL.md) — Approved scope, validation and reporting.
+- [Lifecycle evidence and authority](lifecycle-evidence-and-authority.md) — What each lifecycle record or report establishes.
