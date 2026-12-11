@@ -8,10 +8,6 @@ user-invocable: false
 
 Create the smallest complete, portable Agent Skill for a repeatable task that benefits from a procedure or bundled resources.
 
-## Toolkit menu metadata
-
-This authoring guidance is general. For this Toolkit repository, keep the five RPIR stage Skills user-invocable and model-disabled, while every other Toolkit Skill is hidden from the menu and remains model-usable unless the repository deliberately changes that general authoring choice. Repository-only refactoring is excluded from the distributed payload but is still hidden here.
-
 ## Trigger and primitive selection
 
 - The request describes a reusable, multi-step capability.
