@@ -36,6 +36,7 @@ function replaceOnce(text, target, replacement) {
 const discoveredInventory = discover();
 const localSkill = '.github/skills/agent-instruction-refactoring/SKILL.md';
 const toolkitOnlySkill = '.github/skills/toolkit-marketplace-projection/SKILL.md';
+const documentationWritingSkill = '.github/skills/rpir-documentation-writing/SKILL.md';
 const inventory = {
   ...discoveredInventory,
   chatSkills: [...new Set([
@@ -301,7 +302,9 @@ for (const value of ['[read]', '["read"]', "['read', 'read']", "['']", '*tools']
 // checks below still include those source Skills independently.
 const localSkillRoot = path.posix.dirname(localSkill);
 const inventoryPreimage = clone(discoveredInventory);
-assert.equal(discoveredInventory.chatSkills.length, 23);
+assert.equal(discoveredInventory.chatSkills.length, 24);
+assert.ok(discoveredInventory.chatSkills.includes(documentationWritingSkill),
+  'the exact documentation-writing Skill manifest is discovered');
 assert.ok(!discoveredInventory.chatSkills.includes(localSkill));
 assert.ok(!discoveredInventory.chatSkills.includes(toolkitOnlySkill),
   'Toolkit-only projection Skill stays outside source projection discovery');
@@ -312,6 +315,13 @@ const skillHeaders = new Map(inventory.chatSkills.map((relative) => [
   relative, contracts.parseFrontmatterText(readArtifact(relative), relative)
 ]));
 assert.doesNotThrow(() => contracts.checkSkillIdentities(inventory, skillHeaders));
+const documentationWritingMetadata = skillHeaders.get(documentationWritingSkill).values;
+assert.equal(documentationWritingMetadata.name, 'rpir-documentation-writing',
+  'the Skill identity matches its exact manifest path');
+assert.equal(documentationWritingMetadata['user-invocable'], 'false',
+  'the documentation-writing Skill is hidden from the user menu');
+assert.equal(Object.hasOwn(documentationWritingMetadata, 'disable-model-invocation'), false,
+  'the documentation-writing Skill remains available for model invocation');
 assertRejected('duplicate Skill identity input', () => contracts.checkSkillIdentities({
   ...inventory, chatSkills: [inventory.chatSkills[0], inventory.chatSkills[0]]
 }, skillHeaders), (error) => error.contractId === 'SKILL-IDENTITY-001' && /Duplicate Skill identity/.test(error.message));
@@ -321,7 +331,7 @@ const selectedRenames = [
   'codebase-research', 'safe-implementation', 'code-review', 'local-git-checkpoints',
   'agent-model-selection', 'create-copilot-agent', 'create-copilot-instruction',
   'create-copilot-prompt', 'create-copilot-skill', 'create-runbook',
-  'maintain-copilot-artifacts', 'test-design', 'wiki-maintenance'
+  'maintain-copilot-artifacts', 'documentation-writing', 'test-design', 'wiki-maintenance'
 ];
 const expectedRenamedNames = [...selectedRenames.map((name) => `rpir-${name}`),
   'rpir-lifecycle-core', 'rpir-stage-assurance', 'rpir-research'].sort();
@@ -381,7 +391,9 @@ const explicitFalseHeaders = new Map([...skillHeaders].map(([pathValue, parsedVa
 explicitFalseHeaders.get('.github/skills/rpir-create-copilot-skill/SKILL.md').values['disable-model-invocation'] = 'false';
 assert.doesNotThrow(() => contracts.checkMenuPolicy(inventory, explicitFalseHeaders));
 const actualPayload = contracts.skillMarkdownResources(inventory);
-assert.equal(actualPayload.length, 51, 'all repository payload files remain discoverable');
+assert.equal(actualPayload.length, 52, 'all repository payload files remain discoverable');
+assert.ok(actualPayload.includes(documentationWritingSkill),
+  'the exact documentation-writing manifest is included in the discovered Skill payload');
 for (const relative of [...inventory.chatAgents, ...inventory.chatInstructions, ...actualPayload]) {
   assert.doesNotThrow(() => contracts.checkLocalLinks(relative, readArtifact(relative)), `actual links in ${relative}`);
 }
@@ -550,7 +562,7 @@ const validDirectories = [path.posix.dirname(nestedResourcePath)];
 const imported = loadFixture(fixtureSources, false, validDirectories);
 assert.equal(imported.output.length + imported.errors.length + imported.reads.length, 0, 'import must not run main');
 const physicalFixture = imported.contracts.checkSkillInventory(imported.discover());
-assert.equal(physicalFixture.skillCount, 25, 'physical Skill validation includes both repository-only Skills');
+assert.equal(physicalFixture.skillCount, 26, 'physical Skill validation includes both repository-only Skills');
 assert.equal(physicalFixture.fileCount, [...fixtureSources.keys()].filter((relative) => relative.startsWith('.github/skills/')).length);
 const aggregate = imported.contracts.checkCustomizationContracts(imported.discover());
 assert.equal(aggregate.artifactCount,
@@ -673,7 +685,7 @@ const validNestedFixture = loadFixture(validNestedSources, false, [
   ...validDirectories, `${localSkillRoot}/references/nested`
 ]);
 const validNestedInventory = validNestedFixture.contracts.checkSkillInventory(validNestedFixture.discover());
-assert.equal(validNestedInventory.skillCount, 25, 'local-only resources do not create another Skill');
+assert.equal(validNestedInventory.skillCount, 26, 'local-only resources do not create another Skill');
 assert.equal(validNestedInventory.fileCount, physicalFixture.fileCount + 1, 'inventory counts nested binary resources too');
 assert.equal(validNestedInventory.directoryCount, physicalFixture.directoryCount + 2, 'inventory includes nested resource directories');
 assert.doesNotThrow(() => validNestedFixture.contracts.checkCustomizationContracts(validNestedFixture.discover()));

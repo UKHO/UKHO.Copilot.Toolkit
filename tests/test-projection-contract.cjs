@@ -44,6 +44,7 @@ function throws(operation, message) {
 
 const legacySkill = '.github/skills/agent-instruction-refactoring/SKILL.md';
 const toolkitOnlySkill = '.github/skills/toolkit-marketplace-projection/SKILL.md';
+const documentationWritingSkill = '.github/skills/rpir-documentation-writing/SKILL.md';
 equal(projectionContract.skills.excludedSkillManifests, [legacySkill, toolkitOnlySkill],
   'the projection has only the two exact Toolkit-only Skill exclusions');
 
@@ -55,6 +56,7 @@ const fixtureSources = [
   '.github/skills/rpir-lifecycle-core/SKILL.md',
   '.github/skills/rpir-lifecycle-core/references/lifecycle-records.md',
   '.github/skills/rpir-lifecycle-core/templates/example.md',
+  documentationWritingSkill,
   legacySkill,
   '.github/skills/agent-instruction-refactoring/private/example.md',
   toolkitOnlySkill,
@@ -68,7 +70,8 @@ equal(projectedInventory, [
   'com.github.copilot/agents/worker.agent.md',
   'skills/rpir-lifecycle-core/SKILL.md',
   'skills/rpir-lifecycle-core/references/lifecycle-records.md',
-  'skills/rpir-lifecycle-core/templates/example.md'
+  'skills/rpir-lifecycle-core/templates/example.md',
+  'skills/rpir-documentation-writing/SKILL.md'
 ].sort(), 'only the declared agent and complete Skill fixture paths are projected');
 for (const marketplaceOwned of projectionContract.marketplaceOwned.paths) {
   equal(projectArtifactPath(marketplaceOwned), null, `${marketplaceOwned} is marketplace-owned`);
@@ -103,6 +106,9 @@ const skillResource = 'A linked resource with [relative content](nested/example.
 equal(normalizeLf(transformProjectionContent(
   '.github/skills/rpir-lifecycle-core/references/lifecycle-records.md', skillResource
 )), normalizeLf(skillResource), 'Skill reference resources remain unchanged');
+const documentationWritingText = '---\r\nname: rpir-documentation-writing\r\n---\r\n# Documentation writing\r\n';
+equal(normalizeLf(transformProjectionContent(documentationWritingSkill, documentationWritingText)),
+  normalizeLf(documentationWritingText), 'the exact documentation-writing Skill payload is unchanged');
 equal(transformProjectionContent(legacySkill, skillPayload), null,
   'excluded Skill manifests have no projected content');
 equal(transformProjectionContent('.github/skills/agent-instruction-refactoring/private/example.md', skillPayload),
