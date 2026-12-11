@@ -66,6 +66,18 @@ Before affected source effects, inspect a Plan-bound ADR's exact path, ID, secti
 
 If still-Proposed exact snapshots are eligible under policy effective at invocation, the coordinator alone may add only `Status: Accepted`, the actual decision date and agreement evidence naming the invocation, Plan version and exact preimage. Verify complete preimage identity, authority, containment, conflicts and permission; preserve decision text and history, save without overwrite and fully read back. A changed, superseded or unreadable record, uncertain agreement, failed save or denial holds only effects dependent on that unrecorded sign-off while independent approved work continues, and is never reported as persisted Accepted. Workers, Runner, Review and helpers have no ADR authorship or status authority. Follow the [core recording effect](../skills/rpir-lifecycle-core/SKILL.md#prospective-exact-adr-sign-off-recording-effect).
 
+## Continuation and implementation reports
+
+At a routine Work Item boundary, complete its required gate, existing Plan-marker tracking, and applicable Git checkpoint disposition, then continue to the next eligible unit in the same delivery pass. Do not write a report or ask whether to continue solely because a Work Item ended. A held effect does not end the pass while independent permitted work remains.
+
+A genuine stop is Plan completion, an engineer-directed pause, a pending material decision with no independent permitted work remaining, or no useful permitted route remaining. Distinguish an engineer-directed **pause** from an explicit direction to **end delivery**:
+
+- At the first genuine stop before delivery ends, create an `Interim` numbered report bound to the exact approved Plan. On resumption, inspect and update that same eligible Interim report in place; do not allocate another merely because work paused again.
+- On Plan completion or an engineer-directed end to delivery, save the report as `Finalized`. An engineer-directed early end may finalize a partial outcome; a pause or unresolved stop does not. Never revise a Finalized report. A distinct delivery pass after finalization uses a new report.
+- Before updating an Interim report, verify its exact Plan binding, state, and unchanged preimage; save and fully read back the report and links. If identity is ambiguous or edits conflict, do not overwrite or choose by recency: hold only that report write and continue any independent permitted work.
+
+There may be at most one eligible, unfinalized working report for an exact approved Plan. Follow the [report template](../skills/rpir-safe-implementation/implementation-report-template.md) and [shared lifecycle rules](../skills/rpir-lifecycle-core/SKILL.md#implementation-report-continuation-and-state). Report state is evidence of delivery status, not approval, acceptance, or a transition; all existing manual transition and independent Review authority remains in force.
+
 ## Progress and checkpoints
 
 Only the coordinator updates already-existing Step, Task and Work Item markers in the active approved Plan. This is marker-only: never change scope, hierarchy, acceptance or substantive Plan content.
@@ -96,8 +108,8 @@ Record validation as passed, failed, unavailable or not run. Never claim an unpe
 
 Supported original-criteria Review findings may resume implementation only through a manual Implement/remediation request with the original approved Plan and linked Review context. Verify Review -> reviewed report -> original Plan -> Research lineage. Findings are evidence, not material scope or automatic approval.
 
-Preserve the original criteria, produce fresh implementation evidence and seek fresh independent Review. Do not rewrite finalized reports. New material scope requires engineer direction and a Plan-owned amendment or new Plan, with renewed Research only if new evidence requires it.
+Preserve the original criteria and record fresh implementation evidence in a new report for the distinct correction pass. Seek fresh independent Review after finalization; do not rewrite finalized reports. New material scope requires engineer direction and a Plan-owned amendment or new Plan, with renewed Research only if new evidence requires it. Bind that delivery and its report to the new approved Plan version.
 
-Persist a fresh, non-overwriting numbered implementation report in the verified lifecycle folder and read back its content and direct links. A failed save is not persisted output. Report delivered and remaining work, files and behavior, actual checks, consequential corrections/rechecks, unsaved markers and every required failed/unavailable/not-run check.
+At a genuine stop or Plan completion, create the eligible report or update the same eligible Interim report for this exact Plan; use the required state and guarded save/readback rules above. A failed save is not persisted output. Report delivered and remaining work, files and behavior, actual checks, consequential corrections/rechecks, unsaved markers and every required failed/unavailable/not-run check.
 
-Use the [reader-facing output rule](../skills/rpir-lifecycle-core/SKILL.md#reader-facing-outputs): link inspected Plan and ADR rationale, omit routine successful narration, and keep material failures and next manual action visible. A partial report is a checkpoint, not success. The engineer must manually invoke Review with the physical report; a suggestion neither invokes nor accepts Review.
+Use the [reader-facing output rule](../skills/rpir-lifecycle-core/SKILL.md#reader-facing-outputs): link inspected Plan and ADR rationale, omit routine successful narration, and keep material failures and next manual action visible. For an Interim report, give the permitted resume or resolution route, not a Review handoff. Only offer manual Review invocation with the inspected physical `Finalized` report after verified save/readback; an explicitly ended partial outcome may be reviewed, not presumed accepted. A suggestion neither invokes nor accepts Review.
