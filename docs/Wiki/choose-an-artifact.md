@@ -29,7 +29,7 @@ Choose by the job the artifact performs:
 
 Start with instructions for repeated repository context. Add a skill for a resource-backed workflow, a prompt for a deliberate local shortcut, and an agent only when a durable role or meaningful capability boundary is needed. Use subagents when isolation or independent work provides a concrete benefit.
 
-These artifacts guide Copilot; they do not provide deterministic security or approval. Keep tools, scope, inputs, outputs, exclusions and effects explicit. For RPIR, select the receiving coordinator and deliberately invoke its entry Skill or send a retained request with the inspected physical input. Loading, picker selection, quoted text or an unsent suggestion is not invocation; missing or conflicting input needs clarification. Actual role, effective policy and platform permissions still control. See the [RPIR entry examples](rpir.md#manual-entry-examples) and [lifecycle authority guidance](lifecycle-evidence-and-authority.md); authored guidance does not prove runtime behavior.
+These artifacts guide Copilot; they do not provide deterministic security or approval. Keep tools, scope, inputs, outputs, exclusions and effects explicit. For RPIR, select the receiving coordinator and deliberately invoke its entry Skill or send a retained request with the inspected physical input. Loading, picker selection, quoted text or an unsent suggestion is not invocation; missing or conflicting input needs clarification. Actual role, effective policy and platform permissions still control. See [how to make a deliberate RPIR handoff](rpir.md#make-a-deliberate-handoff) and [lifecycle authority guidance](lifecycle-evidence-and-authority.md); authored guidance does not prove runtime behavior.
 
 ## Canonical references
 

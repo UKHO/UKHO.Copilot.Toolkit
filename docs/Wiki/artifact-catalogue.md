@@ -5,29 +5,34 @@ description: Inventory and activation boundaries for the Toolkit's Copilot custo
 
 ## Purpose and audience
 
-**Purpose:** Locate the current GitHub Copilot customization artifacts, understand what each is for and how it activates, and follow the canonical source when maintenance is needed.
+**Purpose:** Provide a source-backed inventory of Toolkit customizations, their activation metadata, canonical paths and projection boundaries.
 
-**Audience:** Toolkit maintainers and reviewers who need an inventory of the repository's `.github` artifacts. Readers should understand repository-relative paths and the distinction between Toolkit source artifacts, mapped projection content, and marketplace-owned release metadata.
+**Audience:** Toolkit maintainers and reviewers locating a customization or checking its source and activation model. Consumers choosing an artifact should start with [Choose an artifact](choose-an-artifact.md).
 
 ## Prerequisites
 
-- Read [Maintain the Toolkit](maintain-the-toolkit.md) for maintainer orientation before proposing an artifact change.
-- Treat `.github/copilot-instructions.md`, the artifact-specific skills, and the lifecycle policy as canonical operational sources; this catalogue is descriptive and does not authorize changes.
+- For an artifact change, follow the approved outcome and [Maintain the Toolkit](maintain-the-toolkit.md).
+- Treat `.github/copilot-instructions.md`, artifact-specific Skills and lifecycle guidance as canonical operational sources; this catalogue is descriptive and does not authorize changes.
 
 ## Content
 
-For phase-owned report guidance, see the [RPIR guide](rpir.md) and the lifecycle core's [shared reader-facing rule](../../.github/skills/rpir-lifecycle-core/SKILL.md#reader-facing-outputs). This catalogue describes source artifacts; it does not establish runtime loading or behavior.
+This page describes Toolkit source artifacts; it does not establish installed discovery, runtime behavior or authority. For consumer-oriented selection, see [Choose an artifact](choose-an-artifact.md). For RPIR phase and report guidance, see the [RPIR guide](rpir.md) and the lifecycle core's [reader-facing rule](../../.github/skills/rpir-lifecycle-core/SKILL.md#reader-facing-outputs).
 
-### Discovery and projection model
+### Current inventory and projection
 
-The [discovery script](../../scripts/discover-copilot-artifacts.cjs) is the canonical source inventory and Toolkit-side projection mapping. It discovers agent, Skill, instruction, and optional prompt artifacts from `.github` metadata. The marketplace projection maps agent files and included Skill payloads to their declared plugin paths, applies only the declared relative-link rewrite to agent content, and excludes the exact Skill roots `agent-instruction-refactoring` and `toolkit-marketplace-projection`. The lifecycle instruction is not copied directly; its relevant reference is represented within the lifecycle-core Skill payload. Marketplace-owned metadata and catalog data are outside the projection and remain untouched. This describes the source contract, not destination counts, parity, or runtime activation. The prefix does not turn general capabilities into lifecycle phases. Activation remains governed by each artifact's metadata and Copilot surface:
+The [discovery script](../../scripts/discover-copilot-artifacts.cjs) is the canonical source inventory and Toolkit-side projection mapping. Its current output contains one `.instructions.md` file, 18 agent files, no prompt files and 24 Skill manifests after the declared exclusions. The repository-wide `.github/copilot-instructions.md` is separate from this discovered inventory.
 
-- **Instructions** are authored to provide repository context when their scope applies. The repository-only root instruction is designated always-on here; the lifecycle-record instruction declares numbered-record `applyTo` patterns. A path match is only a candidate, not verified physical lifecycle identity or write authority. Runtime matching, discovery and attachment are not established here.
-- **Agents** are selected by a user or delegated by an explicitly allowed coordinator. Coordinator agents are user-invocable unless metadata says otherwise; worker agents in this catalogue declare `user-invocable: false` and are intended for delegation.
-- **Prompt files** are deliberate shortcuts where supported; consult the current discovery inventory for any source files. Availability and behavior depend on the actual Copilot surface.
-- **Skills** may be selected when relevant, explicitly loaded by a role or user-invoked when metadata permits. Skills marked `user-invocable: false` are internal workflow capabilities. The five thin RPIR entries explicitly declare `user-invocable: true` and `disable-model-invocation: true`; select the receiving coordinator first, then deliberately invoke its Skill. They are not agent selectors or mandatory replacements for natural-language requests.
-- **Toolkit menu metadata** restricts only this Toolkit suite: exactly the five RPIR stage entries are user-invocable, while every other Toolkit Skill declares `user-invocable: false` and retains model invocation. This keeps authoring, maintenance and refactoring capabilities agent-available without adding them to the slash menu; it does not prove installed menu behavior or govern other providers.
-- **Subagents and handoffs** are runtime mechanisms, not additional file categories. Permitted-worker and nondelegation instructions are behavioral controls, not proof of a native per-parent filter or isolation. Unexpected exposed tools grant no authority.
+For projection, agent files and included Skill payloads map to their declared plugin paths. The only content transformation is the declared relative-link rewrite in agent files. The Skill roots `agent-instruction-refactoring` and `toolkit-marketplace-projection` are excluded; the lifecycle-record instruction is not copied directly because its relevant reference is represented in the lifecycle-core Skill payload. Marketplace-owned metadata and catalog data are outside this projection. These source rules do not establish destination parity, plugin availability or runtime activation.
+
+| Artifact type | Authored activation model | Important boundary |
+| --- | --- | --- |
+| **Instructions** | Provide repository context when their declared scope applies. The lifecycle-record instruction declares numbered-record `applyTo` patterns. | A path match is only a candidate; it does not establish physical lifecycle identity or write authority. Runtime matching and attachment are not verified here. |
+| **Custom agents** | Coordinators are user-selected; workers are delegated by an explicitly allowed coordinator. | Worker `user-invocable: false` metadata and delegation guidance do not prove runtime isolation or a native per-parent filter. |
+| **Prompt files** | Deliberate shortcuts where supported. | None are currently discovered. Availability and behavior depend on the actual Copilot surface. |
+| **Skills** | Skills may be model-selected or explicitly invoked where metadata permits. The five RPIR entry Skills are user-invocable, disable model invocation and are invoked after selecting the receiving coordinator. | Other Toolkit Skills are marked `user-invocable: false` and retain model invocation. RPIR entries are not agent selectors or mandatory replacements for natural-language requests. |
+| **Subagents and handoffs** | Runtime mechanisms for delegated work or deliberate phase transitions. | They are not additional file categories. A phase label does not turn a general capability into a phase; unexpected exposed tools grant no authority. |
+
+These are authored source rules, not proof of installed menu behavior. Activation also depends on the relevant Copilot surface and effective policy.
 
 ### Instructions
 
@@ -63,13 +68,13 @@ All 18 display names use `RPIR <existing role name>`; the coordinators are **RPI
 
 The [discovery script](../../scripts/discover-copilot-artifacts.cjs) owns projection paths and transformations; source mapping does not establish destination parity or release readiness.
 
-Each agent's source projects one Copilot runtime ID from its [canonical role profile](../../.github/skills/rpir-agent-model-selection/references/role-profiles.md). The four coordinators use `fusion`, standard reasoning and preferred selection; the 14 specialists use `fusion` and omit `reasoning-effort` and `model-policy` so Fusion manages reasoning. These source projections are preferences, not proof of installed dispatch; omission does not clear inherited or external configuration or establish effective effort. Report an unobservable effective model as "not observable" and an observed fallback with unavailable reason as "cause not exposed"; missing telemetry is not evidence of fallback, and a known wrong default is not a pass. Runtime routing and reasoning remain unverified.
+Each agent's source projects one Copilot runtime ID from its [canonical role profile](../../.github/skills/rpir-agent-model-selection/references/role-profiles.md). The four coordinators use `fusion`, standard reasoning and preferred selection; the 14 specialists use `fusion` and omit `reasoning-effort` and `model-policy` so Fusion manages reasoning. These authored preferences do not prove installed dispatch or effective effort, and omission does not clear inherited or external configuration. Missing telemetry is not evidence of fallback; report an unobservable model as "not observable" and an observed fallback with unavailable reason as "cause not exposed". Model selection grants no authority.
 
 Lifecycle identity, physical records, transitions, and authority belong to [repository guidance](../../.github/copilot-instructions.md) and the [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md). A path or metadata match is not lifecycle identity or write authority; static inspection does not prove discovery, attachment, or runtime behavior.
 
 ### Prompt files
 
-Prompt files, if present, are discovered source artifacts and deliberate shortcuts where supported. A prefilled suggestion is not a sent request or sign-off; actual availability and behavior depend on the Copilot surface. See the [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md) for transition and input rules.
+No prompt files are currently discovered in the Toolkit source. If added, they are deliberate shortcuts where supported; a prefilled suggestion is not a sent request or sign-off, and actual availability and behavior depend on the Copilot surface. See the [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md) for transition and input rules.
 
 ### Skills
 
