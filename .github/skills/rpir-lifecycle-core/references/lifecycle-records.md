@@ -25,7 +25,7 @@ Patterns identify candidates only: a match, attachment or link does not establis
 
 ## Shared guidance and stage owners
 
-Use the [RPIR lifecycle core](../SKILL.md) as the canonical shared contract for manual phase entry, physical identity and lineage, transitions, allocation and effect safeguards; it owns the detailed procedures, so this reference does not repeat them. Follow the owning stage template:
+Use the [RPIR lifecycle core](../SKILL.md) as the canonical shared contract, with its [lifecycle guardrails](lifecycle-guardrails.md) for detailed manual phase entry, physical identity/lineage, transitions, allocation, and effect safeguards. Follow the owning stage template:
 
 - [Research brief template](../../rpir-codebase-research/research-brief-template.md)
 - [Implementation plan template](../../rpir-architecture-planning/implementation-plan-template.md)
