@@ -1,58 +1,24 @@
 # UKHO Copilot Toolkit
 
-Use the Toolkit to find and try UKHO GitHub Copilot customizations, or to author and test them. Choose how to get started, then use the Wiki to pick an artifact and try its first-use example.
+The Toolkit provides GitHub Copilot customizations for the Research, Plan, Implement and Review (RPIR) workflow. Use RPIR to investigate a change, agree its scope, deliver it and independently review the result.
 
-## Get the Toolkit
+## Get started
 
-Choose either route. They are separate ways to access Toolkit customizations; this page does not claim they provide identical artifacts.
+The recommended way to use the Toolkit is through its plugin in the [`UKHO/ukho-plugin-marketplace`](https://github.com/UKHO/ukho-plugin-marketplace). In VS Code, open **Agent Customizations**, choose **Configure Marketplaces → Add Marketplace** where available, and enter the marketplace. Browse to the Toolkit plugin, review it and choose **Install** if it is offered. Follow VS Code's trust prompts and your organization's policy. The marketplace source does not guarantee that the plugin is currently listed or available to install. See the official [marketplace setup](https://code.visualstudio.com/docs/agent-customization/agent-plugins#_configure-marketplaces-in-settings) and [plugin installation](https://code.visualstudio.com/docs/agent-customization/agent-plugins#_install-a-plugin-from-a-marketplace) guidance for details and alternate UI.
 
-### Copy artifacts manually
-
-From a Toolkit source clone, select the consumer artifacts you need and copy them into your project. The [artifact chooser](docs/Wiki/choose-an-artifact.md) and [artifact catalogue](docs/Wiki/artifact-catalogue.md) help you understand what the artifacts do. Do not copy all of `.github` or overwrite your project's existing policy. This overview is not an exact copy list or supported source revision.
-
-### Install the marketplace plugin
-
-The marketplace is [`UKHO/ukho-plugin-marketplace`](https://github.com/UKHO/ukho-plugin-marketplace). Its [Toolkit plugin source](https://github.com/UKHO/ukho-plugin-marketplace/tree/main/plugins/ukho-copilot-toolkit) identifies the plugin; it is not a direct install link and does not guarantee that the plugin is listed or available to install.
-
-In VS Code, open **Agent Customizations** and, where available, choose **Configure Marketplaces → Add Marketplace**. Enter the marketplace, browse it, review the Toolkit plugin, and select **Install** if offered. Follow VS Code's trust prompts and your organization's policy. See the official [marketplace setup and settings guidance](https://code.visualstudio.com/docs/agent-customization/agent-plugins#_configure-marketplaces-in-settings) for settings and alternate UI, and [plugin installation guidance](https://code.visualstudio.com/docs/agent-customization/agent-plugins#_install-a-plugin-from-a-marketplace).
-
-After either route, try the [RPIR first-use example](docs/Wiki/rpir.md#first-use), or use the [artifact chooser](docs/Wiki/choose-an-artifact.md) to decide what fits.
-
-## Requirements
-
-- VS Code `>=1.146.0 <2.0.0` (`^1.146.0`), the authored Copilot harness target; this does not establish installed runtime compatibility.
-
-## Toolkit-to-marketplace workflow
-
-The Toolkit is the source for customization authoring, testing, and Wiki maintenance. Marketplace release metadata and release work are separately marketplace-owned. The [projection Skill](.github/skills/toolkit-marketplace-projection/SKILL.md), [artifact catalogue](docs/Wiki/artifact-catalogue.md), and [discovery script](scripts/discover-copilot-artifacts.cjs) describe the source inventory and projection boundaries; they do not establish plugin availability or authorize marketplace activity.
-
-## Agent model recommendations
-
-The [shared role profiles](.github/skills/rpir-agent-model-selection/references/role-profiles.md) own each agent's allocation. The four RPIR coordinators project `fusion` with standard reasoning and preferred model selection; the 14 specialists project `fusion` and omit `reasoning-effort` and `model-policy` so Fusion manages reasoning. These authored preferences are not observed dispatch. Omission does not clear inherited or external configuration or establish effective effort. Explicit overrides require an evidenced supported route and do not grant authority.
-
-The profile is the canonical source for model recommendations and observation limits. Authored preferences are not effective dispatch; report an unobservable effective model as "not observable" and an observed fallback with unavailable reason as "cause not exposed". Missing telemetry alone does not establish fallback, and model choice grants no authority. See the [role profiles](.github/skills/rpir-agent-model-selection/references/role-profiles.md).
+The authored Copilot harness target is VS Code `>=1.146.0 <2.0.0` (`^1.146.0`); this does not establish compatibility with every installed runtime.
 
 ## Follow the RPIR workflow
 
-Select the receiving RPIR coordinator and deliberately invoke its entry Skill or send a natural-language request with the relevant inspected physical predecessor. Handoffs are manual: picker selection, reports and suggestions do not invoke a phase or accept work. The [RPIR guide](docs/Wiki/rpir.md) explains the workflow; the [lifecycle core](.github/skills/rpir-lifecycle-core/SKILL.md#transitions-and-outcome-authority) owns physical inputs, transitions and authority. Authored guidance does not prove installed discovery or runtime behavior.
+In a fresh Copilot chat in the project where you will work, select the appropriate RPIR coordinator and deliberately invoke its entry Skill or send a natural-language request. Handoffs are manual: selecting a coordinator, reading a report or receiving a suggestion does not start the next phase or approve its work.
 
-### Commands and tests
+| Phase | Purpose and handoff |
+| --- | --- |
+| **Research** | Clarify the objective and establish evidence, feasibility and realistic options. Start with the problem to investigate; Research has no predecessor. Its brief is the input to Plan. |
+| **Plan** | Turn supported Research findings into an outcome, acceptance criteria and bounded work. A deliberate Plan request with the inspected Research brief approves it for planning only. |
+| **Implement** | Deliver the approved Plan, validate the work and report what was actually completed. A deliberate Implement request with the inspected approved Plan authorizes only its bounded outcome. Assign commands and tests to [RPIR Script Runner](.github/agents/script-runner.agent.md); command execution does not authorize source changes or other effects. |
+| **Review** | Independently assess the implementation against the approved Plan and its evidence. A deliberate Review request admits the review; only a verified clean review records acceptance. Findings do not authorize edits. For supported corrections within the original criteria, return to Implement with the original Plan and linked Review context. |
 
-Assign commands and tests to [RPIR Script Runner](.github/agents/script-runner.agent.md), within the approved scope and actual permission. Runner execution does not authorize source-content changes, lifecycle-record authorship or other effects; source edits remain separately owned and bounded. See the Runner's [bounded filesystem procedure](.github/agents/script-runner.agent.md#bounded-filesystem-operations).
+Use the [RPIR first-use example](docs/Wiki/rpir.md#first-use) to start Research. At each handoff, provide the relevant inspected physical record and version. Attachments, links and pastes can help locate a record but do not replace it; clarify missing, stale, ambiguous or conflicting inputs rather than guessing.
 
-### Local Git checkpoints
-
-Checkpoints are conditional, covered by the approved Plan, executed by RPIR Script Runner, and source-read-only. They are separate from validation and acceptance; see the [checkpoint capability](.github/skills/rpir-local-git-checkpoints/SKILL.md) for the canonical safeguards.
-
-### Architecture decision records
-
-The [ADR capability](.github/skills/rpir-architecture-decision-records/SKILL.md) owns architectural coverage, ADR preparation and exact-record safeguards. Architectural agreement, bounded implementation approval and independent Review acceptance are distinct; unexpected uncovered architecture requires direction before dependent changes.
-
-## Support and further information
-
-- General support: [UKHO Copilot Toolkit repository](https://github.com/UKHO/UKHO.Copilot.Toolkit)
-- Security reports: [Security Policy](SECURITY.md) ([UKHO-ITSO@gov.uk](mailto:UKHO-ITSO@gov.uk)). Do not include credentials or sensitive information in public issues.
-- Consumers: [RPIR guide](docs/Wiki/rpir.md)
-- Maintainers: [Maintain the Toolkit](docs/Wiki/maintain-the-toolkit.md)
-- Release notes: [`CHANGELOG.md`](CHANGELOG.md)
-- License: [`LICENSE`](LICENSE)
+Keep architectural agreement, bounded implementation approval and delivery acceptance distinct. See the [RPIR guide](docs/Wiki/rpir.md) for phase details and the [lifecycle evidence and authority guide](docs/Wiki/lifecycle-evidence-and-authority.md) for record and handoff rules. The [lifecycle core](.github/skills/rpir-lifecycle-core/SKILL.md) defines the shared transition boundaries; the [ADR capability](.github/skills/rpir-architecture-decision-records/SKILL.md) covers architectural decisions.
