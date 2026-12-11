@@ -1,70 +1,66 @@
 ---
 title: Keeping the Wiki current
-description: Bounded Wiki maintenance, source verification and navigation checks
+description: Maintain Wiki pages using approved scope, canonical sources and navigation checks
 ---
 
 ## Purpose and audience
 
-**Purpose:** Provide a source-backed way to maintain the repository-managed Markdown Wiki without creating a competing policy source or silently broadening the approved outcome.
+**Purpose:** Help maintainers update the repository Wiki accurately and within the agreed scope.
 
-**Audience:** Toolkit maintainers and reviewers making substantive changes to the approved Wiki pages. Readers should be familiar with repository-relative Markdown links and the Research → Plan → Implement → Review (RPIR) lifecycle.
+**Audience:** Toolkit maintainers and reviewers. Readers should know how to edit Markdown and follow repository links.
 
 ## Prerequisites
 
-- Start with the approved documentation outcome, intended pages and relevant canonical sources; check nearby links for necessary in-outcome repairs.
-- Read the [Wiki maintenance skill](../../.github/skills/rpir-wiki-maintenance/SKILL.md), [Wiki page template](../../.github/skills/rpir-wiki-maintenance/templates/wiki-page.md), and [Wiki validation checklist](../../.github/skills/rpir-wiki-maintenance/references/wiki-validation-checklist.md).
-- Treat `.github/` policy, the artifact-discovery and projection contract, and lifecycle records as canonical sources rather than copying their bodies into Wiki pages. `package.json` is private Node tooling metadata, not the contributor artifact inventory.
+- Know what the agreed change should achieve and which readers it serves. Check related pages and links that may also need updates.
+- Read the [Wiki maintenance Skill](../../.github/skills/rpir-wiki-maintenance/SKILL.md), [page template](../../.github/skills/rpir-wiki-maintenance/templates/wiki-page.md) and [validation checklist](../../.github/skills/rpir-wiki-maintenance/references/wiki-validation-checklist.md).
+- Use repository policy, artifact-specific Skills and lifecycle records as the source of truth. This Wiki links to them; it does not replace them.
 
 ## Content
 
-### Existing pages and scope
+### Keep the change within scope
 
-The existing root and page inventory are:
+The Wiki is in `docs/Wiki/`, and `README.md` links to its guides.
 
-- `docs/Wiki/index.md`
-- `docs/Wiki/choose-an-artifact.md`
-- `docs/Wiki/rpir.md`
-- `docs/Wiki/lifecycle-evidence-and-authority.md`
-- `docs/Wiki/maintain-the-toolkit.md`
-- `docs/Wiki/artifact-catalogue.md`
-- `docs/Wiki/keeping-the-wiki-current.md`
+- **Update related pages when needed.** If the agreed change makes a link or index entry out of date, fix it too. Leave unrelated pages alone and report every file you changed.
+- **Ask before changing the agreed work.** Get the engineer's direction before adding requirements, changing who the page is for or what readers should do, or affecting external systems. If you cannot verify a fact, flag it instead of guessing.
+- **Get approval to create a Wiki.** The engineer must choose a folder inside the repository, outside areas used for RPIR records, and approve the pages and navigation. Create it only at `<selected-folder>/Wiki/`.
 
-`README.md` provides inbound navigation outside `docs/Wiki/`. For an approved maintenance outcome, an anticipated page list is not an automatic exhaustive whitelist: inspect and repair necessary related existing pages, index entries and links within that outcome, preserving unrelated work and reporting actual changes. New requirements, materially changed reader behavior or additional external effects need an engineer decision. Future **new Wiki creation** requires an explicit engineer-selected repository-contained non-lifecycle parent, with the exact root derived as `<selected-parent>/Wiki/` and pages, index and navigation intent in the approved scope. Never infer a parent, create a lifecycle-namespaced Wiki or silently start hosted-Wiki integration, commands or external release work.
+This guide does not authorize publishing to a hosted Wiki or marketplace. Run commands only when they are part of the agreed work.
 
-### Canonical sources and source verification
+### Verify sources before editing
 
-1. Identify the claim, navigation destination, or inventory entry that needs maintenance.
-2. Verify material facts against the owning canonical source: `.github/` policy and Skills for operational rules, `scripts/discover-copilot-artifacts.cjs` for the discovered artifact inventory and projection mapping, and lifecycle records for their own authority and status. Consult `package.json` only for its private tooling metadata and test scripts.
-3. Link to the source with a repository-relative path; summarize only what readers need and do not reproduce artifact bodies or silently reinterpret policy.
-4. When a source is missing, contradictory, inaccessible or materially uncertain, investigate the gap and ask about an engineer-owned decision rather than inventing a value; continue unaffected safe maintenance. During a deliberate `.github` disablement, inspect the corresponding `.github-old` working source but keep canonical Wiki links pointing to the intended post-rename `.github` destination; resolve those links after reactivation.
+1. Find the statement, artifact entry or link that needs an update.
+2. Check it against the source that owns the information: repository policy and Skills for operating rules; [`discover-copilot-artifacts.cjs`](../../scripts/discover-copilot-artifacts.cjs) for the artifact list and marketplace projection; lifecycle records for their evidence and status.
+3. Link to the source with a repository-relative link. Summarize only what readers need; do not copy the full source or present this Wiki as the authority.
+4. If information is missing, unclear or conflicting, flag it and ask the engineer rather than guessing. Continue with unrelated parts of the agreed change if you can.
 
-For the artifact inventory, compare each listed path and activation model with the discovery script, its exact projection mapping and exclusions, and the corresponding `.github` metadata. Distinguish Toolkit source artifacts from mapped projection content and marketplace-owned release metadata. Keep repository Run Books under `docs/run-books/` as human-readable guidance outside the Wiki, not RPIR Script Runner selection input.
+When updating the artifact catalogue, check listed paths and activation details against the discovery script and artifact metadata. Keep Toolkit source files distinct from files projected to the marketplace and from marketplace-owned metadata. `package.json` describes private tooling, not the artifact list.
 
-### Relative navigation and page anatomy
+Run Books belong in `docs/run-books/`. They are human-readable guides, not instructions for choosing RPIR Script Runner tasks.
 
-- Use repository-relative links with descriptive link text; do not use absolute URLs for repository pages or rely on unexplained “here” links.
-- Check both directions: an approved index or parent reaches the page, and the page reaches its canonical references, related pages, and next steps.
-- Preserve the page template anatomy: one title, **Purpose and audience**, **Prerequisites**, **Content**, **Canonical references**, **Related links**, and **Next steps**.
-- Keep consumer and maintainer routes distinct, and keep lifecycle authority in its canonical source.
+### Check structure and navigation
 
-### RPIR and manual checks
+- Use the [page template](../../.github/skills/rpir-wiki-maintenance/templates/wiki-page.md). Include its title, purpose and audience, prerequisites, content, canonical references, related links and next steps.
+- Use clear link text and repository-relative links. Check that the index links to the page and that the page links to its sources and useful next steps.
+- Keep consumer and maintainer guidance easy to distinguish. Link to policy and lifecycle rules instead of repeating them here.
 
-Use [RPIR](rpir.md) for phase and handoff guidance, [Lifecycle evidence and authority](lifecycle-evidence-and-authority.md) for plan authority, and the [repository policy](../../.github/copilot-instructions.md) for canonical approval and scope controls. Apply the [Wiki validation checklist](../../.github/skills/rpir-wiki-maintenance/references/wiki-validation-checklist.md) for page anatomy, source fidelity, links, two-way navigation, and scope. Report Markdown, link, rendered-site, installed-behavior, and hosted-Wiki checks as performed, failed, unavailable, or not run; static inspection does not prove installed or hosted behavior.
+### Validate and report
+
+Use the [validation checklist](../../.github/skills/rpir-wiki-maintenance/references/wiki-validation-checklist.md) to check scope, facts, page structure and links. Run relevant checks and read the changed pages yourself. Say which checks passed, failed, were unavailable or were not run. Reading the files does not prove how the installed plugin or a hosted Wiki behaves.
+
+See the [RPIR guide](rpir.md) for phase handoffs, [lifecycle evidence and authority](lifecycle-evidence-and-authority.md) for interpreting plans and reports, and [repository guidance](../../.github/copilot-instructions.md) for policy and scope.
 
 ## Canonical references
 
-- [Wiki maintenance skill](../../.github/skills/rpir-wiki-maintenance/SKILL.md) — authoritative scope, procedure, and reporting boundaries.
-- [Wiki page template](../../.github/skills/rpir-wiki-maintenance/templates/wiki-page.md) — required page structure.
-- [Wiki validation checklist](../../.github/skills/rpir-wiki-maintenance/references/wiki-validation-checklist.md) — manual validation expectations.
-- [Repository guidance](../../.github/copilot-instructions.md) — canonical policy and RPIR controls.
+- [Wiki maintenance Skill](../../.github/skills/rpir-wiki-maintenance/SKILL.md) — Detailed maintenance steps and boundaries.
+- [Wiki page template](../../.github/skills/rpir-wiki-maintenance/templates/wiki-page.md) — Page structure.
+- [Wiki validation checklist](../../.github/skills/rpir-wiki-maintenance/references/wiki-validation-checklist.md) — Checks for scope, facts and links.
+- [Repository guidance](../../.github/copilot-instructions.md) — Repository policy and RPIR rules.
+- [Artifact discovery script](../../scripts/discover-copilot-artifacts.cjs) — Artifact list and marketplace projection.
 
 ## Related links
 
-- [Artifact catalogue](artifact-catalogue.md) — current paths, purposes, activation models, and maintenance triggers.
-- [Toolkit-to-marketplace projection Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md) — future local projection scope and safeguards; not authority for marketplace access or release activity.
-
-## Next steps
-
-- For a substantive change, follow the [RPIR handoff](rpir.md) with the inspected agreed document version; make necessary in-outcome maintenance/link repairs without inventing a new Wiki or material scope.
-- Re-read changed pages and manually resolve every changed link before handoff.
-- Report performed, failed, unavailable and not-run checks, factual or navigation gaps and material scope questions; this guidance page cannot mark lifecycle plan checkboxes.
+- [Wiki home](index.md) — Start here to find RPIR, artifact and maintenance guidance.
+- [Artifact catalogue](artifact-catalogue.md) — Find artifacts and their source paths.
+- [RPIR](rpir.md) — Understand the phases and handoffs.
+- [Toolkit-to-marketplace projection Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md) — Read about projection safeguards; it does not authorize marketplace work.
