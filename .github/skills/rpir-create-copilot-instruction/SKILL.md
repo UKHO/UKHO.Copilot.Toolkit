@@ -11,7 +11,7 @@ Create concise, durable guidance that is automatically applied to the right repo
 ## Instruction choice and scope
 
 1. Classify the request. Use an instruction only for a convention or rule that should apply automatically; recommend a Skill, agent, or prompt when that is the better fit.
-2. Default to repository scope. Inspect `.github/`, `AGENTS.md`, `CLAUDE.md`, project documentation, and related instructions before writing.
+2. Default to repository scope. Inspect `.github/`, `AGENTS.md`, `CLAUDE.md`, project documentation, and related instructions before writing. Identify the existing owner of the guidance and its consumers; refine a suitable owner first when it can meet the need within its existing scope. Propose a separate artifact only when no suitable owner fits. Do not broaden `applyTo` or duplicate a rule to force reuse.
 3. Define the rule, rationale, intended files or tasks, preferred and avoided examples, and an observable validation method. Ask about unknown languages, frameworks, paths, or commands instead of guessing.
 4. For scoped guidance, use `.github/instructions/<topic>.instructions.md` and the narrowest workspace-relative `applyTo` glob that covers the intended files. State representative matching and nonmatching paths or tasks before selecting the glob. MUST NOT use `**` for language- or directory-specific guidance by default. Check conflicting instructions and disclose that authored glob shape does not establish VS Code Local/Agent Host attachment.
 5. Use `.github/copilot-instructions.md` without `applyTo` only for genuinely universal repository facts and rules, and keep it short. This is the sole universal-instruction exception; do not omit `applyTo` from a scoped instruction.

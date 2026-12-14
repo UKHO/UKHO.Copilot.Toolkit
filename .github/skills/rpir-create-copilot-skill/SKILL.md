@@ -25,7 +25,7 @@ Default to repository scope under `.github/skills/`. Use personal scope only whe
 ## Procedure
 
 1. Classify the request and confirm that a Skill is the appropriate primitive.
-2. Inspect relevant local customizations and documentation, then capture the artifact contract described above.
+2. Inspect relevant local customizations and documentation, identify the existing owner of relevant guidance and its consumers, then capture the artifact contract described above. Refine a suitable owner first when it can meet the need within its existing scope; propose a separate artifact only when no suitable owner fits. Do not broaden a Skill's trigger or portable boundary, or duplicate its contract, to force reuse.
 3. Draft the concise `SKILL.md` and add only resources required by the workflow.
 4. Link each required bundled resource from `SKILL.md` using a relative Markdown link. Use `references/` for detailed guidance, `templates/` for starter files Copilot will modify, `assets/` for unchanged consumed files, and `scripts/` only for tested, deterministic automation with relative paths and clear errors.
 5. Validate the artifact structurally and with one representative request before reporting completion.

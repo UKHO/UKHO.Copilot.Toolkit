@@ -13,6 +13,7 @@ The agent has evolved over time and may contain accumulated instructions, duplic
 
 ## Scope and invocation
 
+- Use this route for an explicitly selected or named agent, or an explicitly requested all-agent refactor. For rule-mapped, bounded wording work across artifacts, use [Maintain Copilot artifacts](../rpir-maintain-copilot-artifacts/SKILL.md#trigger-and-scope) instead.
 - **One agent:** Use the explicitly named or attached `.agent.md` file, or the currently selected agent file when no target is named.
 - **All agents:** Only when explicitly requested, inventory every `*.agent.md` file directly in `.github/agents/` in the selected repository. Include coordinators and specialists, not just agents open in the editor. Do not recurse into other folders or include archived copies.
 - An explicit all-agent request takes precedence over the currently selected file. If the repository, target or requested scope is missing, conflicting or ambiguous, clarify before editing; never assume that an unqualified request means all agents.
