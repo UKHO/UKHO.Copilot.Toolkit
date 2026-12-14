@@ -69,3 +69,9 @@ Uses the inspected consumer convention of numbered Markdown ADRs in `docs/adr/` 
 - **Renderer or consumer convention:** Existing numbered Markdown `docs/adr/` convention; no special renderer or additional governance requirement established.
 
 This Proposed record does not authorize implementation, Git effects, publication, Review acceptance, or runtime evaluation. Only a qualifying deliberate Implement request under policy effective before invocation can sign off this exact visibly bound snapshot; only the separately guarded Implement-coordinator effect can record status metadata. Preserve this decision text and accepted history.
+
+## Status clarification — 2026-12-14
+
+ADR 028 D1, substantive version v0.1, is **Accepted** as of 2026-12-11. The references to `Proposed` in the decision body, alternatives table, open-items table, and closing paragraph describe the pre-sign-off snapshot. They are retained as history and do not state the current status.
+
+The 2026-12-11 Implement request with the inspected [Plan v0.1](../copilot/045-implement-continuation-and-single-report/001-implementation-plan.md) signed off that exact snapshot. The [implementation report](../copilot/045-implement-continuation-and-single-report/001-implementation-report.md) records that the Accepted status, decision date, and agreement evidence were saved and read back separately. This clarification changes neither the decision nor its conditions and does not constitute delivery acceptance.

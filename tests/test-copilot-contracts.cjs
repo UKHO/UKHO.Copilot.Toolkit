@@ -391,7 +391,7 @@ const explicitFalseHeaders = new Map([...skillHeaders].map(([pathValue, parsedVa
 explicitFalseHeaders.get('.github/skills/rpir-create-copilot-skill/SKILL.md').values['disable-model-invocation'] = 'false';
 assert.doesNotThrow(() => contracts.checkMenuPolicy(inventory, explicitFalseHeaders));
 const actualPayload = contracts.skillMarkdownResources(inventory);
-assert.equal(actualPayload.length, 52, 'all repository payload files remain discoverable');
+assert.equal(actualPayload.length, 53, 'all repository payload files remain discoverable');
 assert.ok(actualPayload.includes(documentationWritingSkill),
   'the exact documentation-writing manifest is included in the discovered Skill payload');
 for (const relative of [...inventory.chatAgents, ...inventory.chatInstructions, ...actualPayload]) {
@@ -845,6 +845,71 @@ rejectWired('neutral profile structured row drift', changedSources(profilePath,
   () => replaceOnce(neutralProfile, sampleRow, sampleRow.replace('fusion', 'hydrafusion'))),
   (error) => error.contractId === 'NATIVE-AGENT-001');
 
+// Authored report lifecycle regressions: check decision-bearing clauses in
+// the actual owners, not neutral structural fixtures or runtime behavior.
+const implementOwner = '.github/agents/implement.agent.md';
+const reportLifecycleOwner = '.github/skills/rpir-lifecycle-core/SKILL.md';
+const reviewEntryOwner = '.github/skills/rpir-review/SKILL.md';
+const continuationScenarios = '.github/skills/rpir-stage-assurance/concise-output-scenarios.md';
+const reportRules = [
+  ['routine continuation', implementOwner,
+    /complete its required gate, existing Plan-marker tracking, and applicable Git checkpoint disposition, then continue to the next eligible unit in the same delivery pass\./,
+    'Complete the boundary checks, then wait for a new Implement request.'],
+  ['no boundary report or prompt', implementOwner,
+    /Do not write a report or ask whether to continue solely because a Work Item ended\./,
+    'Write a report and ask whether to continue after every Work Item.'],
+  ['multi-item scenario', continuationScenarios,
+    /After WI1 and WI2 each pass their gate, track eligible markers and handle the applicable Git checkpoint disposition, then continue to the next eligible Work Item in the same pass\. Neither boundary alone is a genuine stop\./,
+    'Continue at WI1, but stop and write a report at the WI2 boundary even if more work is eligible.'],
+  ['same exact Plan and one Interim on resume', reportLifecycleOwner,
+    /At the first genuine stop before delivery ends, create a numbered `Interim` report bound to the exact approved Plan\. On resumption, inspect and update that same eligible report in place; do not allocate a duplicate\. At most one eligible, unfinalized working report may exist for an exact approved Plan\./,
+    'At each pause, allocate a new Interim report for the topic, regardless of the Plan version.'],
+  ['Interim update guards', reportLifecycleOwner,
+    /Before updating an Interim report, verify its exact Plan identity, state, and unchanged preimage; save and fully read back the report and links\. If identity is ambiguous or edits conflict, do not overwrite or choose by recency; hold only that report write and continue any independent permitted work\./,
+    'Overwrite the newest report if identity or concurrent edits are unclear; readback is optional.'],
+  ['completion versus pause or explicit end', reportLifecycleOwner,
+    /Plan completion finalizes the report\. An engineer-directed pause or unresolved stop leaves an `Interim` report; an explicit engineer direction to end delivery finalizes it, including a partial outcome\./,
+    'Finalize the report at every pause or unresolved stop.'],
+  ['Finalized reports stay immutable', implementOwner,
+    /Never revise a Finalized report\. A distinct delivery pass after finalization uses a new report\./,
+    'Reopen the Finalized report on a later delivery pass.'],
+  ['Finalized-only handoff', implementOwner,
+    /For an Interim report, give the permitted resume or resolution route, not a Review handoff\. Only offer manual Review invocation with the inspected physical `Finalized` report after verified save\/readback;/,
+    'Offer Review with an Interim report instead of a resume or resolution route;'],
+  // Cross-owner drift: Review admits Interim even though Implement still
+  // withholds that handoff and expects to update the report on resume.
+  ['Finalized-only handoff', reviewEntryOwner,
+    /Admit only a physical report with verified explicit `Finalized` state\. Hold and clarify an `Interim` report or a missing, conflicting or otherwise unverified state;/,
+    'Admit a physical report in either `Finalized` or `Interim` state;'],
+  ['explicit early end before partial Review', reviewEntryOwner,
+    /For Review of incomplete work, the engineer first explicitly directs Implement to end delivery and finalize the partial report, then deliberately requests Review with that inspected report\./,
+    'A Review request for incomplete work is enough to finalize and admit the report.'],
+  ['early finalization is not acceptance', continuationScenarios,
+    /Explicit early end and verified finalization make the partial record eligible for Review, not acceptance\./,
+    'Explicit early end and verified finalization record acceptance of partial delivery.'],
+  ['original-criteria correction lineage', reviewEntryOwner,
+    /Offer supported original-criteria correction manually to Implement under the original approved Plan plus linked Review, as a distinct pass with a new report and fresh independent Review after finalization\./,
+    'Use a new Plan for every correction and revise the previously reviewed report.'],
+  ['material replan lineage', reviewEntryOwner,
+    /Material planning requires chosen scope and the full Review -> report -> prior Plan -> Research chain; later delivery and its report bind to the new approved Plan version\. Preserve prior Finalized reports\./,
+    'Use the original Plan and update its Finalized report to cover material new scope.']
+];
+const reportOwnerTexts = new Map([...new Set(reportRules.map(([, owner]) => owner))]
+  .map((owner) => [owner, readArtifact(owner)]));
+function assertAuthoredReportRules(texts) {
+  for (const [rule, owner, clause] of reportRules) {
+    assert.match(texts.get(owner), clause, `${rule}: ${owner}`);
+  }
+}
+assertAuthoredReportRules(reportOwnerTexts);
+cases += reportRules.length;
+for (const [rule, owner, clause, regression] of reportRules) {
+  const drifted = new Map(reportOwnerTexts);
+  drifted.set(owner, replaceOnce(drifted.get(owner), clause, regression));
+  assertRejected(`${rule}: ${owner}`, () => assertAuthoredReportRules(drifted),
+    (error) => error.code === 'ERR_ASSERTION' && error.message.startsWith(`${rule}: ${owner}`));
+}
+
 // Lifecycle patterns are independently retained and wired through the aggregate.
 // This illustrative matcher is not VS Code glob-runtime evidence.
 const instruction = fixtureSources.get(lifecyclePath);
@@ -931,4 +996,4 @@ assert.match(workflow, /run: node scripts\/verify-copilot-contracts\.cjs/);
 assert.doesNotMatch(workflow, /^\s+package:/m, 'the disabled packaging job is removed');
 assert.doesNotMatch(workflow, /package-vsix|prepare-vsix|verify-vsix-boundary|sync-copilot-manifest|test-vsix-boundary|vsix-packaging/,
   'the active workflow has no references to retired tooling');
-console.log(`Passed ${cases} focused Copilot mechanical cases; controlled fixtures do not establish checkout or runtime validity.`);
+console.log(`Passed ${cases} focused Copilot contract cases; static checks and controlled fixtures do not establish overall checkout or runtime validity.`);

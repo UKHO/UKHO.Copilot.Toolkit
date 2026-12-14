@@ -24,7 +24,7 @@ An RPIR record is the numbered Markdown document a phase coordinator saves to ca
 | --- | --- | --- |
 | **Research** | Numbered Research brief | Records the objective, evidence, feasibility, options and recommendation. Plan uses the inspected brief. Research starts from the objective; it has no earlier phase document to approve. |
 | **Plan** | Numbered implementation plan | Defines the agreed outcome, scope, acceptance criteria and work. A deliberate Implement request with the inspected approved plan authorizes only that bounded outcome, subject to effective permissions. |
-| **Implement** | Numbered implementation report | Records what was delivered, what remains, important corrections and validation results. Review uses the inspected report. It does not record Review acceptance. The Plan's file list guides work but does not exclude related repairs within scope; material new scope needs an engineer decision and Plan-owned resolution. |
+| **Implement** | Numbered implementation report | Records what was delivered, what remains, important corrections and validation results. Only an inspected report in verified `Finalized` state is eligible for Review. The Plan's file list guides work but does not exclude related repairs within scope; material new scope needs an engineer decision and Plan-owned resolution. |
 | **Review** | Numbered Review report | Records an independent comparison of delivery with the Plan and its evidence. Only a verified clean report with supporting evidence records acceptance. Review findings do not authorize edits or accept partial delivery. |
 
 ### Inspect the actual record
@@ -35,12 +35,21 @@ If the document is missing, inaccessible, stale or conflicts with another versio
 
 The [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md) explains how record identity, lineage and handoffs are verified. A remote link, attachment, paste or chat response may point to a phase document, but is not itself the saved lifecycle record.
 
+### Implementation report states
+
+A routine Work Item boundary does not by itself trigger a report or a prompt to continue. Implement writes a report at a genuine stop or on Plan completion:
+
+- **`Interim`:** An engineer-directed pause or unresolved stop before delivery ends. There is at most one eligible working report per exact approved Plan. On resume, Implement updates the same report after verifying its exact Plan binding, `Interim` state and unchanged content before the edit. Implement saves it and reads back the full report and its links. If the report's identity is ambiguous or edits conflict, hold the report write rather than overwrite, choose by recency or create a duplicate. Independent permitted work can continue.
+- **`Finalized`:** Plan completion or an explicit engineer direction to end delivery, including an early end with work remaining. Never revise a finalized report. A distinct delivery pass after finalization uses a new report. Independent Review requires a deliberate request with the inspected physical report in verified `Finalized` state; finalization does not establish completion or acceptance.
+
+See the [shared report rules](../../.github/skills/rpir-lifecycle-core/SKILL.md#implementation-report-continuation-and-state) for the full contract.
+
 ### Evidence is not approval
 
 - Research evidence informs Plan; it does not authorize implementation. Plan defines the outcome, scope, acceptance criteria and work.
 - Only the Implement coordinator may update existing progress markers in the approved Plan, using the guarded procedure. Markers show reported progress; they do not prove tests passed, grant approval or record acceptance. A failed required check leaves its related acceptance criterion unmet. See the [safe implementation method](../../.github/skills/rpir-safe-implementation/SKILL.md).
-- Review is read-only. Its findings may support a decision, but do not change the Plan or authorize edits. For supported fixes within the original criteria, return to Implement with the original Plan and linked Review, then request a fresh independent Review.
-- Reports must distinguish checks that passed, failed, were unavailable or were not run. A partial report describes a checkpoint, not completed delivery.
+- Review is read-only. Its findings may support a decision, but do not change the Plan or authorize edits. For supported fixes within the original criteria, return to Implement with the original approved Plan and linked Review. Use a fresh report for that correction and request independent Review after finalization. After a material replan, delivery and its fresh report bind to the new approved Plan version instead.
+- Reports must distinguish checks that passed, failed, were unavailable or were not run. A partial outcome records what remains; it is neither completed delivery nor a Git checkpoint.
 
 ### Keep decisions and effects separate
 
