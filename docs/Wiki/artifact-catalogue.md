@@ -5,9 +5,9 @@ description: Inventory and activation boundaries for the Toolkit's Copilot custo
 
 ## Purpose and audience
 
-**Purpose:** Provide a source-backed inventory of Toolkit customizations, their activation metadata, canonical paths and projection boundaries.
+**Purpose:** Inventory Toolkit source artifacts, activation metadata, canonical paths and projection boundaries.
 
-**Audience:** Toolkit maintainers and reviewers locating a customization or checking its source and activation model. Consumers choosing an artifact should start with [Choose an artifact](choose-an-artifact.md).
+**Audience:** Toolkit maintainers and reviewers locating artifacts or checking activation. Consumers should start with [Choose an artifact](choose-an-artifact.md).
 
 ## Prerequisites
 
@@ -16,23 +16,23 @@ description: Inventory and activation boundaries for the Toolkit's Copilot custo
 
 ## Content
 
-This page describes Toolkit source artifacts; it does not establish installed discovery, runtime behavior or authority. For consumer-oriented selection, see [Choose an artifact](choose-an-artifact.md). For RPIR phase and report guidance, see the [RPIR guide](rpir.md) and the lifecycle core's [reader-facing rule](../../.github/skills/rpir-lifecycle-core/SKILL.md#reader-facing-outputs).
+For manual RPIR entry, phase handoffs and reporting, see the [RPIR guide](rpir.md) and the lifecycle core's [reader-facing rule](../../.github/skills/rpir-lifecycle-core/SKILL.md#reader-facing-outputs).
 
 ### Current inventory and projection
 
-The [discovery script](../../scripts/discover-copilot-artifacts.cjs) is the canonical source inventory and Toolkit-side projection mapping. Its current output contains one `.instructions.md` file, 18 agent files, no prompt files and 24 Skill manifests after the declared exclusions. The repository-wide `.github/copilot-instructions.md` is separate from this discovered inventory.
+The [discovery script](../../scripts/discover-copilot-artifacts.cjs) owns source inventory, projection paths and transformations. After discovery exclusions it lists 44 entries: one `.instructions.md` file, 19 agents (18 RPIR plus Copilot Artifact Maintainer), no prompts and 24 Skill manifests. The repository-wide `.github/copilot-instructions.md` is separate.
 
-For projection, agent files and included Skill payloads map to their declared plugin paths. The only content transformation is the declared relative-link rewrite in agent files. The Skill roots `agent-instruction-refactoring` and `toolkit-marketplace-projection` are excluded; the lifecycle-record instruction is not copied directly because its relevant reference is represented in the lifecycle-core Skill payload. Marketplace-owned metadata and catalog data are outside this projection. These source rules do not establish destination parity, plugin availability or runtime activation.
+Projection maps agents and included Skill payloads to declared plugin paths, with only the declared relative-link rewrite in agent files. It excludes the maintainer by exact path and the Skill roots `agent-instruction-refactoring` and `toolkit-marketplace-projection`. The lifecycle-record instruction is not copied directly; its relevant reference is in the lifecycle-core Skill payload. Marketplace-owned metadata and catalog data are outside projection. Source mapping does not establish destination parity, plugin availability or release readiness.
 
 | Artifact type | Authored activation model | Important boundary |
 | --- | --- | --- |
 | **Instructions** | Provide repository context when their declared scope applies. The lifecycle-record instruction declares numbered-record `applyTo` patterns. | A path match is only a candidate; it does not establish physical lifecycle identity or write authority. Runtime matching and attachment are not verified here. |
-| **Custom agents** | Coordinators are user-selected; workers are delegated by an explicitly allowed coordinator. | Worker `user-invocable: false` metadata and delegation guidance do not prove runtime isolation or a native per-parent filter. |
+| **Custom agents** | Coordinators and the maintainer are user-selected; workers are delegated by an explicitly allowed coordinator. | Worker `user-invocable: false` metadata and delegation guidance do not prove runtime isolation or a native per-parent filter. |
 | **Prompt files** | Deliberate shortcuts where supported. | None are currently discovered. Availability and behavior depend on the actual Copilot surface. |
 | **Skills** | Skills may be model-selected or explicitly invoked where metadata permits. The five RPIR entry Skills are user-invocable, disable model invocation and are invoked after selecting the receiving coordinator. | Other Toolkit Skills are marked `user-invocable: false` and retain model invocation. RPIR entries are not agent selectors or mandatory replacements for natural-language requests. |
 | **Subagents and handoffs** | Runtime mechanisms for delegated work or deliberate phase transitions. | They are not additional file categories. A phase label does not turn a general capability into a phase; unexpected exposed tools grant no authority. |
 
-These are authored source rules, not proof of installed menu behavior. Activation also depends on the relevant Copilot surface and effective policy.
+These authored rules do not verify installed discovery, attachment or menu behavior, runtime activation or behavior (including execution), or authority. Activation depends on the Copilot surface and effective policy.
 
 ### Instructions
 
@@ -43,12 +43,13 @@ These are authored source rules, not proof of installed menu behavior. Activatio
 
 ### Custom agents
 
-All 18 display names use `RPIR <existing role name>`; the coordinators are **RPIR Research**, **RPIR Plan**, **RPIR Implement** and **RPIR Review**. Phase labels below remain unprefixed, and the physical filenames in the catalogue are unchanged.
+The 18 RPIR agents use `RPIR <existing role name>`; the coordinators are **RPIR Research**, **RPIR Plan**, **RPIR Implement** and **RPIR Review**. Existing filenames and unprefixed phase labels are unchanged.
 
 | Artifact purpose | Activation model | Canonical source path | Maintenance trigger |
 | --- | --- | --- | --- |
 | Architecture and design trade-off analysis | Delegated worker; `user-invocable: false` | `.github/agents/architecture-analyst.agent.md` | Review when planning evidence, architecture scope, or delegated tools change. |
 | Repository structure and pattern investigation | Delegated worker; `user-invocable: false` | `.github/agents/codebase-investigator.agent.md` | Review when repository research boundaries or source-discovery needs change. |
+| Copilot Artifact Maintainer: primary refactoring route for existing agents, instructions, prompts and Skills | Direct selection (`user-invocable: true`); repository-only, not RPIR or delegated; requests applicable authoring Skills on demand by type; blocks known behavior changes and any aggregate word or character increase per run | [`.github/agents/copilot-artifact-maintainer.agent.md`](../../.github/agents/copilot-artifact-maintainer.agent.md) | Review when scope, loading or preservation safeguards change. |
 | Functional and acceptance review | Delegated worker; `user-invocable: false` | `.github/agents/correctness-reviewer.agent.md` | Review when implementation acceptance or correctness criteria change. |
 | Domain terminology and trusted-source investigation | Delegated worker; `user-invocable: false` | `.github/agents/domain-investigator.agent.md` | Review when domain evidence or source-trust requirements change. |
 | Feasibility, dependency, and compatibility investigation | Delegated worker; `user-invocable: false` | `.github/agents/feasibility-investigator.agent.md` | Review when feasibility evidence or compatibility constraints change. |
@@ -66,11 +67,9 @@ All 18 display names use `RPIR <existing role name>`; the coordinators are **RPI
 | Test and verification assessment | Delegated worker; `user-invocable: false` | `.github/agents/test-worker.agent.md` | Review when test-worker scope or no-command boundaries change. |
 | Read-only structural implementation validation | Delegated worker; `user-invocable: false` | `.github/agents/validation-worker.agent.md` | Review when structural checks, evidence reporting, or validation boundaries change. |
 
-The [discovery script](../../scripts/discover-copilot-artifacts.cjs) owns projection paths and transformations; source mapping does not establish destination parity or release readiness.
+Each agent's source projects one Copilot runtime ID from its [canonical role profile](../../.github/skills/rpir-agent-model-selection/references/role-profiles.md). The four coordinators use `fusion`, standard reasoning and preferred selection; the 14 RPIR specialists and the maintainer use `fusion` and omit `reasoning-effort` and `model-policy` so Fusion manages reasoning. These authored preferences do not prove installed dispatch or effective effort, and omission does not clear inherited or external configuration. Missing telemetry is not evidence of fallback; report an unobservable model as "not observable" and an observed fallback with unavailable reason as "cause not exposed". Model selection grants no authority.
 
-Each agent's source projects one Copilot runtime ID from its [canonical role profile](../../.github/skills/rpir-agent-model-selection/references/role-profiles.md). The four coordinators use `fusion`, standard reasoning and preferred selection; the 14 specialists use `fusion` and omit `reasoning-effort` and `model-policy` so Fusion manages reasoning. These authored preferences do not prove installed dispatch or effective effort, and omission does not clear inherited or external configuration. Missing telemetry is not evidence of fallback; report an unobservable model as "not observable" and an observed fallback with unavailable reason as "cause not exposed". Model selection grants no authority.
-
-Lifecycle identity, physical records, transitions, and authority belong to [repository guidance](../../.github/copilot-instructions.md) and the [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md). A path or metadata match is not lifecycle identity or write authority; static inspection does not prove discovery, attachment, or runtime behavior.
+Lifecycle identity, physical records, inputs, invocation, transitions and authority belong to [repository guidance](../../.github/copilot-instructions.md) and the [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md). A path or metadata match is not lifecycle identity or write authority.
 
 ### Prompt files
 
@@ -105,9 +104,7 @@ No prompt files are currently discovered in the Toolkit source. If added, they a
 | Design focused test and validation matrices | Internal/model-selected workflow capability; `user-invocable: false` | `.github/skills/rpir-test-design/SKILL.md` | Review when test scenarios or unavailable-check requirements change. |
 | Shared audience-aware documentation-writing guidance that preserves meaning and document-specific requirements | Internal/model-selected writing capability; `user-invocable: false`; complements genre-specific methods | [`.github/skills/rpir-documentation-writing/SKILL.md`](../../.github/skills/rpir-documentation-writing/SKILL.md) | Review when shared prose guidance or its relationship to genre-specific requirements changes. |
 | Maintain repository-managed Wiki Markdown | Internal/model-selected maintenance capability; `user-invocable: false` | `.github/skills/rpir-wiki-maintenance/SKILL.md` | Review when page anatomy, source validation, navigation, or RPIR maintenance guidance changes. |
-| Refactor one selected or named agent, or all agents directly in `.github/agents/`, while preserving each role's functionality | Repository-only capability; excluded from the projection; `user-invocable: false` and retained model invocation | [`.github/skills/agent-instruction-refactoring/SKILL.md`](../../.github/skills/agent-instruction-refactoring/SKILL.md) | Review when scope selection, per-agent preservation, batch reporting or authoring dependencies change. |
-
-For manual RPIR entry and phase handoffs, see the [RPIR guide](rpir.md); lifecycle input, invocation, and authority rules remain in the [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md). This catalogue does not prove installed discovery, execution, or authority.
+| Refactor one selected or named agent, or all agents directly in `.github/agents/`, while preserving each role's functionality | Repository-only fallback; excluded from projection; `user-invocable: false`, eligible for model invocation | [`.github/skills/agent-instruction-refactoring/SKILL.md`](../../.github/skills/agent-instruction-refactoring/SKILL.md) | Review when scope selection, per-agent preservation, batch reporting or authoring dependencies change. |
 
 ## Canonical references
 

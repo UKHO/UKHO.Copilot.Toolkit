@@ -7,13 +7,12 @@ user-invocable: false
 # Agent Instruction Refactoring
 Act as an expert in GitHub Copilot custom agents, agent instruction design and prompt engineering.
 
-Review and refactor the selected custom agent Markdown definition or definitions (`.agent.md`) to improve clarity, precision and maintainability without changing each agent's intended functionality.
-
-The agent has evolved over time and may contain accumulated instructions, duplicated guidance, unnecessary explanations and overlapping requirements. Treat this as a refactoring exercise, not a redesign.
+Review and refactor `.agent.md` definitions for clarity, precision and maintainability. Preserve intended functionality; do not redesign.
 
 ## Scope and invocation
 
-- Use this route for an explicitly selected or named agent, or an explicitly requested all-agent refactor. For rule-mapped, bounded wording work across artifacts, use [Maintain Copilot artifacts](../rpir-maintain-copilot-artifacts/SKILL.md#trigger-and-scope) instead.
+- [Copilot Artifact Maintainer](../../agents/copilot-artifact-maintainer.agent.md) is the primary direct entry. This hidden, model-eligible Skill remains the repository-only agent refactoring fallback, excluded from projection.
+- For rule-mapped, bounded wording across artifacts, use [Maintain Copilot artifacts](../rpir-maintain-copilot-artifacts/SKILL.md#trigger-and-scope), not this fallback.
 - **One agent:** Use the explicitly named or attached `.agent.md` file, or the currently selected agent file when no target is named.
 - **All agents:** Only when explicitly requested, inventory every `*.agent.md` file directly in `.github/agents/` in the selected repository. Include coordinators and specialists, not just agents open in the editor. Do not recurse into other folders or include archived copies.
 - An explicit all-agent request takes precedence over the currently selected file. If the repository, target or requested scope is missing, conflicting or ambiguous, clarify before editing; never assume that an unqualified request means all agents.
@@ -128,7 +127,7 @@ Once complete, provide a concise report containing:
 - **Any ambiguities or contradictions that could not be resolved confidently**
 - **Confirmation that existing functionality and constraints have been preserved**
 
-Use the same word-count method before and after, and calculate percentage reduction as `(original - refactored) / original * 100`; report an empty original as not applicable rather than dividing by zero. A necessary increase is not a failure.
+Use the same word-count method before and after, and calculate percentage reduction as `(original - refactored) / original * 100`; report an empty original as not applicable rather than dividing by zero. A necessary increase is not a failure here; the direct agent has a separate aggregate word and character gate.
 
 For all-agent mode, provide a compact per-agent table with disposition, original/refactored word counts and percentage reduction, followed by totals and the aggregate percentage calculated from total words, not the average of percentages. Include unchanged and blocked files, identify any unavailable final counts, and do not claim a complete aggregate reduction when counts are missing. Summarize common improvements once, then list agent-specific issues, validation outcomes and remaining limits.
 
