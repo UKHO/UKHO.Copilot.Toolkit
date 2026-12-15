@@ -30,6 +30,11 @@ Default to repository scope under `.github/skills/`. Use personal scope only whe
 4. Link each required bundled resource from `SKILL.md` using a relative Markdown link. Use `references/` for detailed guidance, `templates/` for starter files Copilot will modify, `assets/` for unchanged consumed files, and `scripts/` only for tested, deterministic automation with relative paths and clear errors.
 5. Validate the artifact structurally and with one representative request before reporting completion.
 
+## Maintain an existing Skill
+
+- For direct or named Skill maintenance, review the complete target. Preserve its identity and trigger, consumers, resources, relative links and fragments, portability, and capability boundaries.
+- For cross-artifact wording, use the [shared maintenance method](../rpir-maintain-copilot-artifacts/SKILL.md) for bidirectional rule mapping and shared preservation; keep Skill-specific safeguards here.
+
 ## Resource layout
 
 Keep optional resources in the Skill directory and link each required resource directly from `SKILL.md` with a relative Markdown link. Include no resource merely speculatively: every file must support the requested workflow. Use `references/` for detailed guidance, `templates/` for starter files Copilot will modify, `assets/` for unchanged consumed files, and `scripts/` only for tested, deterministic automation that uses relative paths and reports clear errors.

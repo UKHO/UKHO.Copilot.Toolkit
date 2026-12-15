@@ -25,6 +25,11 @@ Create concise, durable guidance that is automatically applied to the right repo
 - MUST NOT grant tools, capabilities, permissions, or credentials. Instructions describe conventions; they do not authorize tool use or change an agent's permissions.
 - MUST NOT create agents, Skills, prompts, hooks, scripts, or broad instructions as speculative follow-up work. Prefer advisory guidance and never embed credentials.
 
+## Maintain an existing instruction
+
+- For direct or named instruction refactoring, review the complete target and preserve its exact `applyTo`. Check conflicts with every instruction matching that scope; preserve effective and attached scope without broadening it.
+- For cross-artifact wording, use the [shared maintenance method](../rpir-maintain-copilot-artifacts/SKILL.md) for bidirectional rule mapping and shared preservation; retain instruction-specific scope checks here.
+
 ## Starter
 
 Use the [scoped instruction starter](templates/instruction.md) as a structure, not as a preselected scope. Fill in its `applyTo` only after checking intended and nonmatching paths; the starter deliberately leaves that choice blank.

@@ -26,6 +26,11 @@ Create a manually invoked prompt for one focused local request with predictable 
 - If a required input is missing, the selected agent is missing or unavailable, or a proposed side effect is unsafe or unclear, the prompt MUST stop and request the missing information or a safe, explicit decision. It MUST NOT guess or proceed with the affected action.
 - Prompt availability, selection and tool behavior depend on the actual Copilot surface and require separate evidence. A prompt is not a required native RPIR phase selector or transition authority.
 
+## Maintain an existing prompt
+
+- For direct or named prompt maintenance, review the complete target. Preserve its inputs and placeholders, selected agent, output and destination, stop and success conditions, and tool/model boundaries.
+- For cross-artifact wording, use the [shared maintenance method](../rpir-maintain-copilot-artifacts/SKILL.md) for bidirectional rule mapping and shared preservation; keep prompt-specific safeguards here.
+
 ## Expected output
 
 Report the created path, job, inputs and defaults, selected agent, tools and side effects, output contract, stop conditions, and validation performed.

@@ -37,6 +37,11 @@ Choose an agent only when role ownership, context isolation, distinct tools, del
 - Define a next action only when phases are logically sequenced; identify and verify the existing receiving role and required physical input. The prospective native route is a deliberate engineer-sent request to that role, without fixed wording or slash dependency. Policy effective at invocation governs bootstrap; no policy edit self-upgrades a session or makes an earlier invocation retroactive.
 - Where inspection or approval is needed, keep the transition manual. Selection, a suggestion or unsent prefill is not approval, permission or authority. If target, sequencing or approval is unknown, stop the affected transition and resolve it.
 
+## Maintain an existing agent
+
+- For a direct request naming an existing agent, review the complete target and capture its baseline word and character counts before editing.
+- Preserve its role, tools, model/profile, explicit Skill loading, authority, delegation, and handoffs. For cross-artifact wording, use the [shared maintenance method](../rpir-maintain-copilot-artifacts/SKILL.md) for bidirectional rule mapping and shared preservation; keep agent-specific safeguards here.
+
 ## Expected output
 
 Report the created path, role and exclusions, required inputs, tools and delegation allow-list, output contract, any handoffs and their approval behavior, validation performed, and unresolved assumptions. Distinguish verified facts from assumptions; do not claim runtime behavior that was not checked.
