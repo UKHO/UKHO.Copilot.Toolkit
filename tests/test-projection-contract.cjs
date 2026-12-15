@@ -45,12 +45,18 @@ function throws(operation, message) {
 const legacySkill = '.github/skills/agent-instruction-refactoring/SKILL.md';
 const toolkitOnlySkill = '.github/skills/toolkit-marketplace-projection/SKILL.md';
 const documentationWritingSkill = '.github/skills/rpir-documentation-writing/SKILL.md';
+const maintenanceAgent = '.github/agents/copilot-artifact-maintainer.agent.md';
+const maintenanceAgentNearMatch = '.github/agents/copilot-artifact-maintainer-example.agent.md';
 equal(projectionContract.skills.excludedSkillManifests, [legacySkill, toolkitOnlySkill],
   'the projection has only the two exact Toolkit-only Skill exclusions');
+equal(projectionContract.agents.excludedPaths, [maintenanceAgent],
+  'the repository-only maintenance agent has one exact projection exclusion');
 
 const fixtureSources = [
   '.github/agents/plan.agent.md',
   '.github/agents/worker.agent.md',
+  maintenanceAgent,
+  maintenanceAgentNearMatch,
   '.github/agents/not-an-agent.md',
   '.github/agents/nested/ignored.agent.md',
   '.github/skills/rpir-lifecycle-core/SKILL.md',
@@ -68,11 +74,17 @@ const projectedInventory = fixtureSources.map(projectArtifactPath).filter(Boolea
 equal(projectedInventory, [
   'com.github.copilot/agents/plan.agent.md',
   'com.github.copilot/agents/worker.agent.md',
+  'com.github.copilot/agents/copilot-artifact-maintainer-example.agent.md',
   'skills/rpir-lifecycle-core/SKILL.md',
   'skills/rpir-lifecycle-core/references/lifecycle-records.md',
   'skills/rpir-lifecycle-core/templates/example.md',
   'skills/rpir-documentation-writing/SKILL.md'
 ].sort(), 'only the declared agent and complete Skill fixture paths are projected');
+equal(projectArtifactPath(maintenanceAgent), null,
+  'the exact repository-only maintenance agent has no projected path');
+equal(projectArtifactPath(maintenanceAgentNearMatch),
+  'com.github.copilot/agents/copilot-artifact-maintainer-example.agent.md',
+  'the exclusion does not broaden to similarly named agent paths');
 for (const marketplaceOwned of projectionContract.marketplaceOwned.paths) {
   equal(projectArtifactPath(marketplaceOwned), null, `${marketplaceOwned} is marketplace-owned`);
 }

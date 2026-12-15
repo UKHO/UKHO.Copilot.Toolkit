@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const contracts = require('../scripts/verify-copilot-contracts.cjs');
 const {
-  classes, discover, projectionContract, root, skillPayloadRoots
+  classes, discover, projectArtifactPath, projectionContract, root, skillPayloadRoots
 } = require('../scripts/discover-copilot-artifacts.cjs');
 
 function readArtifact(relative) {
@@ -37,6 +37,7 @@ const discoveredInventory = discover();
 const localSkill = '.github/skills/agent-instruction-refactoring/SKILL.md';
 const toolkitOnlySkill = '.github/skills/toolkit-marketplace-projection/SKILL.md';
 const documentationWritingSkill = '.github/skills/rpir-documentation-writing/SKILL.md';
+const maintenanceAgentPath = '.github/agents/copilot-artifact-maintainer.agent.md';
 const inventory = {
   ...discoveredInventory,
   chatSkills: [...new Set([
@@ -61,6 +62,7 @@ const profileText = readArtifact(profilePath);
 const profiles = contracts.checkModelProfileCoverage(profileText, agentPaths);
 const expectedProfiles = {
   'architecture-analyst': 'fusion', 'codebase-investigator': 'fusion',
+  'copilot-artifact-maintainer': 'fusion',
   'correctness-reviewer': 'fusion', 'domain-investigator': 'fusion',
   'feasibility-investigator': 'fusion', 'implement': 'fusion',
   'implementation-worker': 'fusion', 'maintainability-reviewer': 'fusion',
@@ -77,6 +79,31 @@ for (const [name, model] of Object.entries(expectedProfiles)) {
     selectionPolicy: coordinatorNames.has(name) ? 'Preferred' : 'No authored override'
   }, `${name} allocation`);
 }
+assert.ok(agentPaths.includes(maintenanceAgentPath), 'the directly selectable maintenance agent remains in repository discovery');
+assert.equal(projectArtifactPath(maintenanceAgentPath), null,
+  'the exact maintenance-agent path is excluded from marketplace projection');
+const existingRpirAgentPaths = [
+  '.github/agents/architecture-analyst.agent.md',
+  '.github/agents/codebase-investigator.agent.md',
+  '.github/agents/correctness-reviewer.agent.md',
+  '.github/agents/domain-investigator.agent.md',
+  '.github/agents/feasibility-investigator.agent.md',
+  '.github/agents/implement.agent.md',
+  '.github/agents/implementation-worker.agent.md',
+  '.github/agents/maintainability-reviewer.agent.md',
+  '.github/agents/plan.agent.md',
+  '.github/agents/requirements-analyst.agent.md',
+  '.github/agents/research.agent.md',
+  '.github/agents/review.agent.md',
+  '.github/agents/script-runner.agent.md',
+  '.github/agents/security-reviewer.agent.md',
+  '.github/agents/stage-assurance.agent.md',
+  '.github/agents/test-strategist.agent.md',
+  '.github/agents/test-worker.agent.md',
+  '.github/agents/validation-worker.agent.md'
+];
+assert.deepEqual(agentPaths.filter((relative) => relative !== maintenanceAgentPath).sort(),
+  existingRpirAgentPaths.sort(), 'all existing RPIR agent paths remain unchanged');
 
 function frontmatter(text) {
   const match = text.match(/^---\n[\s\S]*?\n---(?:\n|$)/);
@@ -89,10 +116,14 @@ function frontmatter(text) {
 const agentTexts = new Map(agentPaths.map((relative) => {
   const expected = profiles.get(path.posix.basename(relative));
   const coordinator = expected.selectionPolicy === 'Preferred';
-  const header = frontmatter(readArtifact(relative))
+  const source = readArtifact(relative);
+  const header = frontmatter(source)
     .replace(/^(?:model|model-policy|reasoning-effort):[^\n]*\n/gm, '');
   const fields = `model: ${expected.model}\n${coordinator ? 'reasoning-effort: standard\nmodel-policy: preferred\n' : ''}`;
-  return [relative, replaceOnce(header, /^---\n/, `---\n${fields}`) + '\nNeutral fixture text.\n'];
+  const body = relative === maintenanceAgentPath
+    ? source.slice(frontmatter(source).length)
+    : '\nNeutral fixture text.\n';
+  return [relative, replaceOnce(header, /^---\n/, `---\n${fields}`) + body];
 }));
 const agents = new Map([...agentTexts].map(([relative, text]) => [
   relative, contracts.parseFrontmatterText(text, relative)
@@ -112,6 +143,16 @@ for (const [relative, parsed] of agents) {
   assert.doesNotThrow(() => contracts.checkAgentMetadata(relative, parsed.values, parsed.blocks, agentNames));
   assert.doesNotThrow(() => contracts.checkModelProjection(relative, parsed.values, profiles));
   cases += 3;
+}
+for (const name of ['RPIR Research', 'RPIR Plan', 'RPIR Implement', 'RPIR Review']) {
+  const relative = agentPath(name);
+  const parsed = agents.get(relative);
+  assert.equal(Object.hasOwn(parsed.values, 'user-invocable'), false,
+    `${name} retains its original frontmatter without user-invocable`);
+  assert.doesNotThrow(() => nativeCheck(relative), `${name} retains its original native-agent contract`);
+  assert.doesNotThrow(() => contracts.checkAgentMetadata(relative, parsed.values, parsed.blocks, agentNames),
+    `${name} retains its original metadata contract`);
+  cases += 1;
 }
 const nativeResearchPath = agentPath('RPIR Research');
 const nativeResearch = agentTexts.get(nativeResearchPath);
@@ -147,6 +188,77 @@ assertRejected('unresolved named skill', () => nativeCheck(nativePlanPath, nativ
 assertRejected('missing native profile row', () => nativeCheck(nativePlanPath, nativePlan, nativeSkillNames,
   replaceOnce(profileText, '| `plan.agent.md` | `fusion` | Standard; authored override | Preferred |', '')),
   (error) => error.contractId === 'NATIVE-AGENT-001' && /one role row/.test(error.message));
+
+const maintenanceAgent = agentTexts.get(maintenanceAgentPath);
+assert.doesNotThrow(() => nativeCheck(maintenanceAgentPath, maintenanceAgent),
+  'the repository maintenance role satisfies its distinct visible-agent contract');
+assert.doesNotThrow(() => contracts.checkAgentMetadata(maintenanceAgentPath,
+  contracts.parseFrontmatterText(maintenanceAgent, maintenanceAgentPath).values, {}, agentNames));
+for (const [label, target, replacement] of [
+  ['hidden from direct selection', 'user-invocable: true', 'user-invocable: false'],
+  ['missing native Skill capability', "'execute', 'skill'", "'execute'"],
+  ['declared preload', 'user-invocable: true\n', "user-invocable: true\nskills: ['rpir-create-copilot-agent']\n"],
+  ['delegation metadata', 'target: github-copilot\n', "target: github-copilot\nagents: ['RPIR Implement']\n"],
+  ['missing body-only Skill request', 'rpir-create-copilot-prompt', 'rpir-create-copilot-unknown'],
+  ['missing RPIR exclusion', 'not an RPIR role', 'an RPIR role'],
+  ['missing lifecycle exclusion', 'Do not perform lifecycle transitions', 'Perform lifecycle transitions'],
+  ['missing delegation exclusion', 'delegate or invoke agents', 'delegate to agents'],
+  ['missing Git exclusion', 'use Git/index/commit effects', 'use Git effects'],
+  ['missing marketplace exclusion', 'project, publish, or otherwise operate on marketplace assets',
+    'project marketplace assets']
+]) assertRejected(`maintenance agent ${label}`, () => nativeCheck(maintenanceAgentPath,
+  replaceOnce(maintenanceAgent, target, replacement)),
+  (error) => error.contractId === 'NATIVE-AGENT-001');
+const maintenanceWithoutInvocation = replaceOnce(maintenanceAgent, 'user-invocable: true\n', '');
+assertRejected('maintenance native-agent check requires explicit direct selection',
+  () => nativeCheck(maintenanceAgentPath, maintenanceWithoutInvocation),
+  (error) => error.contractId === 'NATIVE-AGENT-001' && /user-invocable/.test(error.message));
+assertRejected('maintenance metadata check requires explicit direct selection',
+  () => {
+    const parsed = contracts.parseFrontmatterText(maintenanceWithoutInvocation, maintenanceAgentPath);
+    contracts.checkAgentMetadata(maintenanceAgentPath, parsed.values, parsed.blocks, agentNames);
+  }, /directly selectable role must be user-invocable/);
+for (const [label, target, replacement] of [
+  ['immediate-child folder boundary', 'immediate matching children only, never recursive descendants',
+    'matching children'],
+  ['agent authoring-Skill mapping', 'agent → `rpir-create-copilot-agent`',
+    'agent → `rpir-create-copilot-instruction`'],
+  ['instruction authoring-Skill mapping', 'instruction → `rpir-create-copilot-instruction`',
+    'instruction → `rpir-create-copilot-agent`'],
+  ['prompt authoring-Skill mapping', 'prompt → `rpir-create-copilot-prompt`',
+    'prompt → `rpir-create-copilot-skill`'],
+  ['Skill authoring-Skill mapping', 'Skill → `rpir-create-copilot-skill`',
+    'Skill → `rpir-create-copilot-prompt`'],
+  ['mixed-folder applicability', 'request every mapped Skill whose type is present',
+    'request one Skill for the folder'],
+  ['artifact behavior and interface preservation', "Preserve each artifact's identity and behavior",
+    'Improve each artifact’s wording'],
+  ['agent interface preservation', 'agent role, tools, model policy, Skill loading, authority and handoffs',
+    'agent name and description'],
+  ['instruction interface preservation', 'instruction `applyTo` and effective scope',
+    'instruction wording'],
+  ['prompt interface preservation', 'prompt inputs, selected agent, outputs and stop conditions',
+    'prompt wording'],
+  ['Skill interface preservation', 'Skill trigger, consumers, resources, links and capability boundaries',
+    'Skill wording'],
+  ['known behavior-change block', 'If preservation is uncertain, a known behavior change is involved',
+    'a wording change is involved'],
+  ['aggregate word and character nonincrease', 'aggregate word or character total would increase',
+    'aggregate count would increase'],
+  ['result classifications', 'classify each as unchanged, refactored, or blocked',
+    'report each target'],
+  ['changed-file and protected-contract output', 'report files changed and protected contracts considered',
+    'report files reviewed'],
+  ['before-and-after count output', 'before-and-after aggregate word and character totals and the counting method',
+    'the aggregate totals'],
+  ['validation result classifications', 'checks performed, failed, unavailable, or not run',
+    'checks completed']
+]) assertRejected(`maintenance agent ${label}`, () => nativeCheck(maintenanceAgentPath,
+  replaceOnce(maintenanceAgent, target, replacement)),
+  (error) => error.contractId === 'NATIVE-AGENT-001');
+assertRejected('maintenance role at a different path', () => nativeCheck(
+  '.github/agents/renamed-maintainer.agent.md', maintenanceAgent),
+  (error) => error.contractId === 'NATIVE-AGENT-001' && /exact definition path/.test(error.message));
 
 const projectionPath = '.github/agents/validation-worker.agent.md';
 function serializedProjection(relative, field) {

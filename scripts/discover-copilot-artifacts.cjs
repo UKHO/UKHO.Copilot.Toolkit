@@ -9,6 +9,7 @@ const projectionContract = {
     sourceDirectory: '.github/agents',
     fileSuffix: '.agent.md',
     destinationDirectory: 'com.github.copilot/agents',
+    excludedPaths: ['.github/agents/copilot-artifact-maintainer.agent.md'],
     linkRewrite: { from: '](../skills/', to: '](../../skills/' }
   },
   skills: {
@@ -164,6 +165,7 @@ function projectArtifactPath(sourcePath) {
   const relative = normalize(sourcePath);
   const agentPrefix = `${projectionContract.agents.sourceDirectory}/`;
   if (relative.startsWith(agentPrefix)) {
+    if (projectionContract.agents.excludedPaths.includes(relative)) return null;
     const name = relative.slice(agentPrefix.length);
     if (name.includes('/') || !name.endsWith(projectionContract.agents.fileSuffix)) return null;
     return `${projectionContract.agents.destinationDirectory}/${name}`;

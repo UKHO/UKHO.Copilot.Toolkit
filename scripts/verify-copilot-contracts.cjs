@@ -32,12 +32,15 @@ const workerTools = {
   'RPIR Test Strategist': ['read', 'search'], 'RPIR Test Worker': ['read', 'search'],
   'RPIR Validation Worker': ['read', 'search']
 };
+const repositoryMaintenanceAgentName = 'Copilot Artifact Maintainer';
+const repositoryMaintenanceAgentPath = '.github/agents/copilot-artifact-maintainer.agent.md';
 // These projections describe authored boundaries, not runtime isolation.
 const nativeTools = {
   ...coordinatorTools, ...workerTools,
   'RPIR Implement': ['read', 'search', 'edit', 'agent', 'execute'],
   'RPIR Implementation Worker': ['read', 'search', 'edit', 'execute'],
-  'RPIR Script Runner': ['read', 'search', 'execute']
+  'RPIR Script Runner': ['read', 'search', 'execute'],
+  [repositoryMaintenanceAgentName]: ['read', 'search', 'edit', 'execute', 'skill']
 };
 const nativeSkills = {
   'RPIR Research': ['rpir-agent-model-selection', 'rpir-codebase-research', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints'],
@@ -57,7 +60,8 @@ const nativeSkills = {
   'RPIR Test Strategist': ['rpir-agent-model-selection', 'rpir-test-design'],
   'RPIR Test Worker': ['rpir-agent-model-selection', 'rpir-test-design'],
   'RPIR Validation Worker': ['rpir-agent-model-selection', 'rpir-safe-implementation'],
-  'RPIR Script Runner': ['rpir-agent-model-selection', 'rpir-local-git-checkpoints']
+  'RPIR Script Runner': ['rpir-agent-model-selection', 'rpir-local-git-checkpoints'],
+  [repositoryMaintenanceAgentName]: []
 };
 const manualHandoffCoordinators = new Set(['RPIR Research', 'RPIR Plan', 'RPIR Implement', 'RPIR Review']);
 const manualEntryNames = ['rpir-research', 'rpir-plan', 'rpir-implement', 'rpir-review', 'rpir-remediate-review'];
@@ -68,6 +72,9 @@ const specialistProfileFiles = new Set([
   'maintainability-reviewer.agent.md', 'requirements-analyst.agent.md', 'script-runner.agent.md',
   'security-reviewer.agent.md', 'stage-assurance.agent.md', 'test-strategist.agent.md',
   'test-worker.agent.md', 'validation-worker.agent.md'
+]);
+const fusionManagedProfileFiles = new Set([
+  ...specialistProfileFiles, path.posix.basename(repositoryMaintenanceAgentPath)
 ]);
 const templateLinkPlaceholders = new Map([
   ['.github/skills/rpir-create-copilot-skill/templates/skill.md', 'relative-path'],
@@ -175,9 +182,20 @@ function checkNativeAgentContract(relative, parsed, agentNames, skillNames, prof
   if (Object.hasOwn(values, 'agents') || Object.hasOwn(values, 'handoffs')) reject('Local delegation metadata is unsupported');
   const tools = parseStringList(values.tools, relative, 'tools');
   if (!tools.length || !equal(tools, nativeTools[name])) reject('tools differ from the nonempty role boundary');
-  const skills = parseStringList(values.skills, relative, 'skills');
+  if (name === repositoryMaintenanceAgentName && relative !== repositoryMaintenanceAgentPath) {
+    reject('repository-only maintenance role must use its exact definition path');
+  }
+  if (name === repositoryMaintenanceAgentName && Object.hasOwn(values, 'skills')) {
+    reject('on-demand Skills must not be preloaded in agent metadata');
+  }
+  const skills = Object.hasOwn(values, 'skills') ? parseStringList(values.skills, relative, 'skills') : [];
   if (!equal(skills, nativeSkills[name]) || skills.some((skill) => !skillNames.has(skill))) reject('required named skills must resolve');
-  if (!manualHandoffCoordinators.has(name) && values['user-invocable'] !== 'false') reject('worker must not be user-invocable');
+  if (name === repositoryMaintenanceAgentName) {
+    if (values['user-invocable'] !== 'true') reject('directly selectable role must be user-invocable');
+  } else if (!manualHandoffCoordinators.has(name) && values['user-invocable'] !== 'false') {
+    reject('worker must not be user-invocable');
+  }
+  if (name === repositoryMaintenanceAgentName) checkRepositoryMaintenanceAgentBody(relative, parsed, reject);
 
   const rows = section(profile, '# Authoritative role profiles').split('\n').filter((line) => line.startsWith('| `'));
   const names = rows.map((row) => row.match(/^\| `([a-z0-9-]+\.agent\.md)` \|/)?.[1]);
@@ -187,6 +205,52 @@ function checkNativeAgentContract(relative, parsed, agentNames, skillNames, prof
     checkModelProjection(relative, values, profiles);
   } catch { reject('model, reasoning and selection policy must match the role profile'); }
   return true;
+}
+
+function checkRepositoryMaintenanceAgentBody(relative, parsed, reject) {
+  const frontmatter = parsed.text.match(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/);
+  const body = frontmatter ? parsed.text.slice(frontmatter[0].length) : '';
+  const requiredSkills = [
+    'rpir-maintain-copilot-artifacts',
+    'rpir-create-copilot-agent',
+    'rpir-create-copilot-instruction',
+    'rpir-create-copilot-prompt',
+    'rpir-create-copilot-skill',
+    'rpir-agent-model-selection'
+  ];
+  const requiredBoundaries = [
+    /repository-only maintenance role, not an RPIR role/i,
+    /Do not perform lifecycle transitions, approval or acceptance/i,
+    /delegate or invoke agents/i,
+    /create or revise lifecycle records/i,
+    /use Git\/index\/commit effects/i,
+    /project, publish, or otherwise operate on marketplace assets/i
+  ];
+  const requiredBodyRules = [
+    /folder includes immediate matching children only, never recursive descendants/i,
+    /agent\s*→\s*`rpir-create-copilot-agent`/i,
+    /instruction\s*→\s*`rpir-create-copilot-instruction`/i,
+    /prompt\s*→\s*`rpir-create-copilot-prompt`/i,
+    /Skill\s*→\s*`rpir-create-copilot-skill`/i,
+    /mixed folders, request every mapped Skill whose type is present/i,
+    /preserve each artifact's identity and behavior/i,
+    /agent role, tools, model policy, Skill loading, authority and handoffs/i,
+    /instruction `applyTo` and effective scope/i,
+    /prompt inputs, selected agent, outputs and stop conditions/i,
+    /Skill trigger, consumers, resources, links and capability boundaries/i,
+    /If preservation is uncertain, a known behavior change is involved/i,
+    /aggregate word or character total would increase/i,
+    /classify each as unchanged, refactored, or blocked/i,
+    /report files changed and protected contracts considered/i,
+    /before-and-after aggregate word and character totals and the counting method/i,
+    /checks performed, failed, unavailable, or not run/i
+  ];
+  if (!/native Skill tool/i.test(body) || !/on demand/i.test(body) ||
+      requiredSkills.some((skill) => !body.includes(skill)) ||
+      requiredBoundaries.some((boundary) => !boundary.test(body)) ||
+      requiredBodyRules.some((rule) => !rule.test(body))) {
+    reject('body must retain the mapped on-demand Skills, immediate-folder scope, preservation, count, result and repository-only contracts');
+  }
 }
 
 function checkLocalLinks(relative, text) {
@@ -241,7 +305,11 @@ function checkAgentMetadata(relative, values, blocks, agentNames) {
   }
   if (Object.hasOwn(values, 'agents') || Object.hasOwn(values, 'handoffs')) fail(`${relative} must not use Local delegation metadata`);
   if (!equal(parseStringList(values.tools, relative, 'tools'), nativeTools[name])) fail(`${relative} tools differ from its declared role boundary`);
-  if (!manualHandoffCoordinators.has(name) && values['user-invocable'] !== 'false') fail(`${relative} worker must not be user-invocable`);
+  if (name === repositoryMaintenanceAgentName) {
+    if (values['user-invocable'] !== 'true') fail(`${relative} directly selectable role must be user-invocable`);
+  } else if (!manualHandoffCoordinators.has(name) && values['user-invocable'] !== 'false') {
+    fail(`${relative} worker must not be user-invocable`);
+  }
 }
 
 // Metadata/discovery only: this does not recognize English consent policy,
@@ -442,7 +510,7 @@ function checkModelProfileCoverage(profile, agentPaths) {
     const entry = { model, reasoningPolicy: reasoningPolicy.trim(), selectionPolicy };
     const fixed = coordinatorProfileFiles.has(name)
       ? { model: 'fusion', reasoningPolicy: 'Standard; authored override', selectionPolicy: 'Preferred' }
-      : specialistProfileFiles.has(name)
+      : fusionManagedProfileFiles.has(name)
         ? { model: 'fusion', reasoningPolicy: 'Fusion-managed; no authored override', selectionPolicy: 'No authored override' }
         : null;
     if (fixed && !equal(entry, fixed)) fail(`Model profile drift: ${name}`, 'MODEL-PROFILE-001');
@@ -469,7 +537,7 @@ function checkModelProjection(relative, values, profiles) {
   const coordinator = coordinatorProfileFiles.has(path.posix.basename(relative));
   const fixed = coordinator
     ? { model: 'fusion', reasoningPolicy: 'Standard; authored override', selectionPolicy: 'Preferred' }
-    : specialistProfileFiles.has(path.posix.basename(relative))
+    : fusionManagedProfileFiles.has(path.posix.basename(relative))
       ? { model: 'fusion', reasoningPolicy: 'Fusion-managed; no authored override', selectionPolicy: 'No authored override' }
       : null;
   if (fixed && !equal(expected, fixed)) fail(`${relative} profile differs from its fixed allocation`, 'MODEL-PROJECTION-001');
