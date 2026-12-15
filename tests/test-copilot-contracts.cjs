@@ -219,8 +219,7 @@ assertRejected('maintenance metadata check requires explicit direct selection',
     contracts.checkAgentMetadata(maintenanceAgentPath, parsed.values, parsed.blocks, agentNames);
   }, /directly selectable role must be user-invocable/);
 for (const [label, target, replacement] of [
-  ['immediate-child folder boundary', 'immediate matching children only, never recursive descendants',
-    'matching children'],
+  ['child Skill depth', 'in immediate child directories', 'at any depth'],
   ['agent authoring-Skill mapping', 'agent → `rpir-create-copilot-agent`',
     'agent → `rpir-create-copilot-instruction`'],
   ['instruction authoring-Skill mapping', 'instruction → `rpir-create-copilot-instruction`',

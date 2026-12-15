@@ -227,7 +227,7 @@ function checkRepositoryMaintenanceAgentBody(relative, parsed, reject) {
     /project, publish, or otherwise operate on marketplace assets/i
   ];
   const requiredBodyRules = [
-    /folder includes immediate matching children only, never recursive descendants/i,
+    /folders, match only direct files \(Skills: `SKILL\.md` in immediate child directories\)\./i,
     /agent\s*→\s*`rpir-create-copilot-agent`/i,
     /instruction\s*→\s*`rpir-create-copilot-instruction`/i,
     /prompt\s*→\s*`rpir-create-copilot-prompt`/i,
