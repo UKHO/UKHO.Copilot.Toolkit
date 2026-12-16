@@ -338,7 +338,7 @@ const stageMenuPaths = new Map([
   ['.github/skills/rpir-review/SKILL.md', 'rpir-review'],
   ['.github/skills/rpir-remediate-review/SKILL.md', 'rpir-remediate-review']
 ]);
-const failureLearningPath = '.github/skills/rpir-failure-learning/SKILL.md';
+const failureReportPath = '.github/skills/rpir-failure-report/SKILL.md';
 
 // Shared per-path menu invariant over full physical discovery, including
 // Toolkit-only Skills.
@@ -353,11 +353,11 @@ function checkMenuPolicy(inventory, parsedByPath) {
     if (parsed.values['user-invocable'] !== 'true') reject('visible stage entry must explicitly declare user-invocable: true');
     if (parsed.values['disable-model-invocation'] !== 'true') reject('visible stage entry must explicitly declare disable-model-invocation: true');
   }
-  const failureReject = (message) => fail(`${failureLearningPath}: ${message}`, 'MENU-POLICY-001');
-  if (!discovered.has(failureLearningPath)) failureReject('required visible non-phase Skill is missing');
-  const failureEntry = parsedByPath.get(failureLearningPath);
+  const failureReject = (message) => fail(`${failureReportPath}: ${message}`, 'MENU-POLICY-001');
+  if (!discovered.has(failureReportPath)) failureReject('required visible non-phase Skill is missing');
+  const failureEntry = parsedByPath.get(failureReportPath);
   if (!failureEntry) failureReject('visible non-phase Skill cannot be parsed');
-  if (failureEntry.values.name !== 'rpir-failure-learning') {
+  if (failureEntry.values.name !== 'rpir-failure-report') {
     failureReject('visible non-phase Skill name must match its exact path');
   }
   if (failureEntry.values['user-invocable'] !== 'true') {
@@ -373,7 +373,7 @@ function checkMenuPolicy(inventory, parsedByPath) {
     }
   }
   for (const relative of inventory.chatSkills) {
-    if (stageMenuPaths.has(relative) || relative === failureLearningPath) continue;
+    if (stageMenuPaths.has(relative) || relative === failureReportPath) continue;
     const reject = (message) => fail(`${relative}: ${message}`, 'MENU-POLICY-001');
     const parsed = parsedByPath.get(relative);
     if (!parsed) reject('non-stage definition cannot be parsed');

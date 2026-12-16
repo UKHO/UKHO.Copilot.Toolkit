@@ -10,6 +10,14 @@ description: "Template for a prospective RPIR Research brief"
 - **Boundaries and unknowns:** `<included/excluded investigation, material assumptions and what remains unproved with affected work and next route>`.
 - **Provenance:** `<initiating deliberate rpir-research invocation or natural-language request under already-effective policy, actual channel/locator, established contextual or appended objective with qualifications, verified RPIR Research role and inspected sources; ask for a genuinely missing objective, no invented predecessor>`. Entry starts discovery with no predecessor sign-off and cannot acknowledge the later readback or defer discovery; loading, picker selection, quote, worker/tool output, automatic continuation and unsent text are not invocation. Role mismatch needs manual receiving selection, not impersonation/automatic delegation; edits do not self-upgrade the session. Follow the [core entry contract](../rpir-lifecycle-core/SKILL.md#transitions-and-outcome-authority).
 
+## Chat/session provenance (optional)
+
+- **Client:** `<client value as exposed in agent context, or "not exposed">`.
+- **Session identifier:** `<session identifier exactly as exposed in agent context, or "not exposed">`.
+- **Session-store-relative folder locator:** `<relative locator such as "session-state/<id>/" if exposed in agent context, or "not exposed">`.
+
+Record each value only if it is exposed in agent context; otherwise write `not exposed`. Never record an absolute or user-specific path. Call it a session identifier, not a chat ID.
+
 ## Intent and discovery
 
 - **Actual direction and conditions:** `<material qualified or nonrecommended selections and their conditions; keep recommendation distinct from the answer, not a conversation history>`.

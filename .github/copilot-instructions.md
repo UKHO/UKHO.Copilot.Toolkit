@@ -6,7 +6,7 @@ This Toolkit versions GitHub Copilot customizations and their design documentati
 
 - Treat `.github/` changes as executable policy. Keep roles, tools, delegation, links and frontmatter explicit and reviewable. Keep all agents' `RPIR <existing role name>` display names and physical filenames. Research, Plan, Implement and Review are phase labels.
 - Use the [instruction-authoring](skills/rpir-create-copilot-instruction/SKILL.md) and [Skill-authoring](skills/rpir-create-copilot-skill/SKILL.md) Skills when creating or revising customizations; don't duplicate their procedures in every agent.
-- Only `rpir-research`, `rpir-plan`, `rpir-implement`, `rpir-review` and `rpir-remediate-review` are phase-entry Skills. Those five exact entries and the exact `rpir-failure-learning` Skill are the only user-invocable Toolkit Skills; failure learning is a manual, non-phase capability, not a phase transition. Hide every other Toolkit Skill from users but retain model invocation. Check exact discovered paths, not just names or counts.
+- Only `rpir-research`, `rpir-plan`, `rpir-implement`, `rpir-review` and `rpir-remediate-review` are phase-entry Skills. Those five exact entries and the exact `rpir-failure-report` Skill are the only user-invocable Toolkit Skills; failure reporting is a manual, non-phase capability, not a phase transition. Hide every other Toolkit Skill from users but retain model invocation. Check exact discovered paths, not just names or counts.
 
 ## Shared RPIR guidance
 

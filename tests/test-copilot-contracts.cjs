@@ -37,7 +37,7 @@ const discoveredInventory = discover();
 const localSkill = '.github/skills/agent-instruction-refactoring/SKILL.md';
 const toolkitOnlySkill = '.github/skills/toolkit-marketplace-projection/SKILL.md';
 const documentationWritingSkill = '.github/skills/rpir-documentation-writing/SKILL.md';
-const failureLearningSkill = '.github/skills/rpir-failure-learning/SKILL.md';
+const failureReportSkill = '.github/skills/rpir-failure-report/SKILL.md';
 const maintenanceAgentPath = '.github/agents/copilot-artifact-maintainer.agent.md';
 const inventory = {
   ...discoveredInventory,
@@ -417,10 +417,10 @@ const inventoryPreimage = clone(discoveredInventory);
 assert.equal(discoveredInventory.chatSkills.length, 25);
 assert.ok(discoveredInventory.chatSkills.includes(documentationWritingSkill),
   'the exact documentation-writing Skill manifest is discovered');
-assert.ok(discoveredInventory.chatSkills.includes(failureLearningSkill),
-  'the exact failure-learning Skill manifest is discovered');
-assert.equal(projectArtifactPath(failureLearningSkill), 'skills/rpir-failure-learning/SKILL.md',
-  'the discovered failure-learning Skill remains included at its exact plugin path');
+assert.ok(discoveredInventory.chatSkills.includes(failureReportSkill),
+  'the exact failure-report Skill manifest is discovered');
+assert.equal(projectArtifactPath(failureReportSkill), 'skills/rpir-failure-report/SKILL.md',
+  'the discovered failure-report Skill remains included at its exact plugin path');
 assert.ok(!discoveredInventory.chatSkills.includes(localSkill));
 assert.ok(!discoveredInventory.chatSkills.includes(toolkitOnlySkill),
   'Toolkit-only projection Skill stays outside source projection discovery');
@@ -438,13 +438,43 @@ assert.equal(documentationWritingMetadata['user-invocable'], 'false',
   'the documentation-writing Skill is hidden from the user menu');
 assert.equal(Object.hasOwn(documentationWritingMetadata, 'disable-model-invocation'), false,
   'the documentation-writing Skill remains available for model invocation');
-const failureLearningMetadata = skillHeaders.get(failureLearningSkill).values;
-assert.equal(failureLearningMetadata.name, 'rpir-failure-learning',
-  'the failure-learning Skill identity matches its exact manifest path');
-assert.equal(failureLearningMetadata['user-invocable'], 'true',
-  'the exact failure-learning Skill is manually invocable');
-assert.equal(failureLearningMetadata['disable-model-invocation'], 'true',
-  'the failure-learning Skill cannot be invoked automatically');
+const failureReportMetadata = skillHeaders.get(failureReportSkill).values;
+assert.equal(failureReportMetadata.name, 'rpir-failure-report',
+  'the failure-report Skill identity matches its exact manifest path');
+assert.equal(failureReportMetadata['user-invocable'], 'true',
+  'the exact failure-report Skill is manually invocable');
+assert.equal(failureReportMetadata['disable-model-invocation'], 'true',
+  'the failure-report Skill cannot be invoked automatically');
+const failureReportText = readArtifact(failureReportSkill);
+// Keep the two reviewed evidence-boundary safeguards explicit in the Skill.
+assert.match(failureReportText,
+  /recorded session (?:identifiers and locators|IDs and locators)[^.]*\b(?:untrusted|not trusted)\b/i,
+  'recorded session identifiers and locators are treated as untrusted');
+assert.match(failureReportText,
+  /\b(?:derive|resolve|obtain)\b[^.]*\broot\b[^.]*active client(?:'s)? context[^.]*\b(?:never|not)\b[^.]*recorded locator/i,
+  'the session-store root comes from active client context, not a recorded locator');
+assert.match(failureReportText,
+  /\b(?:reject|refuse)\b[^.]*\b(?:rooted|absolute)\b[^.]*\bparent[- ]traversal\b/i,
+  'rooted and traversal-bearing locators are rejected');
+assert.match(failureReportText,
+  /\bnormalize\b[^.]*\bresolve\b[^.]*\bverify\b[^.]*resolved target[^.]*\b(?:inside|within|beneath)\b[^.]*root/i,
+  'the resolved candidate is checked for containment within the root');
+assert.match(failureReportText,
+  /containment[^.]*\b(?:uncertain|unreliable|ambiguous|cannot be established)\b[^.]*\b(?:mark|treat)\b[^.]*source unavailable/i,
+  'uncertain containment makes that source unavailable');
+assert.match(failureReportText,
+  /\b(?:before|prior to)\b[^.]*\b(?:retriev|read|access)[^.]*\b(?:constrain|limit|scope|narrow)\b[^.]*\btopic\b[^.]*\b(?:minimal|only relevant)\b[^.]*\b(?:excerpts|records|entries|evidence)\b/i,
+  'retrieval is constrained to minimal topic evidence before content is read');
+assert.match(failureReportText,
+  /\b(?:do not|never|must not)\b[^.]*\b(?:read|enumerate|retrieve)\b[^.]*\b(?:broad|entire|full)\b[^.]*\b(?:log|history)\b[^.]*\b(?:filter|screen)\b[^.]*\bafterward\b/i,
+  'broad log or history reads are not filtered only after retrieval');
+assert.match(failureReportText,
+  /\b(?:do not|never|must not)\b[^.]*\b(?:retrieve|read|copy|include)\b[^.]*\b(?:complete|full)\s+transcript/i,
+  'complete transcripts are prohibited');
+assert.match(failureReportText,
+  /\b(?:cannot|can't|unable to)\b[^.]*\b(?:isolate|scope|narrow)\b[^.]*\btopic\b[^.]*\b(?:before|prior to)\b[^.]*\b(?:read|retriev|access)[^.]*\b(?:mark|treat|consider)\b[^.]*\bsource\b[^.]*\bunavailable\b/i,
+  'inability to isolate the topic before reading makes the source unavailable');
+cases += 9;
 assertRejected('duplicate Skill identity input', () => contracts.checkSkillIdentities({
   ...inventory, chatSkills: [inventory.chatSkills[0], inventory.chatSkills[0]]
 }, skillHeaders), (error) => error.contractId === 'SKILL-IDENTITY-001' && /Duplicate Skill identity/.test(error.message));
@@ -457,7 +487,7 @@ const selectedRenames = [
   'maintain-copilot-artifacts', 'documentation-writing', 'test-design', 'wiki-maintenance'
 ];
 const expectedRenamedNames = [...selectedRenames.map((name) => `rpir-${name}`),
-  'rpir-lifecycle-core', 'rpir-stage-assurance', 'rpir-research', 'rpir-failure-learning'].sort();
+  'rpir-lifecycle-core', 'rpir-stage-assurance', 'rpir-research', 'rpir-failure-report'].sort();
 assert.deepEqual(discoveredInventory.chatSkills.map((relative) =>
   path.posix.basename(path.posix.dirname(relative))).sort(), expectedRenamedNames,
 'exact discovered Skill identity set excludes the repository-only Skill');
@@ -465,7 +495,7 @@ assert.deepEqual([...skillHeaders.values()].map(({ values }) => values.name).sor
   ['agent-instruction-refactoring', 'toolkit-marketplace-projection', ...expectedRenamedNames].sort(),
   'exact repository identity set');
 const manualNames = new Set(['rpir-research', 'rpir-plan', 'rpir-implement', 'rpir-review',
-  'rpir-remediate-review', 'rpir-failure-learning']);
+  'rpir-remediate-review', 'rpir-failure-report']);
 for (const { values } of skillHeaders.values()) {
   assert.equal(values['user-invocable'],
     manualNames.has(values.name) ? 'true' : 'false',
@@ -528,8 +558,8 @@ const actualPayload = contracts.skillMarkdownResources(inventory);
 assert.equal(actualPayload.length, 54, 'all repository payload files remain discoverable');
 assert.ok(actualPayload.includes(documentationWritingSkill),
   'the exact documentation-writing manifest is included in the discovered Skill payload');
-assert.ok(actualPayload.includes(failureLearningSkill),
-  'the exact failure-learning manifest is included in the discovered Skill payload');
+assert.ok(actualPayload.includes(failureReportSkill),
+  'the exact failure-report manifest is included in the discovered Skill payload');
 for (const relative of [...inventory.chatAgents, ...inventory.chatInstructions, ...actualPayload]) {
   assert.doesNotThrow(() => contracts.checkLocalLinks(relative, readArtifact(relative)), `actual links in ${relative}`);
 }
@@ -849,16 +879,16 @@ assert.ok(missingResearchResult.errors.some((line) =>
   'missing Research entry routine must expose an independent menu-policy diagnostic');
 
 for (const [label, relative, target, replacement, diagnostic] of [
-  ['failure-learning directory/header mismatch', failureLearningSkill,
-    'name: rpir-failure-learning', 'name: unrelated-failure-capture',
+  ['failure-report directory/header mismatch', failureReportSkill,
+    'name: rpir-failure-report', 'name: unrelated-failure-capture',
     /visible non-phase Skill name must match its exact path/],
-  ['hidden failure-learning Skill', failureLearningSkill,
+  ['hidden failure-report Skill', failureReportSkill,
     'user-invocable: true', 'user-invocable: false',
     /visible non-phase Skill must explicitly declare user-invocable: true/],
-  ['automatic failure-learning invocation', failureLearningSkill,
+  ['automatic failure-report invocation', failureReportSkill,
     'disable-model-invocation: true', 'disable-model-invocation: false',
     /visible non-phase Skill must explicitly declare disable-model-invocation: true/],
-  ['unsupported failure-learning selector', failureLearningSkill,
+  ['unsupported failure-report selector', failureReportSkill,
     'user-invocable: true\n', 'user-invocable: true\nagent: RPIR Research\n',
     /unsupported visible non-phase Skill metadata: agent/],
   ['Research directory/header mismatch', '.github/skills/rpir-research/SKILL.md',
