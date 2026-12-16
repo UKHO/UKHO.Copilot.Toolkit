@@ -33,7 +33,7 @@ Use the [lifecycle guardrails reference](references/lifecycle-guardrails.md) for
 ## Continue phase work and resolve unknowns
 
 - Continue the active phase's identifiable document. Before each engineer-facing question, apply [question resolution](../rpir-agent-question-resolution/SKILL.md) and its clarification template.
-- Research uses practical, meaningful options and waits for actual answers; unsupported facts need an evidence route, not invention. The [Research discovery method](../rpir-agent-question-resolution/references/research-intent-discovery.md) governs intake and readback.
+- Research uses practical, meaningful options and waits for actual answers; unsupported facts need an evidence route, not invention. The [Research discovery method](../rpir-codebase-research/references/research-intent-discovery.md) governs how Research clarifies objectives and prepares readbacks.
 - Investigate only within the active phase's boundary. Disclose reversible, low-impact defaults; ask about material scope, policy, and approval. A clarification answer is not transition approval.
 - Do not label a phase `Blocked` or treat readiness advice as a veto. Refuse unsafe/unsupported effects under their own guards; continue independent safe work and truthful reporting when permitted.
 - Working drafts may change; publication is not approval. Only explicit invocation of the receiving coordinator with the inspected physical predecessor approves a transition. Freeze its substantive snapshot at invocation. Do not revise approved Plan substance or finalized reports, except the narrow Implement marker and Plan ADR exceptions below.

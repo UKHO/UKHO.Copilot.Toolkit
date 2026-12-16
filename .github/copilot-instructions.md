@@ -13,7 +13,7 @@ This Toolkit versions GitHub Copilot customizations and their design documentati
 Portable RPIR procedures belong to their packaged owners; use the relevant Skill or agent rather than copying shared phase procedures into repository guidance:
 
 - [Lifecycle core](skills/rpir-lifecycle-core/SKILL.md) and its [lifecycle-records reference](skills/rpir-lifecycle-core/references/lifecycle-records.md): lifecycle identity, transitions, boundaries, and reader-facing outputs.
-- [Question resolution](skills/rpir-agent-question-resolution/SKILL.md) and [Research discovery](skills/rpir-agent-question-resolution/references/research-intent-discovery.md).
+- [Question resolution](skills/rpir-agent-question-resolution/SKILL.md) and [Research discovery](skills/rpir-codebase-research/references/research-intent-discovery.md).
 - [Research](skills/rpir-codebase-research/SKILL.md), [planning](skills/rpir-architecture-planning/SKILL.md), [ADR decisions](skills/rpir-architecture-decision-records/SKILL.md), [implementation](skills/rpir-safe-implementation/SKILL.md), and [Review](skills/rpir-code-review/SKILL.md).
 - [Script Runner](agents/script-runner.agent.md) owns phase commands; the [checkpoint Skill](skills/rpir-local-git-checkpoints/SKILL.md) owns shared local Git checkpoint procedure.
 - The [scoped lifecycle instruction](instructions/lifecycle-records.instructions.md) supplies the local automatic matching bridge to the packaged reference.

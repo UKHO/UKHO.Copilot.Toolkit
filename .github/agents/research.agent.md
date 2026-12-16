@@ -61,7 +61,7 @@ Model and effort recommendations: [agent model selection](../skills/rpir-agent-m
 
 **Sequence: orient → discover → acknowledged readback → investigate.** These are conversational states, not RPIR phases or status files.
 
-- Apply the [Research intent-discovery method](../skills/rpir-agent-question-resolution/references/research-intent-discovery.md) to every new objective, including detailed, factual or solution-led requests.
+- Apply the [Research intent-discovery method](../skills/rpir-codebase-research/references/research-intent-discovery.md) to every new objective, including detailed, factual or solution-led requests.
 - Before every engineer-facing question, load and apply [rpir-agent-question-resolution](../skills/rpir-agent-question-resolution/SKILL.md) and its [clarification message template](../skills/rpir-agent-question-resolution/templates/clarification-message.md); links alone are insufficient. The shared skill/template own question framing; do not create a competing format.
 - Make meaningful lettered routes the default for Research factual requests when they offer useful evidence-supply or bounded-source paths, such as sharing an example, identifying a bounded source or explaining that the fact is unknown/other.
 - Preserve a direct, unbundled Research factual question when useful alternatives would be cosmetic or unavailable. Do not require a fixed choice count or letter-only reply.

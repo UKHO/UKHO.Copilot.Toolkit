@@ -20,7 +20,7 @@ In a fresh Copilot chat in the project where you will work, select **RPIR Resear
 
 > Investigate how to make our local setup easier to follow.
 
-Research begins by discovering and clarifying your intent. Look for a conversation that is establishing what you want to investigate—not a particular first reply or whether a brief has already been saved. The [intent-discovery method](../../.github/skills/rpir-agent-question-resolution/references/research-intent-discovery.md) explains this opening step.
+Research begins by discovering and clarifying your intent. Look for a conversation that is establishing what you want to investigate—not a particular first reply or whether a brief has already been saved. The [intent-discovery method](../../.github/skills/rpir-codebase-research/references/research-intent-discovery.md) explains this opening step.
 
 ## Make a deliberate handoff
 

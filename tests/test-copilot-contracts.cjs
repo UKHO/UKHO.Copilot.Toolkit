@@ -976,7 +976,7 @@ rejectWired('neutral worker invalid invocation', changedSources(runnerPath,
 // Skill/template/instruction prose has been replaced, and policy-only inputs
 // are absent. Linked resources remain discoverable for mechanical validation.
 for (const obsolete of ['.github/copilot-instructions.md', 'README.md', 'docs/Wiki/rpir.md',
-  '.github/skills/rpir-agent-question-resolution/references/research-intent-discovery.md',
+  '.github/skills/rpir-codebase-research/references/research-intent-discovery.md',
   '.github/skills/rpir-safe-implementation/implementation-report-template.md',
   '.github/skills/rpir-local-git-checkpoints/references/checkpoint-checklist.md']) {
   assert.ok(!fixtureSources.has(obsolete), `${obsolete} is not a required read dependency`);
