@@ -338,6 +338,7 @@ const stageMenuPaths = new Map([
   ['.github/skills/rpir-review/SKILL.md', 'rpir-review'],
   ['.github/skills/rpir-remediate-review/SKILL.md', 'rpir-remediate-review']
 ]);
+const failureLearningPath = '.github/skills/rpir-failure-learning/SKILL.md';
 
 // Shared per-path menu invariant over full physical discovery, including
 // Toolkit-only Skills.
@@ -352,8 +353,27 @@ function checkMenuPolicy(inventory, parsedByPath) {
     if (parsed.values['user-invocable'] !== 'true') reject('visible stage entry must explicitly declare user-invocable: true');
     if (parsed.values['disable-model-invocation'] !== 'true') reject('visible stage entry must explicitly declare disable-model-invocation: true');
   }
+  const failureReject = (message) => fail(`${failureLearningPath}: ${message}`, 'MENU-POLICY-001');
+  if (!discovered.has(failureLearningPath)) failureReject('required visible non-phase Skill is missing');
+  const failureEntry = parsedByPath.get(failureLearningPath);
+  if (!failureEntry) failureReject('visible non-phase Skill cannot be parsed');
+  if (failureEntry.values.name !== 'rpir-failure-learning') {
+    failureReject('visible non-phase Skill name must match its exact path');
+  }
+  if (failureEntry.values['user-invocable'] !== 'true') {
+    failureReject('visible non-phase Skill must explicitly declare user-invocable: true');
+  }
+  if (failureEntry.values['disable-model-invocation'] !== 'true') {
+    failureReject('visible non-phase Skill must explicitly declare disable-model-invocation: true');
+  }
+  const failureMetadata = new Set(['name', 'description', 'user-invocable', 'disable-model-invocation']);
+  for (const field of Object.keys(failureEntry.values)) {
+    if (!failureMetadata.has(field)) {
+      failureReject(`unsupported visible non-phase Skill metadata: ${field}`);
+    }
+  }
   for (const relative of inventory.chatSkills) {
-    if (stageMenuPaths.has(relative)) continue;
+    if (stageMenuPaths.has(relative) || relative === failureLearningPath) continue;
     const reject = (message) => fail(`${relative}: ${message}`, 'MENU-POLICY-001');
     const parsed = parsedByPath.get(relative);
     if (!parsed) reject('non-stage definition cannot be parsed');

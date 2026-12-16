@@ -37,6 +37,7 @@ const discoveredInventory = discover();
 const localSkill = '.github/skills/agent-instruction-refactoring/SKILL.md';
 const toolkitOnlySkill = '.github/skills/toolkit-marketplace-projection/SKILL.md';
 const documentationWritingSkill = '.github/skills/rpir-documentation-writing/SKILL.md';
+const failureLearningSkill = '.github/skills/rpir-failure-learning/SKILL.md';
 const maintenanceAgentPath = '.github/agents/copilot-artifact-maintainer.agent.md';
 const inventory = {
   ...discoveredInventory,
@@ -413,9 +414,13 @@ for (const value of ['[read]', '["read"]', "['read', 'read']", "['']", '*tools']
 // checks below still include those source Skills independently.
 const localSkillRoot = path.posix.dirname(localSkill);
 const inventoryPreimage = clone(discoveredInventory);
-assert.equal(discoveredInventory.chatSkills.length, 24);
+assert.equal(discoveredInventory.chatSkills.length, 25);
 assert.ok(discoveredInventory.chatSkills.includes(documentationWritingSkill),
   'the exact documentation-writing Skill manifest is discovered');
+assert.ok(discoveredInventory.chatSkills.includes(failureLearningSkill),
+  'the exact failure-learning Skill manifest is discovered');
+assert.equal(projectArtifactPath(failureLearningSkill), 'skills/rpir-failure-learning/SKILL.md',
+  'the discovered failure-learning Skill remains included at its exact plugin path');
 assert.ok(!discoveredInventory.chatSkills.includes(localSkill));
 assert.ok(!discoveredInventory.chatSkills.includes(toolkitOnlySkill),
   'Toolkit-only projection Skill stays outside source projection discovery');
@@ -433,6 +438,13 @@ assert.equal(documentationWritingMetadata['user-invocable'], 'false',
   'the documentation-writing Skill is hidden from the user menu');
 assert.equal(Object.hasOwn(documentationWritingMetadata, 'disable-model-invocation'), false,
   'the documentation-writing Skill remains available for model invocation');
+const failureLearningMetadata = skillHeaders.get(failureLearningSkill).values;
+assert.equal(failureLearningMetadata.name, 'rpir-failure-learning',
+  'the failure-learning Skill identity matches its exact manifest path');
+assert.equal(failureLearningMetadata['user-invocable'], 'true',
+  'the exact failure-learning Skill is manually invocable');
+assert.equal(failureLearningMetadata['disable-model-invocation'], 'true',
+  'the failure-learning Skill cannot be invoked automatically');
 assertRejected('duplicate Skill identity input', () => contracts.checkSkillIdentities({
   ...inventory, chatSkills: [inventory.chatSkills[0], inventory.chatSkills[0]]
 }, skillHeaders), (error) => error.contractId === 'SKILL-IDENTITY-001' && /Duplicate Skill identity/.test(error.message));
@@ -445,14 +457,15 @@ const selectedRenames = [
   'maintain-copilot-artifacts', 'documentation-writing', 'test-design', 'wiki-maintenance'
 ];
 const expectedRenamedNames = [...selectedRenames.map((name) => `rpir-${name}`),
-  'rpir-lifecycle-core', 'rpir-stage-assurance', 'rpir-research'].sort();
+  'rpir-lifecycle-core', 'rpir-stage-assurance', 'rpir-research', 'rpir-failure-learning'].sort();
 assert.deepEqual(discoveredInventory.chatSkills.map((relative) =>
   path.posix.basename(path.posix.dirname(relative))).sort(), expectedRenamedNames,
 'exact discovered Skill identity set excludes the repository-only Skill');
 assert.deepEqual([...skillHeaders.values()].map(({ values }) => values.name).sort(),
   ['agent-instruction-refactoring', 'toolkit-marketplace-projection', ...expectedRenamedNames].sort(),
   'exact repository identity set');
-const manualNames = new Set(['rpir-research', 'rpir-plan', 'rpir-implement', 'rpir-review', 'rpir-remediate-review']);
+const manualNames = new Set(['rpir-research', 'rpir-plan', 'rpir-implement', 'rpir-review',
+  'rpir-remediate-review', 'rpir-failure-learning']);
 for (const { values } of skillHeaders.values()) {
   assert.equal(values['user-invocable'],
     manualNames.has(values.name) ? 'true' : 'false',
@@ -501,10 +514,22 @@ const explicitFalseHeaders = new Map([...skillHeaders].map(([pathValue, parsedVa
 ]));
 explicitFalseHeaders.get('.github/skills/rpir-create-copilot-skill/SKILL.md').values['disable-model-invocation'] = 'false';
 assert.doesNotThrow(() => contracts.checkMenuPolicy(inventory, explicitFalseHeaders));
+const unrelatedVisiblePath = '.github/skills/unrelated-visible-non-phase/SKILL.md';
+const unrelatedVisibleHeaders = new Map(skillHeaders);
+unrelatedVisibleHeaders.set(unrelatedVisiblePath, { values: {
+  name: 'unrelated-visible-non-phase', description: 'Fixture Skill',
+  'user-invocable': 'true', 'disable-model-invocation': 'true'
+}, blocks: {} });
+assertRejected('unrelated visible non-phase Skill', () => contracts.checkMenuPolicy({
+  ...inventory, chatSkills: [...inventory.chatSkills, unrelatedVisiblePath]
+}, unrelatedVisibleHeaders), (error) => error.contractId === 'MENU-POLICY-001' &&
+  /non-stage definition must explicitly declare user-invocable: false/.test(error.message));
 const actualPayload = contracts.skillMarkdownResources(inventory);
-assert.equal(actualPayload.length, 53, 'all repository payload files remain discoverable');
+assert.equal(actualPayload.length, 54, 'all repository payload files remain discoverable');
 assert.ok(actualPayload.includes(documentationWritingSkill),
   'the exact documentation-writing manifest is included in the discovered Skill payload');
+assert.ok(actualPayload.includes(failureLearningSkill),
+  'the exact failure-learning manifest is included in the discovered Skill payload');
 for (const relative of [...inventory.chatAgents, ...inventory.chatInstructions, ...actualPayload]) {
   assert.doesNotThrow(() => contracts.checkLocalLinks(relative, readArtifact(relative)), `actual links in ${relative}`);
 }
@@ -673,7 +698,7 @@ const validDirectories = [path.posix.dirname(nestedResourcePath)];
 const imported = loadFixture(fixtureSources, false, validDirectories);
 assert.equal(imported.output.length + imported.errors.length + imported.reads.length, 0, 'import must not run main');
 const physicalFixture = imported.contracts.checkSkillInventory(imported.discover());
-assert.equal(physicalFixture.skillCount, 26, 'physical Skill validation includes both repository-only Skills');
+assert.equal(physicalFixture.skillCount, 27, 'physical Skill validation includes the new Skill and both repository-only Skills');
 assert.equal(physicalFixture.fileCount, [...fixtureSources.keys()].filter((relative) => relative.startsWith('.github/skills/')).length);
 const aggregate = imported.contracts.checkCustomizationContracts(imported.discover());
 assert.equal(aggregate.artifactCount,
@@ -796,7 +821,7 @@ const validNestedFixture = loadFixture(validNestedSources, false, [
   ...validDirectories, `${localSkillRoot}/references/nested`
 ]);
 const validNestedInventory = validNestedFixture.contracts.checkSkillInventory(validNestedFixture.discover());
-assert.equal(validNestedInventory.skillCount, 26, 'local-only resources do not create another Skill');
+assert.equal(validNestedInventory.skillCount, 27, 'local-only resources do not create another Skill');
 assert.equal(validNestedInventory.fileCount, physicalFixture.fileCount + 1, 'inventory counts nested binary resources too');
 assert.equal(validNestedInventory.directoryCount, physicalFixture.directoryCount + 2, 'inventory includes nested resource directories');
 assert.doesNotThrow(() => validNestedFixture.contracts.checkCustomizationContracts(validNestedFixture.discover()));
@@ -824,6 +849,18 @@ assert.ok(missingResearchResult.errors.some((line) =>
   'missing Research entry routine must expose an independent menu-policy diagnostic');
 
 for (const [label, relative, target, replacement, diagnostic] of [
+  ['failure-learning directory/header mismatch', failureLearningSkill,
+    'name: rpir-failure-learning', 'name: unrelated-failure-capture',
+    /visible non-phase Skill name must match its exact path/],
+  ['hidden failure-learning Skill', failureLearningSkill,
+    'user-invocable: true', 'user-invocable: false',
+    /visible non-phase Skill must explicitly declare user-invocable: true/],
+  ['automatic failure-learning invocation', failureLearningSkill,
+    'disable-model-invocation: true', 'disable-model-invocation: false',
+    /visible non-phase Skill must explicitly declare disable-model-invocation: true/],
+  ['unsupported failure-learning selector', failureLearningSkill,
+    'user-invocable: true\n', 'user-invocable: true\nagent: RPIR Research\n',
+    /unsupported visible non-phase Skill metadata: agent/],
   ['Research directory/header mismatch', '.github/skills/rpir-research/SKILL.md',
     'name: rpir-research', 'name: research-entry-mismatch',
     /visible stage entry name must match its exact path/],
@@ -833,7 +870,7 @@ for (const [label, relative, target, replacement, diagnostic] of [
   ['implicit manual Plan invocation', '.github/skills/rpir-plan/SKILL.md',
     'user-invocable: true\n', '',
     /visible stage entry must explicitly declare user-invocable: true/],
-  ['visible authoring Skill', '.github/skills/rpir-create-copilot-skill/SKILL.md',
+  ['unrelated non-phase Skill made visible', '.github/skills/rpir-create-copilot-skill/SKILL.md',
     'user-invocable: false', 'user-invocable: true', /non-stage definition must explicitly declare user-invocable: false/],
   ['visible local refactoring Skill', localSkill,
     'user-invocable: false', 'user-invocable: true', /non-stage definition must explicitly declare user-invocable: false/],
