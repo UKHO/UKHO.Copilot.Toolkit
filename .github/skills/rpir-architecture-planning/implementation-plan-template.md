@@ -4,17 +4,35 @@ description: "Template for an initial or material Review-origin RPIR implementat
 
 # Implementation plan
 
-For new Plans: [planning method](./SKILL.md) and [reader-facing output rule](../rpir-lifecycle-core/SKILL.md#reader-facing-outputs). Omit inapplicable fields and empty examples; keep required actions and material gaps visible.
+For new Plans: [planning method](./SKILL.md), [reader-facing output rule](../rpir-lifecycle-core/SKILL.md#reader-facing-outputs), and [documentation-writing Skill](../rpir-documentation-writing/SKILL.md). Omit inapplicable fields and empty examples; keep required actions and material gaps visible.
 
 ## Outcome and boundaries
 
 - **Outcome and acceptance:** `<observable deliverable and original success criteria>`
-- **Change boundary:** `<affected areas and owners, likely files, material exclusions, compatibility/security commitments and consequential external effects>`
+- **Change boundary:**
+  - **Affected areas and owners:** `<areas, owners and likely files>`
+  - **Inclusions and exclusions:** `<included effects and material exclusions>`
+  - **Compatibility and security:** `<commitments and constraints>`
+  - **External effects and dependencies:** `<consequential effects and dependencies, or why not applicable>`
 - **Approach:** `<selected mechanism and why it is feasible here, with applicable Research and repository evidence; distinguish selections from recommendations>`
-- **Architectural choice coverage and ADR binding:** `<each Research or Plan choice: actual selection or pending decision, inspected standalone ADR path/ID and section for rationale and alternatives, substantive version/snapshot, decision state, actual agreement evidence, conditions and affected Work Item IDs; or evidence that all choices are routine>`
+- **Architectural choice coverage and ADR binding:**
+  - **Choice and disposition:** `<each Research or Plan choice, its actual selection or pending decision; or evidence that all choices are routine>`
+  - **ADR identity and rationale:** `<inspected standalone ADR path/ID and section for rationale and alternatives>`
+  - **Snapshot and decision state:** `<substantive version/snapshot and state>`
+  - **Agreement and conditions:** `<actual agreement evidence and decision-critical conditions>`
+  - **Affected Work Items:** `<existing Work Item IDs constrained by the choice>`
   - A complete Proposed ADR can await sign-off at handoff; remaining Proposed after qualifying sign-off is not an implementation requirement or acceptance criterion. See the [ADR method](../rpir-architecture-decision-records/SKILL.md).
 - **Architecture boundaries and unresolved conditions:** `<material architectural constraints; unresolved choice, missing source or essential feasibility gap, with evidence, dependent work or effects, resolution route and independent work that can continue>`
-- **Local Git checkpoint strategy:** `<stable strategy reference; bounded local staging/append-only scope, repository/worktree/branch selection, included and excluded content, RPIR Script Runner ownership, candidate validation, local policy, validity and revocation>` ([checkpoint capability](../rpir-local-git-checkpoints/SKILL.md))
+- **Local Git checkpoint strategy:**
+  - **Strategy reference:** `<stable identifier>`
+  - **Authorization:** The deliberate Implement request with this inspected Plan is the engineer's explicit approval and commit request for the covered checkpoints. Phase-record checkpoints require a separate explicit bounded grant.
+  - **Repository/worktree and branch selection:** `<intended repository/worktree and branch-selection rule>`
+  - **Covered content and effects:** `<bounded local staging/append-only scope and included content>`
+  - **Exclusions:** `<excluded content and prohibited effects>`
+  - **Executor and candidate validation:** `<RPIR Script Runner ownership and candidate-relevant validation standard>`
+  - **Local policy and helpers:** `<consumer policy, identity/signing expectations and consequential hooks, filters or helper effects>`
+  - **Validity and revocation:** `<validity, revalidation and revocation conditions>`
+  ([checkpoint capability](../rpir-local-git-checkpoints/SKILL.md))
 
 ## Planned work
 
@@ -41,9 +59,19 @@ One matching detail section per register row, with ordered Task and Step IDs.
 
 **Validation:** `<relevant check and expected result, or reason unavailable>`
 
-**Commit plan:** `<strategy reference; post-validation boundary, coherent content and purpose; or justified combination, deferral or no-commit exception with actual constraint, affected IDs, validation/dependency consequence, why the normal boundary is unsuitable and any later boundary>`
+**Commit plan:**
+- **Strategy reference:** `<shared strategy ID>`
+- **Normal post-validation boundary:** `<when the candidate is considered>`
+- **Coherent content and purpose:** `<candidate content and why it is a useful unit>`
+- **Combination, deferral or no-commit exception (if applicable):** `<actual constraint/reason, affected IDs, validation/dependency consequence, why the normal boundary is unsuitable, and any later boundary>`
 
-**Residual factual unknown (if applicable):** `<supported mechanism, evidence and why the material fact remains unknown; bounded observation, interpretation and permitted responses; affected Work Items, effects and acceptance; escalation condition and independent work>`
+**Residual factual unknown (if applicable):**
+- **Supported mechanism and evidence:** `<mechanism and existing evidence>`
+- **Why it remains unknown:** `<why this material fact reasonably remains open>`
+- **Bounded observation and interpretation:** `<observation and what each result establishes>`
+- **Affected Work Items, effects and acceptance:** `<dependent scope and criteria>`
+- **Permitted responses and escalation:** `<in-scope responses, engineer decision condition and route>`
+- **Independent work:** `<work that can continue, or why none can>`
 
 ## Execution guidance and validation
 
