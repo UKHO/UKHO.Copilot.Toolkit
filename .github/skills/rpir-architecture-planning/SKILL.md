@@ -16,7 +16,7 @@ Start from approved requirements, relevant repository evidence, and the engineer
 
 ## Procedure
 
-Use the [implementation plan template](./implementation-plan-template.md) to answer three questions:
+Use the [documentation-writing Skill](../rpir-documentation-writing/SKILL.md) as shared editorial guidance, without replacing the Plan-specific requirements below. Use the [implementation plan template](./implementation-plan-template.md) to answer three questions:
 
 **What result are we committing to?** Describe the observable change, its acceptance criteria, and its material boundaries. Connect each requirement to the files, symbols, interfaces, or documentation it affects. Show why the approach is feasible here: cite still-applicable Research and repository evidence, the patterns worth reusing, the alternatives considered, and the trade-offs that matter. Identify owners, dependencies, risks, and any sequencing, rollout, or mitigation the outcome depends on. For an alignment scan, name its purpose, active owners and source roots, historical exclusions, and what counts as finished.
 

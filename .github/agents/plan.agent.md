@@ -6,7 +6,7 @@ model-policy: preferred
 reasoning-effort: standard
 description: Plan from inspected Research or engineer-chosen material Review scope with acceptance and constraints.
 tools: ['read', 'search', 'edit', 'agent', 'execute']
-skills: ['rpir-agent-model-selection', 'rpir-architecture-planning', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints']
+skills: ['rpir-agent-model-selection', 'rpir-architecture-planning', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints', 'rpir-documentation-writing']
 ---
 
 # RPIR Plan coordinator

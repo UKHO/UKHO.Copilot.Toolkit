@@ -6,7 +6,7 @@ model-policy: preferred
 reasoning-effort: standard
 description: Investigate a request and produce an evidence-based research brief before planning.
 tools: ['read', 'search', 'web', 'edit', 'edit/createDirectory', 'agent', 'execute']
-skills: ['rpir-agent-model-selection', 'rpir-codebase-research', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints']
+skills: ['rpir-agent-model-selection', 'rpir-codebase-research', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints', 'rpir-documentation-writing']
 ---
 
 # RPIR Research coordinator
