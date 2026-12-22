@@ -15,7 +15,7 @@ Use the [lifecycle guardrails reference](references/lifecycle-guardrails.md) for
 ## Reader-facing outputs
 
 - Use plain English. State each phase's result once; link inspected predecessors instead of repeating analysis, identifying material sections/versions.
-- For engineer-approved text with multiple conditions, prefer short sentences, labelled lists where they clarify the conditions, and full words instead of slash-joined strings. Preserve useful detail; there is no hard length limit.
+- Apply the [Documentation Writing Skill](../rpir-documentation-writing/SKILL.md) to all reader-facing text. When text has multiple conditions, prefer short sentences, labelled lists where they clarify the conditions, and full words instead of slash-joined strings. Preserve useful detail; there is no hard length limit.
 - Research owns understanding/evidence; Plan owns deliverable/work; Implement owns delivery/checks; Review owns independent comparison/findings. Templates own phase content; ADRs retain rationale, alternatives, and conditions.
 - Lead chat with the result and a few bullets; put support in the saved report. Avoid hard length limits, empty headings, repeated "None" entries, running discovery/Q&A histories, and change diaries.
 - Retain material qualifications, nonrecommended selections, conditions, unknowns, actionable work/findings, required failed/unavailable/not-run checks, partial delivery, consequential corrections/rechecks, unsaved tracking, and unresolved limits with next actions.
