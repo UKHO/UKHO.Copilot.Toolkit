@@ -61,10 +61,14 @@ This proposal complements [ADR 009](009-rpir-handoff-reliability.md#d1--evidence
 |---|---|---|---|
 | Runtime availability and independent dispatch of RPIR Stage Assurance | D1 and its dependent Plan guidance | Confirm through the actual supported role invocation when used; static repository checks cannot establish runtime availability or context separation. If unavailable, the Plan coordinator uses question resolution and does not present the Plan as ready. | Runtime fact not established by this ADR |
 
-No material choice about ADR location, naming, or template remains: the Plan uses the repository's existing `docs/adr/` convention and template. The ADR's decision remains Proposed until the applicable agreement and status-recording safeguards are satisfied.
+No material choice about ADR location, naming, or template remains: the Plan uses the repository's existing `docs/adr/` convention and template. At the time this statement was recorded, the ADR's decision remained Proposed pending the applicable agreement and status-recording safeguards; the record metadata now states Accepted.
 
 ## References and implementation binding
 
 - Research evidence and the engineer's direction: [Research brief revision 3](../copilot/053-rpir-plan-deliverability/001-research-brief.md), especially “Intent and discovery,” “ADR inputs and remaining gaps,” and “Required check and correction loop.”
 - Proposed delivery binding: [implementation Plan version 1.0](../copilot/053-rpir-plan-deliverability/001-implementation-plan.md), Work Item WI-1.
 - The Plan binds D1 to this exact record, substantive version 0.1, Proposed state, and the agreement evidence above. Any required status update and its readback are separate from this proposal and follow the applicable RPIR lifecycle safeguards.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version 0.1. References above to this ADR as `Proposed`, to the proposal or pending status recording, and to its pre-sign-off state remain historical and do not describe the current status. Acceptance records a decision at a point in time: later changes belong in separate linked ADRs, do not imply a universal `Superseded` status, and do not block unrelated work solely because applicability changed. This clarification changes no decision, condition, substantive version, or historical date. The date here is the clarification edit date.

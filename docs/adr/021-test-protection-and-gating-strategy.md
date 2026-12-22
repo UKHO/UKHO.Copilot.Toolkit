@@ -68,6 +68,10 @@ User testing remains a future effectiveness measure, not a permission grant, an 
 - [Research brief revision 2](../copilot/034-test-value-and-refactoring-strategy/001-research-brief.md), 24 November 2026: "Selected strategy and alternatives" and "ADR inputs and remaining gaps"; local-only evidence. The context and alternatives above stand independently of that link.
 - **Associated Plan:** [001-implementation-plan.md](../copilot/034-test-value-and-refactoring-strategy/001-implementation-plan.md), substantive v0.1, 25 November 2026; sole delivery hierarchy and acceptance authority.
 - **Coverage binding:** D1, complete Proposed v0.1 preimage, 25 November 2026, affects Work Item 1.
-- [ADR capability and template](../../.github/skills/architecture-decision-records/SKILL.md) and [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md) govern exact-record sign-off and separate guarded metadata recording.
+- [ADR capability and template](../../.github/skills/rpir-architecture-decision-records/SKILL.md) and [lifecycle core](../../.github/skills/rpir-lifecycle-core/SKILL.md) govern exact-record sign-off and separate guarded metadata recording.
 
 Only a deliberate engineer-sent Implement request with the inspected physical Plan, visibly binding this exact Proposed preimage under already-effective policy, signs off this record. This Plan-stage draft is not that event. Invocation is distinct from a successful Accepted-metadata save and full readback; this ADR grants no commands, source edits, Git effects or runtime authorization.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.1. References above to this ADR as `Proposed`, to pending exact-preimage sign-off, or to a pre-sign-off draft describe its earlier state and remain historical. Acceptance records a decision at a point in time: later changes belong in separate linked ADRs, do not imply a universal `Superseded` status, and do not block unrelated work solely because applicability changed. This clarification changes no decision, condition, testing strategy, substantive version, or historical date. The date here is the clarification edit date.

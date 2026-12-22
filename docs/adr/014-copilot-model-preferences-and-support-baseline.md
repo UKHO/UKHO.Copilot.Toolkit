@@ -75,3 +75,7 @@ Reuse the packaged resource-backed profile, explicit role boundaries, scalar pro
 - **Retention/renderer:** Existing `docs/adr/` Markdown convention; preserve accepted decision text and prior lifecycle records without reciprocal metadata changes.
 
 Only a qualifying explicit `/implement` under policy already effective before invocation signs off this exact visibly bound Proposed preimage. Answers, Plan requests, reports, workers, Runner, prefills and Review do not. Implement-only guarded metadata persistence is separate; failure is not Accepted and holds only dependent effects. No session self-upgrade, general ADR authorship or runtime authorization follows.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.1. References above to this ADR as `Proposed`, to pending exact-snapshot sign-off, or to unverified status persistence describe its pre-sign-off state and remain historical. Later model decisions are separate linked decisions; they do not rewrite this historical allocation/support decision or make it proof of current applicability. No universal `Superseded` status is inferred, and changed applicability alone does not block unrelated work. This clarification changes no decision, condition, substantive version, or historical date. The date here is the clarification edit date.

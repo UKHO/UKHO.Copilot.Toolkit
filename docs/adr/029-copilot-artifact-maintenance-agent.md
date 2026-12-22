@@ -78,3 +78,7 @@ Uses the existing repository conventions for workspace agents, hidden repository
 - **Associated Plan:** [002-implementation-plan.md](../copilot/047-copilot-artifact-refactoring/002-implementation-plan.md), substantive v1.
 - **Coverage binding:** D1-D3 -> Work Items 1-4: D1 and D2 are primarily W1/W2, D3 is W2/W4, and W3 reconciles exact discovery/projection/menu. The exact Proposed substantive v0.1 snapshot is complete; it is not Accepted until Implement records exact sign-off.
 - **Renderer or consumer convention:** Existing `docs/adr/` Markdown convention and no additional renderer or approval matrix established.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.1. References above to the exact snapshot as `Proposed`, to pending sign-off, or to acceptance not yet recorded describe its pre-sign-off state and remain historical. Later changes are separate linked decisions; they do not rewrite this historical decision or make it proof of current applicability. No universal `Superseded` status is inferred, and changed applicability alone does not block unrelated work. This clarification changes no decision, condition, substantive version, or historical date. The date here is the clarification edit date.

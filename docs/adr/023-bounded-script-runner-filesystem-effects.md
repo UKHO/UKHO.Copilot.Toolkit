@@ -68,3 +68,7 @@ This is an authored behavioral contract, not a filesystem enforcement library, s
 - **Evidence:** Research v0.1, especially "Confirmed direction," "Recommended contract and affected guidance," "ADR inputs and remaining gaps" and "Validation and carry-forward"; the engineer's 1 December planning clarification about Git recovery.
 
 This Proposed record grants no current filesystem operation, Git effect, implementation, activation or runtime acceptance. Preserve accepted history and apply the policy actually effective at each receiving invocation.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.1. References above to this ADR as `Proposed`, to pending exact-snapshot agreement/recording, or to an unaccepted draft describe its pre-sign-off state and remain historical. This decision prospectively changes only the stated part of ADR 018; neither record's history is rewritten. Later decisions remain separate and linked, no universal `Superseded` status is inferred, and changed applicability alone does not block unrelated work. This clarification changes no decision, condition, substantive version, or historical date. The date here is the clarification edit date.

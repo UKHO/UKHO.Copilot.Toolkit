@@ -112,3 +112,7 @@ Follows the repository's numbered Markdown ADR convention and the ADR template. 
 - **Associated Plan:** [001-implementation-plan.md](../copilot/050-rpir-failure-report-chat-correlation/001-implementation-plan.md), v0.1.
 - **Coverage binding:** D1 → Work Item 1; D3 → Work Item 2; D2 and D4 → Work Item 3; this snapshot is Proposed v0.1.
 - **Renderer or consumer convention:** Numbered Markdown records in `docs/adr/` and `.github/skills/rpir-architecture-decision-records/templates/adr.md`.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.1. References above to this ADR or its exact snapshot as `Proposed`, to pending sign-off, or to agreement not yet claimed describe its pre-sign-off state and remain historical. ADR 030 remains a separate linked record with the status stated in its own metadata; this decision does not change it. Acceptance records a decision at a point in time: later changes belong in separate linked ADRs, do not imply a universal `Superseded` status, and do not block unrelated work solely because applicability changed. This clarification changes no decision, condition, substantive version, or historical date. The date here is the clarification edit date.

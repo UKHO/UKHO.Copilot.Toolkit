@@ -73,3 +73,7 @@ Use the existing packaged model-selection Skill and scalar native custom-agent p
 - **Renderer or consumer convention:** Existing numbered Markdown records in `docs/adr/`; no new directory or external publication is required.
 
 Only a qualifying deliberate Implement request with the inspected Plan can sign off this exact Proposed preimage under the prospective exact-snapshot rule when it is effective before invocation. Plan requests, answers, reports, workers, Script Runner, role selection, skills, and unsent prefills are not sign-off. Invocation and any separately guarded metadata persistence are distinct. Preserve accepted history; this ADR grants no runtime permission.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.1. References above to this ADR as `Proposed`, to pending agreement/sign-off, or to an unsigned configuration describe its pre-sign-off state and remain historical. Later model decisions are separate linked records; they do not rewrite this historical choice or make it proof of current applicability. No universal `Superseded` status is inferred, and changed applicability alone does not block unrelated work. This clarification changes no decision, condition, model allocation, substantive version, or historical date. The date here is the clarification edit date.

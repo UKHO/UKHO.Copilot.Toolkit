@@ -60,6 +60,6 @@ No external architecture standard, universal ADR directory or consumer-wide stat
 - [Research brief v2](../copilot/022-research-plan-readiness/001-research-brief.md), 2026-10-26; physical local source.
 - **Associated Plan:** [001-implementation-plan.md](../copilot/022-research-plan-readiness/001-implementation-plan.md), working v0.2; Plan owns the sole delivery hierarchy and acceptance.
 - **Coverage binding:** Plan WI1 -> D1 in this ADR, Proposed substantive snapshot v0.1; affected work and the exact inspected section are recorded in the Plan.
-- **Renderer or consumer convention:** Existing `docs/adr/` numbered records and `.github/skills/architecture-decision-records/templates/adr.md`; no universal convention is claimed.
+- **Renderer or consumer convention:** Existing `docs/adr/` numbered records and `.github/skills/rpir-architecture-decision-records/templates/adr.md`; no universal convention is claimed.
 
 This supplementary Proposed ADR is not a canonical RPIR phase record, approval, transition, implementation authorization or delivery acceptance.

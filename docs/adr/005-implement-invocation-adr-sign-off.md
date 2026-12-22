@@ -63,6 +63,10 @@ This proposal uses the Toolkit ADR template's `Proposed` and `Accepted` terms fo
 - [Research brief v2](../copilot/022-research-plan-readiness/001-research-brief.md), 2026-10-26; physical local source.
 - **Associated Plan:** [001-implementation-plan.md](../copilot/022-research-plan-readiness/001-implementation-plan.md), working v0.2; Plan owns the sole delivery hierarchy and acceptance.
 - **Coverage binding:** Plan WI2 -> D1 in this ADR, Proposed substantive snapshot v0.2; the exact preimage, prospective-only initial rollout and any future Accepted metadata effect are recorded in the Plan.
-- **Renderer or consumer convention:** Existing `docs/adr/` numbered records and `.github/skills/architecture-decision-records/templates/adr.md`; no universal convention is claimed.
+- **Renderer or consumer convention:** Existing `docs/adr/` numbered records and `.github/skills/rpir-architecture-decision-records/templates/adr.md`; no universal convention is claimed.
 
 This supplementary Proposed ADR is not a canonical RPIR phase record, approval, transition, implementation authorization or delivery acceptance. Its proposed future write permission is not effective in the currently loaded session.
+
+## Status clarification — 2026-12-22
+
+The record metadata now states **Accepted** for substantive version v0.2. The `Proposed` and pending-status language above, including the bootstrap/effectiveness caveat, records the pre-sign-off state and its context; it is not the current status. The caveat was not evidence of which policy or role any historical session loaded, and this clarification makes no such claim. The date here is the clarification edit date, not a change to the decision date or substantive version.

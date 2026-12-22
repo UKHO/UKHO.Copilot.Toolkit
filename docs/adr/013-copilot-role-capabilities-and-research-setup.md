@@ -75,3 +75,7 @@ Uses the existing least-privilege role contracts, named resource-backed skills, 
 - **Retention/renderer:** Existing `docs/adr/` Markdown convention. No reciprocal ADR/register edits or directory creation.
 
 Only a qualifying explicit `/implement` under policy effective before invocation signs off this exact visibly bound Proposed preimage. Plan requests, answers, reports, workers, Runner, manual prefills and Review do not. Implement-only metadata persistence is separate; failure is not Accepted and holds only dependent effects. No general ADR authorship, session self-upgrade or runtime authorization follows.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.1. References above to this ADR as `Proposed`, to pending sign-off, or to unverified status persistence describe its pre-sign-off state and remain historical. Acceptance records a decision at a point in time: later changes belong in separate linked ADRs, do not imply a universal `Superseded` status, and do not block unrelated work solely because applicability changed. This clarification changes no decision, condition, substantive version, or historical date; its date is the clarification edit date.

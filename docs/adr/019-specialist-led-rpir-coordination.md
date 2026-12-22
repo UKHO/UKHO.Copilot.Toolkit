@@ -72,3 +72,7 @@ Use the existing numbered Markdown `docs/adr/` convention and the supported name
 - **Renderer or consumer convention:** Existing numbered Markdown records in `docs/adr/`; no new directory or external publication is required.
 
 Only a qualifying deliberate Implement request with the inspected Plan can sign off this exact Proposed preimage under the prospective exact-snapshot rule when it is effective before invocation. Plan requests, answers, reports, workers, Script Runner, role selection, skills, and unsent prefills are not sign-off. Invocation and any separately guarded metadata persistence are distinct. Preserve accepted history; this ADR grants no runtime permission.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.1. References above to this ADR as `Proposed`, to pending agreement or sign-off, or to a proposed workflow contract describe its pre-sign-off state and remain historical. Acceptance records a decision at a point in time: later decisions belong in separate linked ADRs, do not imply a universal `Superseded` status, and do not block unrelated work solely because applicability changed. This clarification changes no decision, condition, role boundary, substantive version, or historical date. The date here is the clarification edit date.

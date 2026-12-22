@@ -81,3 +81,7 @@ This proposal uses the existing phase-owned RPIR workflow and native `execute` a
 - **Renderer or consumer convention:** Existing numbered Markdown records in `docs/adr/` and the repository ADR template; no directory creation or external publication is required.
 
 This ADR is supplementary, not a canonical RPIR record, implementation approval or runtime authorization. Preserve ADR 013's accepted history. Only the qualifying Implement request described in the effective lifecycle policy may sign off this exact preimage; a Plan request or the engineer's selection of option A is not that sign-off.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.1. References above to this ADR as `Proposed`, to pending exact-preimage agreement, or to agreement not yet claimed describe its pre-sign-off state and remain historical. Later decisions, including the bounded filesystem decision linked in ADR 023, do not rewrite this historical choice; they are separate decisions with their own scope. No universal `Superseded` status is inferred, and changed applicability alone does not block unrelated work. This clarification changes no decision, condition, substantive version, or historical date. The date here is the clarification edit date.

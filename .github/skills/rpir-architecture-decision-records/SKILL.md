@@ -29,6 +29,10 @@ Inspect existing ADRs for substantive applicability before reusing them; appropr
 
 Unknown destinations, unavailable records, pending choices/agreement or unmet decision-critical conditions remain visible gaps with dependent effects and an evidence/engineer-resolution route. They are not invented coverage or Accepted state. Constrain dependent effects, not phase invocation or independent safe work; do not invent governance prerequisites.
 
+### Point-in-time decision history
+
+An Accepted ADR documents the decision agreed at that point in time; acceptance alone does not make that decision irrevocably applicable to every later circumstance. If the decision changes, record the later decision in a separate ADR linked to the earlier record, preserving the earlier decision and its rationale. Changed applicability affects work dependent on that decision; historical acceptance alone does not block unrelated work. Do not impose a universal `Superseded` status: use only status conventions evidenced for the relevant consumer.
+
 ## Phase operation
 
 1. **Research:** Explicitly identify architectural choices after the existing discovery/acknowledgment or explicit-deferral rules permit investigation. Reuse evidence, cite its existing location, identify existing ADR candidates and actual engineer selections separately from recommendations, and hand over consequential gaps/routes. The Research method (`rpir-codebase-research` skill) requires a supported viable mechanism and decision-critical feasibility for a technically sufficient conclusion; an essential gap is unfinished Research whether architectural or not. Research never authors a standalone ADR or the formal delivery hierarchy.

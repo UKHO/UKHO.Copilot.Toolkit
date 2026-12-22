@@ -66,3 +66,7 @@ Use the existing shared profile, scalar native preference path, numbered `docs/a
 - **Renderer or consumer convention:** Existing numbered Markdown records in `docs/adr/`; no external publication or new directory is required.
 
 Only the qualifying deliberate Implement request with the inspected physical approved Plan can sign off this exact Proposed preimage under the prospective rule already effective before invocation. This proposal is not an approval, runtime authorization or acceptance result. Preserve accepted decision text and history.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.1. References above to this ADR as `Proposed`, to a pending exact-snapshot sign-off, or to an unsigned candidate describe its pre-sign-off state and remain historical. Acceptance records a decision at a point in time: later model decisions are separate linked ADRs, do not imply a universal `Superseded` status, and do not block unrelated work solely because applicability changed. This clarification changes no decision, condition, model allocation, substantive version, or historical date. The date here is the clarification edit date.

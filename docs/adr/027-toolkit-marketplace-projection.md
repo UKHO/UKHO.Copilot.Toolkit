@@ -11,7 +11,7 @@
 - **Agreement evidence:** Engineer-sent `/rpir-implement` invocation on 2026-12-09 with inspected [Plan](../copilot/040-repository-purpose-transition/001-implementation-plan.md), substantive v0.2, signing off only this exact Proposed ADR 027 v0.2 preimage (D1-D5) as listed in the handoff.
 - **Affected systems:** Toolkit artifact discovery, validation, maintainer guidance, and the proposed projection to the `ukho-copilot-toolkit` plugin in the marketplace repository.
 - **Related decisions:** [ADR 002](002-local-vsix-candidate-archive.md) and [ADR 003](003-confirmed-release-preparation-workflow.md) are Proposed VSIX decisions; this proposal records a different distribution direction and does not alter those files or their status. [ADR 026](026-five-entry-toolkit-skill-menu.md) is Accepted and supports hiding the Toolkit-only Skill while retaining model invocation; it does not cover the projection mechanism. [ADR 021](021-test-protection-and-gating-strategy.md) constrains testing changes.
-- **Source revisions:** Research brief at the link above and the associated [Plan](../copilot/040-repository-purpose-transition/001-implementation-plan.md), substantive v0.2. Both are local lifecycle evidence; the choices below remain Proposed.
+- **Source revisions:** Research brief at the link above and the associated [Plan](../copilot/040-repository-purpose-transition/001-implementation-plan.md), substantive v0.2. Both are local lifecycle evidence; the choices below were proposed before this ADR's sign-off, and this ADR is now Accepted.
 
 ## Context and problem
 
@@ -121,4 +121,4 @@ The proposal reuses the repository's existing Markdown ADR convention and templa
 - **Coverage binding:** D1-D5 bind to the associated Plan's W1-W4 as specified above. This record is Proposed v0.2; agreement and status are not inferred from Research or Plan invocation.
 - **Consumer convention:** `docs/adr/` and `.github/skills/rpir-architecture-decision-records/templates/adr.md`, inspected in this repository. Existing Proposed records are preserved; no `Superseded` status change is made.
 
-This Proposed ADR records selected direction and explicit gaps. It is not an Implement approval, an ADR sign-off, permission to access or modify another repository, or evidence that a release or runtime check occurred.
+This Accepted ADR records the selected direction and explicit gaps. Its status is not permission to access or modify another repository, or evidence that a release or runtime check occurred.

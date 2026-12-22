@@ -70,6 +70,10 @@ Research records GitHub's supported root `SECURITY.md` convention and recommends
 - [Research brief v1.0](../copilot/023-security-policy/001-research-brief.md), 2026-10-27; physical local source. It records the supplied content's decisions and evidence limits, but does not contain the full policy body.
 - **Associated Plan:** [001-implementation-plan.md](../copilot/023-security-policy/001-implementation-plan.md), substantive v1.1; the Plan owns the single delivery hierarchy, acceptance, bounded checkpoint strategy, and verbatim policy payload.
 - **Coverage binding:** Plan WI1 -> D1 and D2 in this ADR, Proposed substantive snapshot v0.2. The Plan binds this exact path/ID, each decision section, the Research-recorded selections, conditions and affected work.
-- **Renderer or consumer convention:** Existing `docs/adr/` numbered records and `.github/skills/architecture-decision-records/templates/adr.md`; ordinary repository Markdown. No universal approval matrix is asserted.
+- **Renderer or consumer convention:** Existing `docs/adr/` numbered records and `.github/skills/rpir-architecture-decision-records/templates/adr.md`; ordinary repository Markdown. No universal approval matrix is asserted.
 
 This supplementary Proposed ADR is not a canonical RPIR phase record, delivery approval, implementation authorization, or acceptance record. Its persistence/readback and the Plan's separate persistence/readback are distinct effects.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.2. References in the decision, open-items, coverage, and closing text to this ADR as `Proposed`, to pending agreement, or to an unaccepted preimage describe its pre-sign-off state and remain as historical context. This clarification does not verify mailbox operation, staffing, Snyk use, audits, or other operational claims; it changes no decision, condition, substantive version, or historical date. The date here is the clarification edit date.

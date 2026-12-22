@@ -10,7 +10,7 @@
 - **Decision participants and roles:** Engineer (selected direction in the Research brief; name not recorded)
 - **Agreement evidence:** The engineer's deliberate `/rpir-implement` invocation on 2026-12-17 with the inspected physical Plan v1.0 visibly bound this complete ADR 034 D1, substantive v0.1 Proposed preimage. The Plan identifies the engineer-selected direction in Research, D1's conditions, and affected Work Items WI-1 and WI-4. Under the exact-snapshot rule effective before invocation, this request supplies agreement to that preimage; no additional required approval or unsatisfied decision-critical condition was evidenced. This records the decision, not Copilot App host behavior or delivery acceptance.
 - **Affected systems:** Toolkit checkpoint guidance and RPIR Implement workflow; Copilot App host behavior remains unverified.
-- **Related decisions:** [ADR 001](001-upfront-adrs-and-work-item-commits.md), D2 (Proposed); [ADR 033](033-rpir-express-record-interoperability.md), D2 (Proposed, adjacent handoff guidance).
+- **Related decisions:** [ADR 001](001-upfront-adrs-and-work-item-commits.md), D2 (Accepted); [ADR 033](033-rpir-express-record-interoperability.md), D2 (Accepted, adjacent handoff guidance).
 - **Source revisions:** Research brief revision 3; associated Plan v1.0.
 
 ## Context and problem
@@ -58,5 +58,9 @@ This decision clarifies the Toolkit's Plan-covered local checkpoint route; it do
 
 - **References:** [Research brief](../copilot/052-plan-checkpoint-authorization-and-readability/001-research-brief.md); [ADR 001](001-upfront-adrs-and-work-item-commits.md), D2; [ADR 033](033-rpir-express-record-interoperability.md), D2.
 - **Associated Plan:** [Plan v1.0](../copilot/052-plan-checkpoint-authorization-and-readability/001-implementation-plan.md).
-- **Coverage binding:** D1, substantive version v0.1, Proposed; actual selection is evidenced by the Research brief. Conditions and affected Work Items are stated under D1 above.
+- **Coverage binding:** D1, substantive version v0.1, proposed at sign-off and now Accepted; actual selection is evidenced by the Research brief. Conditions and affected Work Items are stated under D1 above.
 - **Renderer or consumer convention:** The repository uses numbered Markdown ADRs under `docs/adr/`; Proposed status is used for decisions awaiting the applicable downstream sign-off. See ADRs 001 and 033.
+
+## Status clarification — 2026-12-22
+
+The record metadata states **Accepted** for substantive version v0.1. References above to this ADR or its exact preimage as `Proposed`, to pending sign-off, or to an unsigned direction describe its pre-sign-off state and remain historical. The related-decision references to ADRs 001 and 033 as Proposed record their pre-sign-off status; both records now show Accepted, and their links and relationships are unchanged. Acceptance records a decision at a point in time: later changes belong in separate linked ADRs, do not imply a universal `Superseded` status, and do not block unrelated work solely because applicability changed. This clarification changes no decision, condition, substantive version, or historical date. The date here is the clarification edit date.
