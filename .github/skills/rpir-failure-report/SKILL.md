@@ -29,14 +29,25 @@ Use this Skill only when the engineer deliberately invokes it for one RPIR lifec
 
 ## Report contents
 
-Use a concise Markdown structure with the applicable details:
+Use a concise Markdown structure with the applicable details. The headings below group saved content; retain applicable items.
+
+### Context and impact
 
 - Capture date/time in UTC and project/workflow context, using only known facts.
 - Expected behavior, observed behavior, and impact.
+
+### Evidence and sources
+
 - Relevant evidence excerpts, each attributed to its source and classified as an observed result, an engineer statement, or an inference where appropriate.
 - Evidence sources: enumerate each relevant source as **used**, **supplied by the engineer**, or **unavailable**. Identify sources specifically enough to distinguish phase records, chats/sessions, artifacts, and client-available history; note ambiguity or denial where relevant.
-- Tentative cause, supporting evidence, unknowns or alternatives, and a practical artifact change or confirming/disconfirming check.
 - Relevant available instructions or configuration and version/provenance details (such as repository revision or artifact identity/version), quoted or summarized sufficiently to make the report independently useful.
+
+### Cause and follow-up
+
+- Tentative cause, supporting evidence, unknowns or alternatives, and a practical artifact change or confirming/disconfirming check.
+
+### Limits
+
 - Material unavailable evidence and limits on what can be concluded. Never include credential or secret values; describe their context safely instead.
 
 ## Limits
