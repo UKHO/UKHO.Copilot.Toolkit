@@ -45,8 +45,8 @@ const nativeTools = {
 const nativeSkills = {
   'RPIR Research': ['rpir-agent-model-selection', 'rpir-codebase-research', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints', 'rpir-documentation-writing'],
   'RPIR Plan': ['rpir-agent-model-selection', 'rpir-architecture-planning', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints', 'rpir-documentation-writing'],
-  'RPIR Implement': ['rpir-agent-model-selection', 'rpir-safe-implementation', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints'],
-  'RPIR Review': ['rpir-agent-model-selection', 'rpir-code-review', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints', 'rpir-stage-assurance'],
+  'RPIR Implement': ['rpir-agent-model-selection', 'rpir-safe-implementation', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints', 'rpir-documentation-writing'],
+  'RPIR Review': ['rpir-agent-model-selection', 'rpir-code-review', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints', 'rpir-stage-assurance', 'rpir-documentation-writing'],
   'RPIR Architecture Analyst': ['rpir-agent-model-selection', 'rpir-architecture-planning'],
   'RPIR Codebase Investigator': ['rpir-agent-model-selection', 'rpir-codebase-research'],
   'RPIR Correctness Reviewer': ['rpir-agent-model-selection', 'rpir-code-review'],

@@ -6,7 +6,7 @@ model-policy: preferred
 reasoning-effort: standard
 description: Review an inspected Finalized implementation report and record an evidence-backed conditional RPIR outcome.
 tools: ['read', 'search', 'edit', 'agent', 'execute']
-skills: ['rpir-agent-model-selection', 'rpir-code-review', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints', 'rpir-stage-assurance']
+skills: ['rpir-agent-model-selection', 'rpir-code-review', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints', 'rpir-stage-assurance', 'rpir-documentation-writing']
 ---
 
 # RPIR Review coordinator

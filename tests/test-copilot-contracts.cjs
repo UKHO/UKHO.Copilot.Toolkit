@@ -155,6 +155,32 @@ for (const name of ['RPIR Research', 'RPIR Plan', 'RPIR Implement', 'RPIR Review
     `${name} retains its original metadata contract`);
   cases += 1;
 }
+const selectedCoordinatorSkills = {
+  'RPIR Implement': ['rpir-agent-model-selection', 'rpir-safe-implementation', 'rpir-lifecycle-core',
+    'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints',
+    'rpir-documentation-writing'],
+  'RPIR Review': ['rpir-agent-model-selection', 'rpir-code-review', 'rpir-lifecycle-core',
+    'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints',
+    'rpir-stage-assurance', 'rpir-documentation-writing']
+};
+for (const [name, expected] of Object.entries(selectedCoordinatorSkills)) {
+  const relative = agentPath(name);
+  const declaration = `skills: ['${expected.join("', '")}']`;
+  const withoutDocumentationWriting = `skills: ['${expected.filter((skill) =>
+    skill !== 'rpir-documentation-writing').join("', '")}']`;
+  const withUnselectedSkill = `skills: ['${expected.filter((skill) =>
+    skill !== 'rpir-documentation-writing').concat('rpir-test-design', 'rpir-documentation-writing').join("', '")}']`;
+  const original = agentTexts.get(relative);
+  assert.equal(agents.get(relative).values.skills, declaration.slice('skills: '.length),
+    `${name} retains the exact selected Skill list and order`);
+  assertRejected(`${name} missing selected documentation-writing Skill`,
+    () => nativeCheck(relative, replaceOnce(original, declaration, withoutDocumentationWriting)),
+    (error) => error.contractId === 'NATIVE-AGENT-001' && /required named skills/.test(error.message));
+  assertRejected(`${name} unselected Skill broadens exact list`,
+    () => nativeCheck(relative, replaceOnce(original, declaration, withUnselectedSkill)),
+    (error) => error.contractId === 'NATIVE-AGENT-001' && /required named skills/.test(error.message));
+  cases += 1;
+}
 const nativeResearchPath = agentPath('RPIR Research');
 const nativeResearch = agentTexts.get(nativeResearchPath);
 const researchTools = "tools: ['read', 'search', 'web', 'edit', 'edit/createDirectory', 'agent', 'execute']";

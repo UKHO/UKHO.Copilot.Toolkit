@@ -6,7 +6,7 @@ model-policy: preferred
 reasoning-effort: standard
 description: Deliver an inspected approved Plan, including supported original-criteria Review corrections, and report validation.
 tools: ['read', 'search', 'edit', 'agent', 'execute']
-skills: ['rpir-agent-model-selection', 'rpir-safe-implementation', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints']
+skills: ['rpir-agent-model-selection', 'rpir-safe-implementation', 'rpir-lifecycle-core', 'rpir-agent-question-resolution', 'rpir-architecture-decision-records', 'rpir-local-git-checkpoints', 'rpir-documentation-writing']
 ---
 
 # RPIR Implement coordinator
@@ -63,6 +63,8 @@ Ask one material decision at a time using the [question-resolution skill](../ski
 Assess complete architectural choice coverage against Research, the Plan and actual changes. Unexpected uncovered or changed architecture requires engineer-directed Plan resolution before dependent effects; continue independent approved work. Routine naming, helper extraction and architecture-preserving repairs need no ADR reference.
 
 Before affected source effects, inspect a Plan-bound ADR's exact path, ID, section, substantive snapshot, state, agreement evidence, conditions and dependent Work Items. Material mismatch or unsatisfied conditions hold only dependent effects.
+
+When a complete exact Proposed snapshot was eligible for sign-off, the applicable decision conditions were satisfied, and the coordinator's Accepted metadata has been saved and fully read back against that unchanged snapshot, proposal-era wording still present in the decision text is historical wording—not, by itself, an unmet condition. Continue only effects whose other guards pass. An explicit Plan requirement to remain Proposed, an actually unmet decision condition, changed or unlisted ADR content, uncertain authority, or failed or unverified status recording holds only the dependent effects; preserve independent authorized work.
 
 If still-Proposed exact snapshots are eligible under policy effective at invocation, the coordinator alone may add only `Status: Accepted`, the actual decision date and agreement evidence naming the invocation, Plan version and exact preimage. Verify complete preimage identity, authority, containment, conflicts and permission; preserve decision text and history, save without overwrite and fully read back. A changed, superseded or unreadable record, uncertain agreement, failed save or denial holds only effects dependent on that unrecorded sign-off while independent approved work continues, and is never reported as persisted Accepted. Workers, Runner, Review and helpers have no ADR authorship or status authority. Follow the [core recording effect](../skills/rpir-lifecycle-core/SKILL.md#prospective-exact-adr-sign-off-recording-effect).
 
