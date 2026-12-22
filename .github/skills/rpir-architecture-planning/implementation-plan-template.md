@@ -80,6 +80,7 @@ One matching detail section per register row, with ordered Task and Step IDs.
 - **Useful checks:** `<shared checks and expected results, evidence limits and unavailable checks>`
 - **Safety and recovery:** `<material risks, external effects, safeguards and rollback considerations>`
 - **Questions and handoff:** `<open engineer questions, effects awaiting a decision and next manual action>`
+- **Plan readiness assurance:** `<for a ready Plan: exact saved version independently checked by RPIR Stage Assurance, assessment outcome, findings and coordinator reconciliation/rechecks; if unavailable or a material finding remains unresolved, the focused question and no readiness claim. This is advisory, not a separate approval or record>`
 
 ## Identity and lineage
 
