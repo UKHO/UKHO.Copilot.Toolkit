@@ -2,13 +2,13 @@
 
 ## Record metadata
 
-- **Status:** Proposed.
+- **Status:** Accepted.
 - **Substantive version:** v0.1, 2026-10-26.
 - **Authored:** 2026-10-26.
-- **Decision date:** Not yet accepted as an architectural record.
+- **Decision date:** 2026-12-22.
 - **Author:** GitHub Copilot, acting as the active Plan coordinator.
 - **Decision participants and roles:** The engineer is the decision authority for this workflow, as recorded in Research. No separate board or approval matrix is assumed; apply any other actual, evidenced requirement if one is applicable.
-- **Agreement evidence:** Research brief v2 records the engineer's direction that architectural choices be resolved before Plan completion while bounded factual unknowns may remain. This is attributed requirements evidence, not an `/implement` sign-off or an Accepted state for this record.
+- **Agreement evidence:** Research brief v2 records the engineer's direction that architectural choices be resolved before Plan completion while bounded factual unknowns may remain. This is attributed requirements evidence, not an `/implement` sign-off or an Accepted state for this record. The engineer's deliberate 2026-12-22 RPIR Implement invocation with approved Plan `docs/copilot/054-adr-signoff-repeat-failure/001-implementation-plan.md` v1.4 signs off this exact Proposed v0.1 preimage under the effective exact-snapshot policy. Only the permitted status/date/agreement metadata changed; the decision text and substantive version are unchanged.
 - **Affected systems:** Prospective RPIR Research/Plan handover, planning guidance and templates, Implement readiness, static contract checks and user-facing summaries in the UKHO Copilot Toolkit.
 - **Related decisions:** ADR 001 D1 concerns early architectural identification and complete ADR coverage, but does not establish this decision-readiness rule. ADR 005 separately covers the `/implement` sign-off event and its bounded record effect. No existing ADR is revised.
 - **Source revisions:** Physical Research brief v2, 2026-10-26, and associated working Plan v0.2 in `docs/copilot/022-research-plan-readiness/`; these local links are not a substitute for physical inspection.

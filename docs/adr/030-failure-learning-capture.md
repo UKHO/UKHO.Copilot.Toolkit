@@ -2,13 +2,13 @@
 
 ## Record metadata
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Substantive version:** v0.1
 - **Authored:** 2026-12-15
-- **Decision date:** 2026-12-15; direction is recorded in Research, while exact-ADR sign-off remains pending.
+- **Decision date:** 2026-12-22
 - **Author:** RPIR Plan coordinator
 - **Decision participants and roles:** The engineer selected the manually invoked Skill and the same-chat, relevant-evidence, self-contained project-local report boundaries. No additional decision authority is evidenced.
-- **Agreement evidence:** [Research brief v0.2](../copilot/048-failure-learning-capture/001-research-brief.md), “Provenance and direction,” “Answer and scope,” and “ADR inputs and remaining gaps.” Research/Plan invocation is not exact-ADR sign-off.
+- **Agreement evidence:** [Research brief v0.2](../copilot/048-failure-learning-capture/001-research-brief.md), “Provenance and direction,” “Answer and scope,” and “ADR inputs and remaining gaps.” Research/Plan invocation is not exact-ADR sign-off. The engineer's deliberate 2026-12-22 RPIR Implement invocation with approved Plan `docs/copilot/054-adr-signoff-repeat-failure/001-implementation-plan.md` v1.4 signs off this exact Proposed v0.1 preimage under the effective exact-snapshot policy. Only the permitted status/date/agreement metadata changed; the decision text and substantive version are unchanged.
 - **Affected systems:** Toolkit Skill discovery and visibility, repository menu contracts, tests, artifact catalogue, and the project-local auxiliary failure report produced by the Skill.
 - **Related decisions:** [ADR 026](026-five-entry-toolkit-skill-menu.md), Accepted v0.1 D1; [ADR 022](022-rpir-manual-skill-entry-and-previous-phase-sign-off.md), Accepted v0.3 D1/D3; [ADR 027](027-toolkit-marketplace-projection.md), Accepted v0.2 D2.
 - **Source revision:** The complete physical Research brief v0.2 in `docs/copilot/048-failure-learning-capture/001-research-brief.md`, inspected 2026-12-15. It is local RPIR evidence.

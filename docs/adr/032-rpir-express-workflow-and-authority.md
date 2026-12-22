@@ -2,12 +2,12 @@
 
 ## Record metadata
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Substantive version:** v0.2, 2026-12-16
 - **Authored:** 2026-12-16
-- **Decision date:** Exact-snapshot sign-off pending
+- **Decision date:** 2026-12-22
 - **Author:** RPIR Plan coordinator
-- **Agreement evidence:** Research revision 5 records the engineer's choices to build a separate workflow in the Toolkit, name it **RPIR Express**, let engineers choose tasks without a size veto, use one confirmed readback to authorize the run, and retain normal local checkpoints. On 2026-12-16, in the receiving Plan chat, the engineer approved the separate coordinator and hidden Skill as an exception and clarified that agents should be visible when engineers need to select them, not because of a fixed count. The detailed implementation contract below is Proposed; that answer is not a sign-off of this exact snapshot or authorization to implement or run Express.
+- **Agreement evidence:** Research revision 5 records the engineer's choices to build a separate workflow in the Toolkit, name it **RPIR Express**, let engineers choose tasks without a size veto, use one confirmed readback to authorize the run, and retain normal local checkpoints. On 2026-12-16, in the receiving Plan chat, the engineer approved the separate coordinator and hidden Skill as an exception and clarified that agents should be visible when engineers need to select them, not because of a fixed count. The detailed implementation contract below is Proposed; that answer is not a sign-off of this exact snapshot or authorization to implement or run Express. The engineer's deliberate 2026-12-22 RPIR Implement invocation with approved Plan `docs/copilot/054-adr-signoff-repeat-failure/001-implementation-plan.md` v1.4 signs off this exact Proposed v0.2 preimage under the effective exact-snapshot policy. Only the permitted status/date/agreement metadata changed; the decision text and substantive version are unchanged.
 - **Affected systems:** Toolkit agent discovery, model profile, worker and command routing, lifecycle authority, checkpoint contract and user guidance.
 
 ## Context and problem

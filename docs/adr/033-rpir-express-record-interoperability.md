@@ -2,12 +2,12 @@
 
 ## Record metadata
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Substantive version:** v0.1, 2026-12-16
 - **Authored:** 2026-12-16
-- **Decision date:** Exact-snapshot sign-off pending
+- **Decision date:** 2026-12-22
 - **Author:** RPIR Plan coordinator
-- **Agreement evidence:** Research revision 5 records the engineer's choices to retain the four numbered lifecycle records and enable standard RPIR to pick them up if Express fails or direction changes. The engineer also selected one confirmation for the Express run, not automatic transfer to the manual coordinators. The contract below proposes how to retain those choices without fabricating a standard phase invocation.
+- **Agreement evidence:** Research revision 5 records the engineer's choices to retain the four numbered lifecycle records and enable standard RPIR to pick them up if Express fails or direction changes. The engineer also selected one confirmation for the Express run, not automatic transfer to the manual coordinators. The contract below proposes how to retain those choices without fabricating a standard phase invocation. The engineer's deliberate 2026-12-22 RPIR Implement invocation with approved Plan `docs/copilot/054-adr-signoff-repeat-failure/001-implementation-plan.md` v1.4 signs off this exact Proposed v0.1 preimage under the effective exact-snapshot policy. Only the permitted status/date/agreement metadata changed; the decision text and substantive version are unchanged.
 - **Affected systems:** Shared lifecycle records, evidence and predecessor admission; Express production of those records and handback to the existing coordinators.
 
 ## Context and problem

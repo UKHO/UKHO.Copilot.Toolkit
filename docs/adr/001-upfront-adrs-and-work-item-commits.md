@@ -2,13 +2,13 @@
 
 ## Record metadata
 
-- **Status:** Proposed.
+- **Status:** Accepted.
 - **Substantive version:** v0.1, 2026-10-21.
 - **Authored:** 2026-10-21.
-- **Decision date:** Not yet decided as an accepted architectural record.
+- **Decision date:** 2026-12-22.
 - **Author:** GitHub Copilot, acting as the active Plan coordinator.
 - **Decision participants and roles:** The requesting engineer supplied the requirements recorded in Research and selected this ADR destination/template/Proposed state in the Plan conversation. GitHub Copilot provides analysis and drafting, not decision authority. No enterprise decision authority or approval matrix has been established.
-- **Agreement evidence:** The inspected Research v1.0 records the engineer's final direction: all architectural decisions upfront during Research/Plan, minor coding choices in Implement without ADR reference, and normal commits after completed validated Work Items with justified departures. In the Plan conversation on 2026-10-21, the engineer replied “A” to the option selecting `docs/adr/001-upfront-adrs-and-work-item-commits.md`, its directory creation, existing template and Proposed state. That answer selects the record arrangement; it is not unconditional agreement to this substantive ADR, an Accepted claim, an Implement invocation or Git authority.
+- **Agreement evidence:** The inspected Research v1.0 records the engineer's final direction: all architectural decisions upfront during Research/Plan, minor coding choices in Implement without ADR reference, and normal commits after completed validated Work Items with justified departures. In the Plan conversation on 2026-10-21, the engineer replied “A” to the option selecting `docs/adr/001-upfront-adrs-and-work-item-commits.md`, its directory creation, existing template and Proposed state. That answer selects the record arrangement; it is not unconditional agreement to this substantive ADR, an Accepted claim, an Implement invocation or Git authority. The engineer's deliberate 2026-12-22 RPIR Implement invocation with approved Plan `docs/copilot/054-adr-signoff-repeat-failure/001-implementation-plan.md` v1.4 signs off this exact Proposed v0.1 preimage under the effective exact-snapshot policy. Only the permitted status/date/agreement metadata changed; the decision text and substantive version are unchanged.
 - **Affected systems:** Prospective UKHO Copilot Toolkit RPIR customization policy, Research/Plan/Implement/Review guidance, shared skills/templates, static contract checks and user documentation. No calculator application changes.
 - **Related decisions:** No other adopted toolkit ADR was established by the bounded investigation. No reciprocal register or other ADR is changed.
 - **Source revisions:** Physical Research brief v1.0 and associated working Plan v0.2, both dated 2026-10-21, linked below. These local lifecycle records may be ignored/unavailable in a versioned checkout; the rationale here is standalone.

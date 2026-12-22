@@ -2,13 +2,13 @@
 
 ## Record metadata
 
-- **Status:** Proposed.
+- **Status:** Accepted.
 - **Substantive version:** v0.1, 2026-10-22.
 - **Authored:** 2026-10-22.
-- **Decision date:** Individual selections were made on 2026-10-22; this complete ADR has not been accepted.
+- **Decision date:** 2026-12-22.
 - **Author:** GitHub Copilot, acting as the active Plan coordinator.
 - **Decision participants and roles:** The requesting engineer supplied the workflow requirements and selected the archive/evidence arrangements. GitHub Copilot analyses and drafts; no enterprise approval matrix or additional decision authority has been established.
-- **Agreement evidence:** Research v1.2 records engineer-selected date-first retention of all candidates, repeated versions and manual-test failures. In the Plan conversation on 2026-10-22, separate answers A selected `Releases/`, UTC dates, time plus unique ID, compact verification evidence, exact-tested-file publication, manual status-file edits, and maintainer-owned backup outside the workflow. The latest answer A selects this exact path and the associated ADR 003 path, existing template and Proposed drafting. These attributed selections are not acceptance of every drafting detail, delivery approval, Git authority or upload permission.
+- **Agreement evidence:** Research v1.2 records engineer-selected date-first retention of all candidates, repeated versions and manual-test failures. In the Plan conversation on 2026-10-22, separate answers A selected `Releases/`, UTC dates, time plus unique ID, compact verification evidence, exact-tested-file publication, manual status-file edits, and maintainer-owned backup outside the workflow. The latest answer A selects this exact path and the associated ADR 003 path, existing template and Proposed drafting. These attributed selections are not acceptance of every drafting detail, delivery approval, Git authority or upload permission. The engineer's deliberate 2026-12-22 RPIR Implement invocation with approved Plan `docs/copilot/054-adr-signoff-repeat-failure/001-implementation-plan.md` v1.4 signs off this exact Proposed v0.1 preimage under the effective exact-snapshot policy. Only the permitted status/date/agreement metadata changed; the decision text and substantive version are unchanged.
 - **Affected systems:** Toolkit local packaging/verification helpers and fixtures, candidate metadata and the maintainer Run Book. No installed extension behavior or external storage system is changed by this record.
 - **Related decisions:** [ADR 003](003-confirmed-release-preparation-workflow.md) covers invocation, release-input edits, versioning and publication ownership. ADR 001 covers RPIR architecture/checkpoints, not this archive. No existing ADR or register is modified.
 - **Source revisions:** Research v1.2, working Plan v0.11 at drafting intake, and engineer answers above. Associated Plan v0.12 is intended to bind this exact v0.1 after separate save/readback; local lifecycle links may be unavailable outside this workspace.

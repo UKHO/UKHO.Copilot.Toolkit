@@ -2,13 +2,13 @@
 
 ## Record metadata
 
-- **Status:** Proposed.
+- **Status:** Accepted.
 - **Substantive version:** v0.1, 2026-10-22.
 - **Authored:** 2026-10-22.
-- **Decision date:** Individual choices were selected on 2026-10-22; this complete record has not been accepted.
+- **Decision date:** 2026-12-22.
 - **Author:** GitHub Copilot, acting as the active Plan coordinator.
 - **Decision participants and roles:** Requesting engineer selects outcome, boundaries and future release edits. GitHub Copilot supplies analysis/drafting, not release or enterprise approval. No additional approval matrix is established.
-- **Agreement evidence:** Physical Research v1.2 records the engineer's quick, prepare-only, non-RPIR routine workflow and request to reflect built-in Agent mode instead of a custom agent. Plan-chat version option C requests proper release rules and reports earlier versions unreleased; subsequent B selects agent-proposed version/changelog updates only after engineer confirmation. Validation B selects fixtures only for this delivery. The latest A selects the exact ADR 002/003 destinations, existing template and Proposed drafting. These choices do not approve every drafting detail, pick a concrete version, authorize current packaging/source edits or accept this complete ADR.
+- **Agreement evidence:** Physical Research v1.2 records the engineer's quick, prepare-only, non-RPIR routine workflow and request to reflect built-in Agent mode instead of a custom agent. Plan-chat version option C requests proper release rules and reports earlier versions unreleased; subsequent B selects agent-proposed version/changelog updates only after engineer confirmation. Validation B selects fixtures only for this delivery. The latest A selects the exact ADR 002/003 destinations, existing template and Proposed drafting. These choices do not approve every drafting detail, pick a concrete version, authorize current packaging/source edits or accept this complete ADR. The engineer's deliberate 2026-12-22 RPIR Implement invocation with approved Plan `docs/copilot/054-adr-signoff-repeat-failure/001-implementation-plan.md` v1.4 signs off this exact Proposed v0.1 preimage under the effective exact-snapshot policy. Only the permitted status/date/agreement metadata changed; the decision text and substantive version are unchanged.
 - **Affected systems:** Prospective repository-local release preparation, bounded release-input editing, package interfaces/fixtures and Run Book/policy authoring guidance. No publisher account, credentials, CI publisher or installed runtime is implemented.
 - **Related decisions:** [ADR 002](002-local-vsix-candidate-archive.md), Proposed v0.1, covers candidate identity/storage/evidence/status/backup. ADR 001 covers RPIR architectural coverage/checkpoints and remains unchanged. No reciprocal ADR/register edit is performed.
 - **Source revisions:** Research v1.2, working Plan v0.11 at drafting intake and attributed subsequent answers. Plan v0.12 is intended to bind this exact v0.1 after separate save/readback. Local RPIR records may be unavailable in versioned checkouts; this rationale is standalone.

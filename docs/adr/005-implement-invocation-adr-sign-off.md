@@ -2,13 +2,13 @@
 
 ## Record metadata
 
-- **Status:** Proposed.
+- **Status:** Accepted.
 - **Substantive version:** v0.2, 2026-10-26.
 - **Authored:** 2026-10-26.
-- **Decision date:** Not yet accepted as an architectural record.
+- **Decision date:** 2026-12-22.
 - **Author:** GitHub Copilot, acting as the active Plan coordinator.
 - **Decision participants and roles:** Research records the engineer as decision authority for this workflow. No separate board or approval matrix is assumed; apply any other actual, evidenced approval requirement if one is applicable.
-- **Agreement evidence:** Research brief v2 records the engineer's selection that explicit `/implement` sign-off should apply to the exact ADR bound by the inspected Plan and be recorded `Accepted`. This is attributed requirements evidence, not an `/implement` invocation or Accepted state for this record.
+- **Agreement evidence:** Research brief v2 records the engineer's selection that explicit `/implement` sign-off should apply to the exact ADR bound by the inspected Plan and be recorded `Accepted`. This is attributed requirements evidence, not an `/implement` invocation or Accepted state for this record. The engineer's deliberate 2026-12-22 RPIR Implement invocation with approved Plan `docs/copilot/054-adr-signoff-repeat-failure/001-implementation-plan.md` v1.4 signs off this exact Proposed v0.2 preimage under the effective exact-snapshot policy. Only the permitted status/date/agreement metadata changed; the decision text and substantive version are unchanged.
 - **Affected systems:** Prospective RPIR Plan-to-Implement transition, ADR status/evidence metadata, Implement permissions and reports, Review/assurance guidance, static contract checks and Toolkit user summaries.
 - **Related decisions:** ADR 004 defines decision-complete planning and bounded residual factual checks. ADR 001's Proposed D1/D2 and historical Review finding remain unchanged and are not accepted by this record.
 - **Source revisions:** Physical Research brief v2, 2026-10-26, and associated working Plan v0.2 in `docs/copilot/022-research-plan-readiness/`.
