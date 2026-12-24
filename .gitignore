@@ -315,6 +315,9 @@ FakesAssemblies/
 .ntvs_analysis.dat
 node_modules/
 
+# Retained local test output
+/.test-staging/
+
 # Visual Studio 6 build log
 *.plg
 
@@ -398,6 +401,9 @@ MSBuild_Logs/
 # BeatPulse healthcheck temp database
 healthchecksdb
 
+# Local Copilot workflow records
+/docs/copilot/
+
 # Backup folder for Package Reference Convert tool in Visual Studio 2017
 MigrationBackup/
 
@@ -418,12 +424,16 @@ FodyWeavers.xsd
 # Local History for Visual Studio Code
 .history/
 
-# Built Visual Studio Code Extensions
-*.vsix
-
 # Windows Installer files from build outputs
 *.cab
 *.msi
 *.msix
 *.msm
 *.msp
+
+# Local lifecycle documentation
+/docs/planning/
+/docs/delivery/
+
+# Legacy retained mutation-suite stages; migration remains separately guarded.
+/scripts/.rpir-contracts-*/

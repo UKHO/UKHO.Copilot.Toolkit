@@ -1,0 +1,54 @@
+name: Verify Copilot Contracts
+
+on:
+  push:
+    paths:
+      - package.json
+      - package-lock.json
+      - resources/**
+      - README.md
+      - CHANGELOG.md
+      - .github/instructions/**
+      - .github/copilot-instructions.md
+      - .github/agents/**
+      - .github/prompts/**
+      - .github/skills/**
+      - scripts/discover-copilot-artifacts.cjs
+      - scripts/verify-copilot-contracts.cjs
+      - tests/test-copilot-contracts.cjs
+      - .github/workflows/package.yml
+  pull_request:
+    paths:
+      - package.json
+      - package-lock.json
+      - resources/**
+      - README.md
+      - CHANGELOG.md
+      - .github/instructions/**
+      - .github/copilot-instructions.md
+      - .github/agents/**
+      - .github/prompts/**
+      - .github/skills/**
+      - scripts/discover-copilot-artifacts.cjs
+      - scripts/verify-copilot-contracts.cjs
+      - tests/test-copilot-contracts.cjs
+      - .github/workflows/package.yml
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Check out Toolkit
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.14.0
+      - name: Verify Copilot customization structure
+        run: node scripts/verify-copilot-contracts.cjs

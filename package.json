@@ -1,0 +1,11 @@
+{
+  "name": "ukho-copilot-toolkit",
+  "version": "1.0.0",
+  "description": "Static UKHO GitHub Copilot customization artifacts for VS Code.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "verify-copilot-contracts": "node scripts/verify-copilot-contracts.cjs",
+    "test-copilot-contracts": "node tests/test-copilot-contracts.cjs"
+  }
+}
