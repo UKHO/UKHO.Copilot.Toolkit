@@ -28,7 +28,7 @@ Create concise, durable guidance that is automatically applied to the right repo
 ## Maintain an existing instruction
 
 - For direct or named instruction refactoring, review the complete target and preserve its exact `applyTo`. Check conflicts with every instruction matching that scope; preserve effective and attached scope without broadening it.
-- For cross-artifact wording, use the [shared maintenance method](../rpir-maintain-copilot-artifacts/SKILL.md) for bidirectional rule mapping and shared preservation; retain instruction-specific scope checks here.
+- For cross-artifact wording, use the shared maintenance method in RPIR Maintain Copilot Artifacts Skill for bidirectional rule mapping and shared preservation; retain instruction-specific scope checks here.
 
 ## Starter
 

@@ -581,14 +581,38 @@ assertRejected('unrelated visible non-phase Skill', () => contracts.checkMenuPol
 }, unrelatedVisibleHeaders), (error) => error.contractId === 'MENU-POLICY-001' &&
   /non-stage definition must explicitly declare user-invocable: false/.test(error.message));
 const actualPayload = contracts.skillMarkdownResources(inventory);
+const projectedSkillRoots = skillPayloadRoots(discoveredInventory.chatSkills
+  .filter((relative) => projectArtifactPath(relative) !== null));
 assert.equal(actualPayload.length, 54, 'all repository payload files remain discoverable');
 assert.ok(actualPayload.includes(documentationWritingSkill),
   'the exact documentation-writing manifest is included in the discovered Skill payload');
 assert.ok(actualPayload.includes(failureReportSkill),
   'the exact failure-report manifest is included in the discovered Skill payload');
 for (const relative of [...inventory.chatAgents, ...inventory.chatInstructions, ...actualPayload]) {
-  assert.doesNotThrow(() => contracts.checkLocalLinks(relative, readArtifact(relative)), `actual links in ${relative}`);
+  assert.doesNotThrow(() => contracts.checkLocalLinks(relative, readArtifact(relative), projectedSkillRoots),
+    `actual links in ${relative}`);
 }
+const checkpointSkill = '.github/skills/rpir-local-git-checkpoints/SKILL.md';
+const lifecycleResourcePath = '.github/skills/rpir-lifecycle-core/references/lifecycle-records.md';
+assert.doesNotThrow(() => contracts.checkLocalLinks(checkpointSkill,
+  '[in Skill](references/checkpoint-checklist.md) [section](#trigger)', projectedSkillRoots),
+'projected manifests retain valid in-Skill resource and fragment links');
+assert.doesNotThrow(() => contracts.checkLocalLinks(lifecycleResourcePath,
+  '[sibling resource](../../rpir-architecture-decision-records/references/research-input-coverage.md)',
+  projectedSkillRoots), 'projected resources may link to a sibling Skill resource');
+assertRejected('projected manifest link to sibling Skill',
+  () => contracts.checkLocalLinks(checkpointSkill, '[sibling](../rpir-architecture-planning/SKILL.md)',
+    projectedSkillRoots),
+  (error) => error.contractId === 'PROJECTION-LINK-001' && /manifest link leaves its Skill/.test(error.message));
+assertRejected('projected resource link to repository-only instruction',
+  () => contracts.checkLocalLinks(lifecycleResourcePath,
+    '[instruction](../../../instructions/lifecycle-records.instructions.md)', projectedSkillRoots),
+  (error) => error.contractId === 'PROJECTION-LINK-001' && /resource link leaves projected Skills/.test(error.message));
+assertRejected('projected resource link to excluded Skill payload',
+  () => contracts.checkLocalLinks(lifecycleResourcePath,
+    '[excluded](../../toolkit-marketplace-projection/SKILL.md)', projectedSkillRoots),
+  (error) => error.contractId === 'PROJECTION-LINK-001' && /targets an excluded payload/.test(error.message));
+cases += 2;
 for (const oldName of selectedRenames) {
   const name = `rpir-${oldName}`;
   const relative = `.github/skills/${name}/SKILL.md`;
@@ -610,7 +634,6 @@ for (const name of ['rpir-research', 'rpir-implement', 'rpir-plan', 'rpir-remedi
   assert.ok(!text.includes('](../'), `${name} must name sibling Skills as plain references, not links`);
 }
 const researchEntry = '.github/skills/rpir-research/SKILL.md';
-const checkpointSkill = '.github/skills/rpir-local-git-checkpoints/SKILL.md';
 const adrSkill = '.github/skills/rpir-architecture-decision-records/SKILL.md';
 assert.ok(inventory.chatSkills.includes(researchEntry), 'required manual entries remain source-discovered');
 assert.ok(inventory.chatSkills.includes(checkpointSkill), 'checkpoint Skill remains source-discovered');

@@ -16,7 +16,7 @@ Follow the RPIR lifecycle core (`rpir-lifecycle-core` skill) and implementation 
 
 ## Procedure
 
-For shared audience-aware prose guidance, consult the [documentation-writing Skill](../rpir-documentation-writing/SKILL.md). It complements this Wiki method and does not replace its source, authority, template, anatomy, or validation requirements.
+For shared audience-aware prose guidance, consult RPIR Documentation Writing Skill. It complements this Wiki method and does not replace its source, authority, template, anatomy, or validation requirements.
 
 1. Read the intended audience, approved outcome, existing page and nearby navigation, inbound/outbound links and canonical sources. For creation verify the selected parent/root before any write.
 2. Draft from the [wiki page template](templates/wiki-page.md), preserving established terminology and reader flow. Keep policy, lifecycle and packaging truth at their canonical source and link rather than restating authority.

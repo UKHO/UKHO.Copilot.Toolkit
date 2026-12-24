@@ -29,7 +29,7 @@ Create a manually invoked prompt for one focused local request with predictable 
 ## Maintain an existing prompt
 
 - For direct or named prompt maintenance, review the complete target. Preserve its inputs and placeholders, selected agent, output and destination, stop and success conditions, and tool/model boundaries.
-- For cross-artifact wording, use the [shared maintenance method](../rpir-maintain-copilot-artifacts/SKILL.md) for bidirectional rule mapping and shared preservation; keep prompt-specific safeguards here.
+- For cross-artifact wording, use the shared maintenance method in RPIR Maintain Copilot Artifacts Skill for bidirectional rule mapping and shared preservation; keep prompt-specific safeguards here.
 
 ## Expected output
 

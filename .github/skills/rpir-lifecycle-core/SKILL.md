@@ -15,7 +15,7 @@ Use the [lifecycle guardrails reference](references/lifecycle-guardrails.md) for
 ## Reader-facing outputs
 
 - Use plain English. State each phase's result once; link inspected predecessors instead of repeating analysis, identifying material sections/versions.
-- Apply the [Documentation Writing Skill](../rpir-documentation-writing/SKILL.md) to all reader-facing text. When text has multiple conditions, prefer short sentences, labelled lists where they clarify the conditions, and full words instead of slash-joined strings. Preserve useful detail; there is no hard length limit.
+- Apply the RPIR Documentation Writing Skill to all reader-facing text. When text has multiple conditions, prefer short sentences, labelled lists where they clarify the conditions, and full words instead of slash-joined strings. Preserve useful detail; there is no hard length limit.
 - Research owns understanding/evidence; Plan owns deliverable/work; Implement owns delivery/checks; Review owns independent comparison/findings. Templates own phase content; ADRs retain rationale, alternatives, and conditions.
 - Lead chat with the result and a few bullets; put support in the saved report. Avoid hard length limits, empty headings, repeated "None" entries, running discovery/Q&A histories, and change diaries.
 - Retain material qualifications, nonrecommended selections, conditions, unknowns, actionable work/findings, required failed/unavailable/not-run checks, partial delivery, consequential corrections/rechecks, unsaved tracking, and unresolved limits with next actions.
@@ -33,8 +33,8 @@ Use the [lifecycle guardrails reference](references/lifecycle-guardrails.md) for
 
 ## Continue phase work and resolve unknowns
 
-- Continue the active phase's identifiable document. Before each engineer-facing question, apply [question resolution](../rpir-agent-question-resolution/SKILL.md) and its clarification template.
-- Research uses practical, meaningful options and waits for actual answers; unsupported facts need an evidence route, not invention. The [Research discovery method](../rpir-codebase-research/references/research-intent-discovery.md) governs how Research clarifies objectives and prepares readbacks.
+- Continue the active phase's identifiable document. Before each engineer-facing question, apply RPIR Agent Question Resolution Skill and its clarification template.
+- Research uses practical, meaningful options and waits for actual answers; unsupported facts need an evidence route, not invention. The Research discovery method in RPIR Codebase Research Skill governs how Research clarifies objectives and prepares readbacks.
 - Investigate only within the active phase's boundary. Disclose reversible, low-impact defaults; ask about material scope, policy, and approval. A clarification answer is not transition approval.
 - Do not label a phase `Blocked` or treat readiness advice as a veto. Refuse unsafe/unsupported effects under their own guards; continue independent safe work and truthful reporting when permitted.
 - Working drafts may change; publication is not approval. Only explicit invocation of the receiving coordinator with the inspected physical predecessor approves a transition. Freeze its substantive snapshot at invocation. Do not revise approved Plan substance or finalized reports, except the narrow Implement marker and Plan ADR exceptions below.
@@ -68,7 +68,7 @@ Use the [lifecycle guardrails reference](references/lifecycle-guardrails.md) for
 - Every prospective Plan includes a bounded strategy and each detailed Work Item's normal post-validation checkpoint boundary or justified exception. Implement records actual disposition/evidence before unrelated work; Review checks coverage, not commit count as acceptance.
 - Only an approved Plan's covered local staging/append-only strategy authorizes Git effects, and only after Implement transition. A commit is conditional local history, not a phase, validation gate, invocation, or acceptance.
 - Coordinators define eligible content/evidence; RPIR Script Runner alone mutates Git under existing tools. Research/Review remain source-read-only; Plan is source/configuration-read-only except guarded Proposed ADRs; Implement alone retains approved source edits and Plan markers.
-- Follow the [local Git checkpoint Skill](../rpir-local-git-checkpoints/SKILL.md) and [Git guardrails](references/lifecycle-guardrails.md#git-checkpoints) for scope, exclusions, validation, and runtime checks.
+- Follow RPIR Local Git Checkpoints Skill and [Git guardrails](references/lifecycle-guardrails.md#git-checkpoints) for scope, exclusions, validation, and runtime checks.
 
 ## Preserve physical lineage and historical evidence
 
@@ -88,7 +88,7 @@ Use the [lifecycle guardrails reference](references/lifecycle-guardrails.md) for
 - Research identifies architectural choices, rationale, alternatives, selections/pending states, conditions, affected work, and ADR gaps. Plan reconciles complete inspected coverage; proportionality changes detail, not coverage.
 - Only the Plan coordinator may create/revise a directly related Proposed ADR during planning and before Implement. It supplements the Plan and is not a canonical record, approval, or transition. No other phase/worker gains ADR authorship.
 - Follow verified ADR conventions; preserve accepted/superseded history. Bind each choice to exact record/section/version/state/agreement/conditions/Work Items. Review does not establish architectural or enterprise approval.
-- See [ADR guardrails](references/lifecycle-guardrails.md#adr-authorship-and-coverage) and the [ADR Skill](../rpir-architecture-decision-records/SKILL.md) for detailed coverage and allowed effects.
+- See [ADR guardrails](references/lifecycle-guardrails.md#adr-authorship-and-coverage) and RPIR Architecture Decision Records Skill for detailed coverage and allowed effects.
 
 ### Prospective exact-ADR sign-off recording effect
 

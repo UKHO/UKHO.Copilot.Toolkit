@@ -40,7 +40,7 @@ Choose an agent only when role ownership, context isolation, distinct tools, del
 ## Maintain an existing agent
 
 - For a direct request naming an existing agent, review the complete target and capture its baseline word and character counts before editing.
-- Preserve its role, tools, model/profile, explicit Skill loading, authority, delegation, and handoffs. For cross-artifact wording, use the [shared maintenance method](../rpir-maintain-copilot-artifacts/SKILL.md) for bidirectional rule mapping and shared preservation; keep agent-specific safeguards here.
+- Preserve its role, tools, model/profile, explicit Skill loading, authority, delegation, and handoffs. For cross-artifact wording, use the shared maintenance method in RPIR Maintain Copilot Artifacts Skill for bidirectional rule mapping and shared preservation; keep agent-specific safeguards here.
 
 ## Expected output
 

@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {
-  classes, discover, inspectPath, normalize, projectionContract, root, skillPayloadRoots
+  classes, discover, inspectPath, normalize, projectArtifactPath, projectionContract, root, skillPayloadRoots
 } = require('./discover-copilot-artifacts.cjs');
 
 const coordinatorTools = {
@@ -253,7 +253,9 @@ function checkRepositoryMaintenanceAgentBody(relative, parsed, reject) {
   }
 }
 
-function checkLocalLinks(relative, text) {
+function checkLocalLinks(relative, text, projectedSkillRoots = []) {
+  const sourceSkillRoot = projectedSkillRoots.find((skillRoot) =>
+    relative === `${skillRoot}/SKILL.md` || relative.startsWith(`${skillRoot}/`));
   const pattern = /!?\[[^\]]*\]\(\s*(<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)/g;
   for (const match of text.matchAll(pattern)) {
     const angleDestination = match[1].startsWith('<') && match[1].endsWith('>');
@@ -277,6 +279,19 @@ function checkLocalLinks(relative, text) {
     try { ({ stat } = inspectPath(path.relative(root, resolved))); }
     catch (error) { fail(`${relative} local link does not resolve to a supported file: ${destination} (${error.message})`); }
     if (!stat.isFile()) fail(`${relative} local link does not resolve to a regular file: ${destination}`);
+    if (sourceSkillRoot) {
+      const targetRelative = path.relative(root, resolved).split(path.sep).join('/');
+      const sourceIsManifest = relative === `${sourceSkillRoot}/SKILL.md`;
+      if (sourceIsManifest) {
+        if (targetRelative !== sourceSkillRoot && !targetRelative.startsWith(`${sourceSkillRoot}/`)) {
+          fail(`${relative} projected manifest link leaves its Skill: ${destination}`, 'PROJECTION-LINK-001');
+        }
+      } else if (!projectedSkillRoots.some((skillRoot) =>
+        targetRelative === skillRoot || targetRelative.startsWith(`${skillRoot}/`))) {
+        fail(`${relative} projected resource link leaves projected Skills or targets an excluded payload: ${destination}`,
+          'PROJECTION-LINK-001');
+      }
+    }
   }
 }
 
@@ -577,6 +592,8 @@ function checkModelProjection(relative, values, profiles) {
 
 function checkCustomizationContracts(inventory) {
   inventory = includeExcludedSkills(inventory);
+  const projectedSkillRoots = skillPayloadRoots(inventory.chatSkills
+    .filter((relative) => projectArtifactPath(relative) !== null));
   const artifacts = classes.flatMap((definition) => inventory[definition.name]);
   const parsedByPath = new Map();
   const names = new Map();
@@ -620,12 +637,12 @@ function checkCustomizationContracts(inventory) {
     if (relative.startsWith('.github/instructions/') && !parsed.values.applyTo?.trim()) {
       fail(`${relative} must declare a non-empty applyTo field`);
     }
-    checkLocalLinks(relative, parsed.text);
+    checkLocalLinks(relative, parsed.text, projectedSkillRoots);
   }
 
   const resources = skillMarkdownResources(inventory);
   for (const relative of resources) {
-    if (!parsedByPath.has(relative)) checkLocalLinks(relative, readText(relative));
+    if (!parsedByPath.has(relative)) checkLocalLinks(relative, readText(relative), projectedSkillRoots);
   }
   checkArchitectureDecisionRecordContract();
   checkLifecycleCandidatePatterns(readText('.github/instructions/lifecycle-records.instructions.md'));

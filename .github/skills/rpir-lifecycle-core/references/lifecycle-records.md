@@ -1,6 +1,6 @@
 # RPIR lifecycle records
 
-This reference is the manual plugin entry point for the guidance the UKHO Copilot Toolkit provides through its scoped [`lifecycle-records.instructions.md`](../../../instructions/lifecycle-records.instructions.md) instruction. Plugins cannot ship scoped instructions, so this reference is not attached automatically. Consult it whenever creating, editing, reading back or validating a numbered lifecycle record. Here, `applyTo` means the same twelve candidate record patterns listed below.
+This reference is the manual plugin entry point for the guidance the UKHO Copilot Toolkit provides through its repository-scoped lifecycle-records instruction. Plugins cannot ship scoped instructions, so this reference is not attached automatically. Consult it whenever creating, editing, reading back or validating a numbered lifecycle record. Here, `applyTo` means the same twelve candidate record patterns listed below.
 
 ## Candidate record patterns
 

@@ -33,7 +33,7 @@ Default to repository scope under `.github/skills/`. Use personal scope only whe
 ## Maintain an existing Skill
 
 - For direct or named Skill maintenance, review the complete target. Preserve its identity and trigger, consumers, resources, relative links and fragments, portability, and capability boundaries.
-- For cross-artifact wording, use the [shared maintenance method](../rpir-maintain-copilot-artifacts/SKILL.md) for bidirectional rule mapping and shared preservation; keep Skill-specific safeguards here.
+- For cross-artifact wording, use the shared maintenance method in RPIR Maintain Copilot Artifacts Skill for bidirectional rule mapping and shared preservation; keep Skill-specific safeguards here.
 
 ## Resource layout
 

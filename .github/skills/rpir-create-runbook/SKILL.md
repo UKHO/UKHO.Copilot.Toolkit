@@ -21,7 +21,7 @@ This Skill provides authoring guidance only; it cannot authorize a workflow, com
 
 ## Procedure
 
-For shared audience-aware prose guidance, consult the [documentation-writing Skill](../rpir-documentation-writing/SKILL.md). It complements this Run Book method and does not replace its source, authority, template, anatomy, or validation requirements.
+For shared audience-aware prose guidance, consult RPIR Documentation Writing Skill. It complements this Run Book method and does not replace its source, authority, template, anatomy, or validation requirements.
 
 1. Confirm the repository-contained target, audience, purpose, approved scope, and canonical sources. Stop for clarification when any of these are unknown.
 2. Start from the [Run Book template](templates/runbook.md). Complete its operating mode and authority, purpose, scope, audience, prerequisites, preparation, ordered process, expected results, diagnostics and failure disposition, safety limits, validation and limitations, and sources.
