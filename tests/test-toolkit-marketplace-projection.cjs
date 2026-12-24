@@ -186,12 +186,15 @@ function main() {
     const renamedAfter = '.github/skills/rename-after/SKILL.md';
     const added = '.github/skills/added/SKILL.md';
     const unavailable = '.github/skills/uncommitted/SKILL.md';
+    const unprojectedBefore = '.github/prompts/from-prompt.prompt.md';
+    const unprojectedAfter = '.github/skills/from-prompt/SKILL.md';
     const initial = new Map([
       [unchanged, '# unchanged\n'],
       [stale, '# stale version one\n'],
       [conflict, '# conflict version one\n'],
       [removed, '# removed from Toolkit\n'],
-      [renamedBefore, '# renamed history\n']
+      [renamedBefore, '# renamed history\n'],
+      [unprojectedBefore, '# prompt-era history\n']
     ]);
     for (const [relative, content] of initial) write(toolkit, relative, content);
     commit(toolkit, 'initial Toolkit projection');
@@ -201,8 +204,11 @@ function main() {
     fs.rmSync(path.join(toolkit, ...removed.split('/')));
     fs.mkdirSync(path.dirname(path.join(toolkit, ...renamedAfter.split('/'))), { recursive: true });
     git(toolkit, ['mv', renamedBefore, renamedAfter]);
+    fs.mkdirSync(path.dirname(path.join(toolkit, ...unprojectedAfter.split('/'))), { recursive: true });
+    git(toolkit, ['mv', unprojectedBefore, unprojectedAfter]);
     commit(toolkit, 'rename Toolkit Skill path');
     write(toolkit, renamedAfter, '# renamed version two\n');
+    write(toolkit, unprojectedAfter, '# skill version two\n');
     write(toolkit, added, '# newly added\n');
     commit(toolkit, 'update renamed Toolkit Skill');
     write(toolkit, unavailable, '# uncommitted current source\n');
@@ -220,6 +226,7 @@ function main() {
     write(plugin, 'skills/removed/SKILL.md', '# removed from Toolkit\n');
     write(plugin, 'skills/rename-before/SKILL.md', '# renamed history\n');
     write(plugin, 'skills/rename-after/SKILL.md', '# renamed history\n');
+    write(plugin, 'skills/from-prompt/SKILL.md', '# prompt-era history\n');
     write(plugin, 'skills/uncommitted/SKILL.md', '# destination differs\n');
     write(plugin, 'skills/unmapped/README.md', '# destination-only file\n');
     commit(worktree, 'marketplace fixture baseline');
@@ -285,6 +292,11 @@ function main() {
       'rename-following history recognizes an earlier source version at the new mapped path');
     equal(classes.get('skills/rename-before/SKILL.md'), 'removed-source',
       'rename history retains the old projected source path');
+    equal(classes.get('skills/from-prompt/SKILL.md'), 'stale-expected',
+      'rename from a non-projected source path still recognizes the earlier projected version');
+    equal(report.entries.find((entry) => entry.path === 'skills/from-prompt/SKILL.md').historySourcePaths,
+      [unprojectedAfter, unprojectedBefore].sort(),
+      'history provenance retains the non-projected pre-rename source path');
     truthy(report.entries.find((entry) => entry.path === 'com.github.copilot/agents/conflict.agent.md').diff
       .includes('# destination-only edit'), 'drift report includes a useful deterministic diff');
 
@@ -400,6 +412,8 @@ function main() {
       '# destination differs\n', 'keep-destination preserves history-unavailable content');
     equal(fs.readFileSync(path.join(plugin, 'skills/rename-after/SKILL.md'), 'utf8'),
       '# renamed version two\n', 'renamed current source is applied');
+    equal(fs.readFileSync(path.join(plugin, 'skills/from-prompt/SKILL.md'), 'utf8'),
+      '# skill version two\n', 'check then apply succeeds for a Skill renamed from a non-projected path');
     equal(fs.existsSync(path.join(plugin, 'skills/rename-before/SKILL.md')), false,
       'old renamed source path is removed only after explicit resolution');
     equal(fs.readFileSync(path.join(plugin, 'plugin.json'), 'utf8'), '{"marketplace":"owned"}\n',

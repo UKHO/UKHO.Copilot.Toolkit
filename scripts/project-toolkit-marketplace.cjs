@@ -842,9 +842,14 @@ function validateReport(report, expectedWorktree, expectedBranch, expectedBase) 
         projectArtifactPath(assertSafeRelative(entry.sourcePath, 'Check report source path')) !== relative)) {
       fail(`The check report has an invalid source mapping for ${relative}`);
     }
+    // History source paths are Toolkit-relative provenance from rename-following local Git history.
+    // A projected source may have been renamed from a path that does not itself project (for example
+    // a former .github/prompts/*.prompt.md file), so require only safe, normalized, unique, sorted
+    // Toolkit-relative paths here; apply's fresh check must still reproduce these entries exactly.
     if (!Array.isArray(entry.historySourcePaths) ||
-        entry.historySourcePaths.some((item) => typeof item !== 'string' ||
-          projectArtifactPath(assertSafeRelative(item, 'Check report history source path')) === null) ||
+        entry.historySourcePaths.some((item, index, items) => typeof item !== 'string' ||
+          assertSafeRelative(item, 'Check report history source path') !== item ||
+          (index > 0 && compare(items[index - 1], item) >= 0)) ||
         (entry.sourceHash !== null && (typeof entry.sourceHash !== 'string' || !/^[0-9a-f]{64}$/.test(entry.sourceHash))) ||
         (entry.destinationHash !== null &&
           (typeof entry.destinationHash !== 'string' || !/^[0-9a-f]{64}$/.test(entry.destinationHash))) ||
