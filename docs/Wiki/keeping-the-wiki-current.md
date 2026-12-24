@@ -34,7 +34,7 @@ This guide does not authorize publishing to a hosted Wiki or marketplace. Run co
 3. Link to the source with a repository-relative link. Summarize only what readers need; do not copy the full source or present this Wiki as the authority.
 4. If information is missing, unclear or conflicting, flag it and ask the engineer rather than guessing. Continue with unrelated parts of the agreed change if you can.
 
-When updating the artifact catalogue, check listed paths and activation details against the discovery script and artifact metadata. Keep Toolkit source files distinct from files projected to the marketplace and from marketplace-owned metadata. `package.json` describes private tooling, not the artifact list.
+When updating the artifact catalogue, check listed paths and activation details against the discovery script and artifact metadata. Keep Toolkit source files distinct from projected files and from marketplace-owned metadata. When documenting releases, keep the separate private test procedure distinct from the public `release-plugins` handoff; neither is part of the projector's write scope. `package.json` describes private tooling, not the artifact list.
 
 Run Books belong in `docs/run-books/`. They are human-readable guides, not instructions for choosing RPIR Script Runner tasks.
 
@@ -63,4 +63,4 @@ See the [RPIR guide](rpir.md) for phase handoffs, [lifecycle evidence and author
 - [Wiki home](index.md) — Start here to find RPIR, artifact and maintenance guidance.
 - [Artifact catalogue](artifact-catalogue.md) — Find artifacts and their source paths.
 - [RPIR](rpir.md) — Understand the phases and handoffs.
-- [Toolkit-to-marketplace projection Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md) — Read about projection safeguards; it does not authorize marketplace work.
+- [Toolkit marketplace projection and test-release Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md) — Projection safeguards and the separate private test release procedure. It does not authorize marketplace work.

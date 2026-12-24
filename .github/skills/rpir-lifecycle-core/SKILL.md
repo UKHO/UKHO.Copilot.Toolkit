@@ -66,7 +66,7 @@ Use the [lifecycle guardrails reference](references/lifecycle-guardrails.md) for
 ## Conditional local Git checkpoints
 
 - Every prospective Plan includes a bounded strategy and each detailed Work Item's normal post-validation checkpoint boundary or justified exception. Implement records actual disposition/evidence before unrelated work; Review checks coverage, not commit count as acceptance.
-- Only an approved Plan's covered local staging/append-only strategy authorizes Git effects, and only after Implement transition. A commit is conditional local history, not a phase, validation gate, invocation, or acceptance.
+- A Plan-covered checkpoint authorizes only the approved strategy's local staging and append-only commit effects after the qualifying Implement transition. An eligible phase-record checkpoint instead requires a separate explicit bounded grant under RPIR Local Git Checkpoints Skill. Neither checkpoint route authorizes branch actions. A commit is conditional local history, not a phase, validation gate, invocation, or acceptance.
 - Coordinators define eligible content/evidence; RPIR Script Runner alone mutates Git under existing tools. Research/Review remain source-read-only; Plan is source/configuration-read-only except guarded Proposed ADRs; Implement alone retains approved source edits and Plan markers.
 - Follow RPIR Local Git Checkpoints Skill and [Git guardrails](references/lifecycle-guardrails.md#git-checkpoints) for scope, exclusions, validation, and runtime checks.
 

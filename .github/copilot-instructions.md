@@ -25,7 +25,8 @@ Keep customization files focused and use relative repository links. Check discov
 
 ## Toolkit-to-marketplace projection
 
-The Toolkit owns customization authoring, tests, and Wiki maintenance. The marketplace owns plugin release metadata and releases. The non-user-invocable [projection Skill](skills/toolkit-marketplace-projection/SKILL.md) defines the projection procedure; this guidance does not itself authorize marketplace changes.
+The Toolkit owns customization authoring, tests and Wiki maintenance. Follow the non-user-invocable [Toolkit marketplace projection and test-release Skill](skills/toolkit-marketplace-projection/SKILL.md); it is excluded from projection. This guidance does not authorize marketplace changes.
 
 - After engineer direction and approval, use the engineer-supplied local marketplace worktree, resolve drift item by item with the engineer, and apply only the agreed one-way projection.
-- Project only mapped agents and included Skill payloads to the plugin's agent and Skill paths, applying only the declared agent-link rewrite. Do not edit marketplace metadata; hand version, changelog, and catalog work to the marketplace's `release-plugins` process.
+- Project only mapped agents and included Skill payloads to the plugin's agent and Skill paths, applying only the declared agent-link rewrite. Projection never edits marketplace metadata.
+- For the public marketplace, hand version, changelog and catalog work to the marketplace's existing `release-plugins` process. Only for the private test marketplace, use the separate metadata-edit and `release/x.y.z` pull-request route in the Skill, with engineer-directed publication. The local test-release branch step requires the separately directed, actually loaded Implement-only Script Runner operation, not a checkpoint or general filesystem task.

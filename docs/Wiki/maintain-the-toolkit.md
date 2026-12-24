@@ -55,7 +55,12 @@ These checks do not fully parse YAML or Markdown, prove policy coverage or conve
 
 ### Keep Toolkit and marketplace work separate
 
-The Toolkit is the source for authoring and testing customizations. Marketplace plugin release metadata and release work belong to the marketplace. The [projection Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md) describes the scope and safeguards for a separately directed and approved local projection; it does not authorize marketplace access or release activity. Do not infer hosted CI results or installed behavior from local checks or workflow files.
+The Toolkit is the source for authoring and testing customizations. The [Toolkit marketplace projection and test-release Skill](../../.github/skills/toolkit-marketplace-projection/SKILL.md) describes separately approved projection, which never edits release metadata.
+
+- **Public marketplace:** Use the marketplace's existing `release-plugins` process for version, changelog and catalog work.
+- **Private test marketplace:** Follow the Skill for separate test metadata edits and a pull request from `release/x.y.z` to test `main`. The local branch operation requires separate engineer direction and the verified updated Implement-only Runner route. It is not a checkpoint. Publication remains engineer-directed.
+
+Neither this page nor the Skill grants marketplace access or release authority. Local checks and an open pull request do not establish hosted CI, a merged release or installed behavior.
 
 ## Canonical references
 
